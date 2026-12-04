@@ -5,7 +5,7 @@ import { syncState } from "./merge-cv-sync.mjs";
 const sha = "a".repeat(40);
 const pr = () => ({ headRefOid: sha, baseRefName: "main", headRefName: "codex/automated-cv-sync",
   state: "OPEN", isCrossRepository: false, files: [{ path: "web/src/data/github-data.json" }],
-  statusCheckRollup: ["Verify", "Dependency review", "Scan committed secrets"].map(name => ({
+  statusCheckRollup: ["Verify", "Dependency review / Review dependency changes", "scan / Scan committed secrets"].map(name => ({
     __typename: "CheckRun", name, status: "COMPLETED", conclusion: "SUCCESS",
   })),
 });
@@ -16,6 +16,14 @@ test("merge waits for all three exact-revision checks", () => {
     const value = pr(); value.statusCheckRollup.splice(i, 1);
     assert.equal(syncState(value, sha), "pending");
   }
+});
+
+test("the old standalone check names do not satisfy the shared checks", () => {
+  const value = pr();
+  value.statusCheckRollup[1].name = "Dependency review";
+  assert.equal(syncState(value, sha), "pending");
+  value.statusCheckRollup[2].name = "Scan committed secrets";
+  assert.equal(syncState(value, sha), "pending");
 });
 
 test("merge rejects code changes, forks, changed revisions and unexpected branches", () => {

@@ -2,7 +2,11 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const GENERATED_FILES = new Set(["CV.md", "web/src/data/cv-data.json", "web/src/data/github-data.json"]);
-const REQUIRED_CHECKS = ["Verify", "Dependency review", "Scan committed secrets"];
+const REQUIRED_CHECKS = [
+  "Verify",
+  "Dependency review / Review dependency changes",
+  "scan / Scan committed secrets",
+];
 
 export function syncState(pr, sha) {
   if (pr.headRefOid !== sha || pr.baseRefName !== "main" ||

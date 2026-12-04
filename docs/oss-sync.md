@@ -26,8 +26,8 @@ back to `GITHUB_TOKEN`, whose automated PR runs can require manual approval.
 
 After lint, data tests, collector tests and a build, the workflow mints a
 short-lived token restricted to this repository. It opens the generated-data PR
-and waits for `Verify`, `Dependency review` and `Scan committed secrets` to
-succeed on that exact head SHA. It then requests a normal squash merge, with no
+and waits for `Verify`, `Dependency review / Review dependency changes` and
+`scan / Scan committed secrets` to succeed on that exact head SHA. It then requests a normal squash merge, with no
 administrator bypass. Unexpected files, branches, forks, changed revisions,
 failed checks or a 20-minute wait timeout prevent merging. The token is revoked
 when the job ends. The existing main-push CI and [production delivery](production-delivery.md)
