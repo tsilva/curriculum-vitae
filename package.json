@@ -4,9 +4,9 @@
     "preinstall": "node -e \"const ua = process.env.npm_config_user_agent || ''; if (!ua.startsWith('pnpm/')) { console.error('Use pnpm for this repo.'); process.exit(1); }\"",
     "links": "CHECK_EXTERNAL_LINKS=1 playwright test tests/smoke/links.spec.ts",
     "smoke": "playwright test",
-    "security:check": "node scripts/check-dependency-sources.mjs && npm --prefix web audit --audit-level=low",
-    "verify": "pnpm run security:check && npm --prefix web run lint && npm --prefix web run typecheck && npm --prefix web run build && pnpm run smoke",
-    "dev": "npm --prefix web run dev --"
+    "security:check": "node scripts/check-dependency-sources.mjs && pnpm audit --audit-level=low && pnpm --dir web audit --audit-level=low",
+    "verify": "pnpm run security:check && pnpm --dir web run lint && pnpm --dir web run typecheck && pnpm --dir web run build && pnpm run smoke",
+    "dev": "pnpm --dir web run dev"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1"

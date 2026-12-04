@@ -67,7 +67,7 @@ Both scripts share common utilities from `scripts/lib/data-utils.ts` (frontmatte
 To update project/employer/education information:
 1. Edit the single file `data/projects/{id}.md` (or `employers/` or `education/`)
 2. Metadata goes in YAML frontmatter, prose goes below the `---` fence
-3. Run `cd web && npm run assemble && npm run generate:cv` to regenerate outputs
+3. Run `cd web && pnpm run assemble && pnpm run generate:cv` to regenerate outputs
 4. **Do NOT hand-edit CV.md** — it is generated and will be overwritten
 
 ### Adding a New Project
@@ -89,7 +89,7 @@ To update project/employer/education information:
    Project narrative goes here...
    ```
 2. Sorting is automatic by `start` year descending (newest first)
-3. Run `cd web && npm run assemble && npm run generate:cv` to update outputs
+3. Run `cd web && pnpm run assemble && pnpm run generate:cv` to update outputs
 
 ## Canonical Project Galleries
 
@@ -135,9 +135,9 @@ GALLERY_PUBLIC_URL=/galleries
 
 ```bash
 cd web
-npm run build:local    # Build with local galleries
-npm run assemble       # Regenerate cv-data.json from data/
-npm run generate:cv     # Regenerate CV.md from data/
+pnpm run build:local    # Build with local galleries
+pnpm run assemble       # Regenerate cv-data.json from data/
+pnpm run generate:cv     # Regenerate CV.md from data/
 ```
 
 ### How It Works
@@ -151,17 +151,17 @@ The `scripts/assemble-cv-data.ts` script reads `GALLERY_MODE` and generates cach
 ### Count Technologies
 ```bash
 cd web
-npm run stats
+pnpm run stats
 ```
 
 ### Web App Development
 ```bash
 cd web
-npm install
-npm run dev              # Start Next.js dev server
-npm run build            # Assemble + generate CV.md + build static export
-npm run assemble         # Only regenerate cv-data.json from data/
-npm run generate:cv      # Only regenerate CV.md from data/
+pnpm install --frozen-lockfile
+pnpm run dev              # Start Next.js dev server
+pnpm run build            # Assemble + generate CV.md + build static export
+pnpm run assemble         # Only regenerate cv-data.json from data/
+pnpm run generate:cv      # Only regenerate CV.md from data/
 ```
 
 ### Visual Inspection
@@ -187,7 +187,7 @@ Use the `visual-inspection` skill to capture and analyze screenshots of the CV w
 
 ### Data Pipeline
 The web app consumes CV data via a build-time pipeline:
-1. `npm --prefix web run fetch:github` fetches public repository data → `web/src/data/github-data.json`; local calls use the public API, while hosted collection retains the original `scripts/fetch-github.ts` flow.
+1. `pnpm --dir web run fetch:github` fetches public repository data → `web/src/data/github-data.json`; local calls use the public API, while hosted collection retains the original `scripts/fetch-github.ts` flow.
 2. `scripts/assemble-cv-data.ts` reads `data/**/*.md` (frontmatter) + `data/misc.yaml` + gallery scanning + github-data.json (for OSS sorting) → `web/src/data/cv-data.json`
 3. `scripts/generate-cv.ts` reads the same data → `CV.md`
 4. The Next.js app imports cv-data.json at build time for static generation
@@ -260,7 +260,7 @@ The CV uses a mix of Markdown and HTML:
 
 When updating project information:
 1. Edit the single file `data/projects/{id}.md` (frontmatter + prose)
-2. Run `cd web && npm run assemble && npm run generate:cv`
+2. Run `cd web && pnpm run assemble && pnpm run generate:cv`
 3. Commit with descriptive message following existing git history style
 
 ## Skills

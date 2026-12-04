@@ -35,12 +35,12 @@ jobs:
             exit 1
           fi
 
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - name: Set up Node and pnpm
+        uses: tsilva/.github/.github/actions/setup-node-pnpm@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
+          node-version: "22"
+          cache-dependency-path: "**/pnpm-lock.yaml"
+          workspace-filters: cv-tsilva
 
       - name: Preserve gallery versions during metadata-only synchronization
         run: |
@@ -55,13 +55,10 @@ jobs:
           appendFileSync(process.env.GITHUB_ENV, `ASSET_CACHE_TOKEN=${token}\n`);
           JS
 
-      - name: Install web dependencies
-        run: npm --prefix web ci --ignore-scripts
-
       - name: Sync generated data
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npm --prefix web run sync
+        run: pnpm --dir web run sync
 
       - name: Test collectors and merge guards
         working-directory: web
@@ -70,13 +67,13 @@ jobs:
           node_modules/.bin/tsx --test ../scripts/test_github_public.mjs
 
       - name: Test data generators
-        run: npm --prefix web run test:data
+        run: pnpm --dir web run test:data
 
       - name: Lint web app
-        run: npm --prefix web run lint
+        run: pnpm --dir web run lint
 
       - name: Build web app
-        run: npm --prefix web run build
+        run: pnpm --dir web run build
 
       - name: Create repository-scoped sync token
         id: app
@@ -103,9 +100,9 @@ jobs:
             Automated daily sync of generated CV data.
 
             This runs:
-            - `npm --prefix web run sync`
-            - `npm --prefix web run lint`
-            - `npm --prefix web run build`
+            - `pnpm --dir web run sync`
+            - `pnpm --dir web run lint`
+            - `pnpm --dir web run build`
           add-paths: |
             CV.md
             web/src/data/cv-data.json

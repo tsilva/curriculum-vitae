@@ -10,10 +10,12 @@ const dependencyFields = [
 ];
 const forbiddenSpec = /^(?:file|git|git\+[^:]+|https?|link|workspace):/i;
 const failures = [];
+const manifests = ["package.json", "web/package.json"].map((path) => ({
+  path,
+  data: JSON.parse(readFileSync(path, "utf8")),
+}));
 
-for (const path of ["package.json", "web/package.json"]) {
-  const manifest = JSON.parse(readFileSync(path, "utf8"));
-
+for (const { path, data: manifest } of manifests) {
   for (const field of dependencyFields) {
     for (const [name, specifier] of Object.entries(manifest[field] ?? {})) {
       if (typeof specifier === "string" && forbiddenSpec.test(specifier)) {
@@ -23,21 +25,17 @@ for (const path of ["package.json", "web/package.json"]) {
   }
 }
 
-const npmLock = JSON.parse(readFileSync("web/package-lock.json", "utf8"));
-
-for (const [path, entry] of Object.entries(npmLock.packages ?? {})) {
-  if (!entry.resolved) continue;
-
-  if (!entry.resolved.startsWith("https://registry.npmjs.org/")) {
-    failures.push(`web/package-lock.json: ${path} resolves outside the npm registry`);
-  }
+const [root, web] = manifests;
+if (!/^pnpm@\d+\.\d+\.\d+$/.test(root.data.packageManager) || web.data.packageManager !== root.data.packageManager) {
+  failures.push("Both manifests must pin the same pnpm version.");
 }
 
-const pnpmLock = readFileSync("pnpm-lock.yaml", "utf8");
-
-for (const pattern of [/\b(?:file|git|git\+[^:]+|https?|link|workspace):/gi, /^\s*tarball:/gim]) {
-  if (pattern.test(pnpmLock)) {
-    failures.push(`pnpm-lock.yaml contains a forbidden non-registry source (${pattern})`);
+for (const path of ["pnpm-lock.yaml", "web/pnpm-lock.yaml"]) {
+  const lock = readFileSync(path, "utf8");
+  for (const pattern of [/\b(?:file|git|git\+[^:]+|https?|link|workspace):/gi, /^\s*tarball:/gim]) {
+    if (pattern.test(lock)) {
+      failures.push(`${path} contains a forbidden non-registry source (${pattern})`);
+    }
   }
 }
 

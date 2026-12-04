@@ -19,8 +19,7 @@ The web app is a cyberpunk-themed CV browser with project filtering, generated d
 ```bash
 git clone https://github.com/tsilva/curriculum-vitae.git
 cd curriculum-vitae
-pnpm install
-npm --prefix web ci
+pnpm install --frozen-lockfile
 pnpm dev --port auto
 ```
 
@@ -29,16 +28,16 @@ Open the random localhost URL printed by the dev server.
 ## Commands
 
 ```bash
-npm --prefix web run dev -- --port auto # start Next.js on a random available port
-npm --prefix web run build             # assemble data, generate CV.md, and static-export the site
-npm --prefix web run build:local       # build with local gallery URLs
-npm --prefix web run assemble          # regenerate web/src/data/cv-data.json for R2 galleries
-npm --prefix web run assemble:local    # regenerate web data with local gallery URLs
-npm --prefix web run generate:cv       # regenerate CV.md from data/
-npm --prefix web run sync              # fetch GitHub data, assemble web data, and regenerate CV.md
-npm --prefix web run lint              # run ESLint
-npm --prefix web run typecheck         # run TypeScript without emitting files
-npm --prefix web run stats             # count technology mentions
+pnpm --dir web run dev --port auto  # start Next.js on a random available port
+pnpm --dir web run build             # assemble data, generate CV.md, and static-export the site
+pnpm --dir web run build:local       # build with local gallery URLs
+pnpm --dir web run assemble          # regenerate web/src/data/cv-data.json for R2 galleries
+pnpm --dir web run assemble:local    # regenerate web data with local gallery URLs
+pnpm --dir web run generate:cv       # regenerate CV.md from data/
+pnpm --dir web run sync              # fetch GitHub data, assemble web data, and regenerate CV.md
+pnpm --dir web run lint              # run ESLint
+pnpm --dir web run typecheck         # run TypeScript without emitting files
+pnpm --dir web run stats             # count technology mentions
 pnpm run smoke                 # run Playwright smoke tests
 pnpm run verify                # lint, build, and run smoke tests
 ```
@@ -51,7 +50,7 @@ pnpm run verify                # lint, build, and run smoke tests
 - Browser metadata uses `NEXT_PUBLIC_SITE_URL`; analytics and Sentry use the variables documented in `web/.env.example`.
 - Local builds skip Sentry source-map uploads. Hosted Vercel builds handle uploads.
 - The Next.js app is configured for static export with unoptimized images. `vercel.json` sets security/cache headers, redirects `tsilva.eu` to `www.tsilva.eu`, and proxies `/galleries/*` to the R2 gallery host.
-- Root browser tooling uses `pnpm@10.27.0`; the Vercel web app uses npm with a committed lockfile.
+- The pnpm workspace uses `pnpm@10.27.0` for the root browser tooling and the web app. Each has a lockfile so the Production builder can install from `web/`.
 
 ## Architecture
 
@@ -63,7 +62,7 @@ pnpm run verify                # lint, build, and run smoke tests
 
 ### Generated duration checks
 
-`npm --prefix web run test:data` verifies the shared CV duration formatter.
+`pnpm --dir web run test:data` verifies the shared CV duration formatter.
 Ongoing roles report elapsed calendar months; completed month-granularity
 periods retain inclusive end-month counting. Tenures shorter than a year
 report months, and same-month ongoing roles report less than one month.

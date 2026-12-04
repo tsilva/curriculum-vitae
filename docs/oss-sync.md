@@ -44,7 +44,7 @@ delivery reaches READY on the configured domains. No-change runs create no PR.
 
 ## Collection and recovery
 
-Run `npm --prefix web run sync` with the configured public collection route.
+Run `pnpm --dir web run sync` with the configured public collection route.
 Local collection needs no GitHub credential. The REST
 client requests 100 records per page and stops at the first short page. A
 100-page safety bound, duplicate records or a failure on any page cause failure
