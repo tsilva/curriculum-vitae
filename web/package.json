@@ -39,7 +39,7 @@
     "tailwindcss": "^4.0.0",
     "tsx": "^4.0.0",
     "typescript": "^6.0.3",
-    "minimatch": "11.0.8"
+    "minimatch": "11.0.10"
   },
   "packageManager": "pnpm@10.27.0"
 }
