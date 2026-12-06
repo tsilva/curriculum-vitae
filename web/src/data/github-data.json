@@ -1,14 +1,14 @@
 [
   {
-    "id": "moviegen",
-    "name": "moviegen",
-    "description": "🎬 Plan, generate, and render short frame-to-frame movies 🎞️",
-    "stars": 0,
+    "id": "runbook",
+    "name": "runbook",
+    "description": "📓 Execute notebooks on remote Modal compute 📓",
+    "stars": 1,
     "forks": 0,
-    "language": "TypeScript",
-    "updatedAt": "2026-12-04T09:29:59Z",
-    "createdAt": "2026-08-14T15:30:46Z",
-    "url": "https://github.com/tsilva/moviegen",
+    "language": "Python",
+    "updatedAt": "2026-12-04T11:41:01Z",
+    "createdAt": "2026-05-12T11:03:34Z",
+    "url": "https://github.com/tsilva/runbook",
     "homepageUrl": null,
     "commits": 0
   },
@@ -78,19 +78,6 @@
     "commits": 0
   },
   {
-    "id": "tubescribe",
-    "name": "tubescribe",
-    "description": "📽️ Turn YouTube videos into a reading library 📚",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-13T17:19:12Z",
-    "createdAt": "2026-10-09T09:18:15Z",
-    "url": "https://github.com/tsilva/tubescribe",
-    "homepageUrl": "https://tubescribe.tsilva.eu",
-    "commits": 0
-  },
-  {
     "id": "modelarchviz",
     "name": "modelarchviz",
     "description": "🧭 Explore model architectures beside the code that defines them 🧭",
@@ -156,19 +143,6 @@
     "commits": 0
   },
   {
-    "id": "waldofinder",
-    "name": "waldofinder",
-    "description": "🔎 Compare vision models searching for Waldo 🧩",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-12T08:37:57Z",
-    "createdAt": "2026-10-20T16:02:28Z",
-    "url": "https://github.com/tsilva/waldofinder",
-    "homepageUrl": "https://waldofinder.vercel.app",
-    "commits": 0
-  },
-  {
     "id": "aigrounds",
     "name": "aigrounds",
     "description": "🧠 Learn AI by experimenting with algorithms 🔬",
@@ -195,19 +169,6 @@
     "commits": 0
   },
   {
-    "id": "reshoot",
-    "name": "reshoot",
-    "description": "📸 Every angle, one product 📸",
-    "stars": 0,
-    "forks": 0,
-    "language": "TypeScript",
-    "updatedAt": "2026-11-11T18:37:45Z",
-    "createdAt": "2026-07-30T17:00:54Z",
-    "url": "https://github.com/tsilva/reshoot",
-    "homepageUrl": "https://reshoot.tsilva.eu",
-    "commits": 0
-  },
-  {
     "id": "minariviz",
     "name": "minariviz",
     "description": "🔬 Explore and visualize Minari offline reinforcement learning datasets 📊",
@@ -218,32 +179,6 @@
     "createdAt": "2026-02-25T17:27:45Z",
     "url": "https://github.com/tsilva/minariviz",
     "homepageUrl": "https://minariviz.tsilva.eu",
-    "commits": 0
-  },
-  {
-    "id": "paperclean-web",
-    "name": "paperclean-web",
-    "description": "🧹 Clean scans. Verified content 🧹",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-11T18:19:02Z",
-    "createdAt": "2026-08-14T14:02:59Z",
-    "url": "https://github.com/tsilva/paperclean-web",
-    "homepageUrl": "https://paperclean.tsilva.eu",
-    "commits": 0
-  },
-  {
-    "id": "scummbench",
-    "name": "scummbench",
-    "description": "🧭 Evaluate agents through adventure games 🕹️",
-    "stars": 0,
-    "forks": 0,
-    "language": "JavaScript",
-    "updatedAt": "2026-11-11T18:12:44Z",
-    "createdAt": "2026-11-11T10:24:26Z",
-    "url": "https://github.com/tsilva/scummbench",
-    "homepageUrl": "https://scummbench.vercel.app",
     "commits": 0
   },
   {
@@ -296,19 +231,6 @@
     "createdAt": "2026-02-02T15:50:37Z",
     "url": "https://github.com/tsilva/.github",
     "homepageUrl": null,
-    "commits": 0
-  },
-  {
-    "id": "chatex",
-    "name": "chatex",
-    "description": "💬 Follow conversations with live captions 👥",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-11T11:53:07Z",
-    "createdAt": "2026-10-01T09:04:33Z",
-    "url": "https://github.com/tsilva/chatex",
-    "homepageUrl": "https://chatex-phi.vercel.app",
     "commits": 0
   },
   {
@@ -711,19 +633,6 @@
     "updatedAt": "2026-11-09T10:01:40Z",
     "createdAt": "2026-11-06T11:12:29Z",
     "url": "https://github.com/tsilva/scummhd",
-    "homepageUrl": null,
-    "commits": 0
-  },
-  {
-    "id": "runbook",
-    "name": "runbook",
-    "description": "📓 Execute notebooks on remote Modal compute 📓",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-09T09:48:51Z",
-    "createdAt": "2026-05-12T11:03:34Z",
-    "url": "https://github.com/tsilva/runbook",
     "homepageUrl": null,
     "commits": 0
   },
