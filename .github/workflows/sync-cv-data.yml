@@ -36,7 +36,7 @@ jobs:
           fi
 
       - name: Set up Node and pnpm
-        uses: tsilva/.github/.github/actions/setup-node-pnpm@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
+        uses: tsilva/.github/.github/actions/setup-node-pnpm@68c58730521d6e816c62926c3c0d77616f60cb70
         with:
           node-version: "22"
           cache-dependency-path: "**/pnpm-lock.yaml"
