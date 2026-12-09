@@ -1,5 +1,5 @@
 ---
-name: cv-hiring-review
+name: curriculum-vitae_hiring-review
 description: Use when reviewing this curriculum-vitae repository from multiple hiring perspectives to produce a private prioritized action report that improves hire probability, seniority perception, and compensation positioning. Optimized for high-rate AI/product engineering, fractional engineering lead, and premium contractor positioning while still surfacing staff/principal full-time risks.
 metadata:
   short-description: Multi-perspective CV hiring audit
