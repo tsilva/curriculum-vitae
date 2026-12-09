@@ -71,6 +71,8 @@ export function FilterBar({
             >
               {tech}
               <button
+                type="button"
+                aria-label={`Remove ${tech} filter`}
                 onClick={() => onSelect(tech)}
                 className="text-neon-green/70 hover:text-neon-green ml-1 cursor-pointer"
               >

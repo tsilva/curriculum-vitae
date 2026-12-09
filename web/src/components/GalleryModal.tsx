@@ -88,7 +88,7 @@ function useGalleryLoading(rootRef: RefObject<HTMLDivElement | null>, isOpen: bo
 const GridItem = memo(({ media, index, onOpen, registerMedia }: {
   media: GalleryMedia;
   index: number;
-  onOpen: (index: number) => void;
+  onOpen: (index: number, trigger: HTMLButtonElement) => void;
   registerMedia: ReturnType<typeof useGalleryLoading>;
 }) => {
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -119,7 +119,7 @@ const GridItem = memo(({ media, index, onOpen, registerMedia }: {
     <button
       type="button"
       ref={ref}
-      onClick={() => onOpen(index)}
+      onClick={(event) => onOpen(index, event.currentTarget)}
       aria-label={`Open gallery item ${index + 1}${media.projectTitle ? ` from ${media.projectTitle}` : ""}`}
       className="relative aspect-square bg-surface border border-cyan/10 rounded-sm overflow-hidden group hover:border-cyan/40 transition-all hover:shadow-[0_0_20px_rgba(0,230,230,0.1)] cursor-pointer"
     >
@@ -230,6 +230,8 @@ export function GalleryModal({ project, onClose }: GalleryModalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const registerMedia = useGalleryLoading(scrollRef, !!project && gallery.length > 0);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lightboxRef = useRef<PhotoSwipe | null>(null);
+  const suspendInteractionsRef = useRef(false);
   const titleId = useId();
 
   useModal({
@@ -237,10 +239,18 @@ export function GalleryModal({ project, onClose }: GalleryModalProps) {
     onClose,
     dialogRef,
     initialFocusRef: closeButtonRef,
+    suspendInteractionsRef,
   });
 
+  useEffect(() => {
+    return () => {
+      lightboxRef.current?.destroy();
+    };
+  }, [project?.id]);
+
   // Open PhotoSwipe lightbox at a given index
-  const openLightbox = useCallback((index: number) => {
+  const openLightbox = useCallback((index: number, returnFocusTo: HTMLButtonElement) => {
+    if (lightboxRef.current) return;
     const items = gallery.map((media) => {
       const label = `${media.projectEmoji ? `${media.projectEmoji} ` : ""}${media.projectTitle ?? project?.title ?? ""}`;
       if (media.type === 'video') {
@@ -258,6 +268,25 @@ export function GalleryModal({ project, onClose }: GalleryModalProps) {
       bgOpacity: 0.95,
       showHideAnimationType: 'fade',
       pswpModule: PhotoSwipe,
+      returnFocus: false,
+    });
+
+    // Suspend synchronously: PhotoSwipe focuses its own dialog during init().
+    // Keep the gallery registered and body scroll locked beneath the viewer.
+    lightboxRef.current = pswp;
+    suspendInteractionsRef.current = true;
+    pswp.on("destroy", () => {
+      lightboxRef.current = null;
+      suspendInteractionsRef.current = false;
+      window.requestAnimationFrame(() => {
+        if (dialogRef.current?.contains(returnFocusTo) && returnFocusTo.isConnected) {
+          returnFocusTo.focus({ preventScroll: true });
+        }
+      });
+    });
+    pswp.on("keydown", ({ originalEvent }) => {
+      // Do not let the same Escape close the parent if destruction is instant.
+      if (originalEvent.key === "Escape") originalEvent.stopPropagation();
     });
 
     const getSlideVideo = (slide = pswp.currSlide) =>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const sections = [
   { id: "hero", label: "TOP" },
@@ -12,27 +12,69 @@ const sections = [
 
 export function Nav() {
   const [active, setActive] = useState("hero");
+  const cancelNavigationRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => () => cancelNavigationRef.current?.(), []);
 
   const scrollToSection = (id: string) => {
+    cancelNavigationRef.current?.();
     window.history.replaceState(null, "", `#${id}`);
 
-    let attempts = 0;
-    const maxAttempts = 20;
+    let frame = 0;
+    let startedAt: number | null = null;
+    let stableSince: number | null = null;
+    let lastDestination: number | null = null;
+    let deadline: number | null = null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const interruptEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
-    const tryScroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const cancel = () => {
+      window.cancelAnimationFrame(frame);
+      interruptEvents.forEach((event) => window.removeEventListener(event, cancel));
+      cancelNavigationRef.current = null;
+    };
+    cancelNavigationRef.current = cancel;
+    interruptEvents.forEach((event) => window.addEventListener(event, cancel, { passive: true }));
+
+    const alignSection = (now: number) => {
+      deadline ??= now + 4000;
+      if (now >= deadline) {
+        cancel();
         return;
       }
 
-      attempts += 1;
-      if (attempts < maxAttempts) {
-        window.setTimeout(tryScroll, 100);
+      const el = document.getElementById(id);
+      if (el) {
+        if (startedAt === null) {
+          startedAt = now;
+          el.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
+        }
+
+        // Lazy sections and appended cards can move the target during a jump.
+        // Let the initial animation run, then align until its position settles.
+        if (reduceMotion || now - startedAt >= 500) {
+          const destination = Math.max(0, Math.min(
+            window.scrollY + el.getBoundingClientRect().top,
+            document.documentElement.scrollHeight - window.innerHeight,
+          ));
+          if (lastDestination === null || Math.abs(destination - lastDestination) > 2) {
+            stableSince = now;
+            lastDestination = destination;
+          }
+          if (Math.abs(window.scrollY - destination) > 2) {
+            window.scrollTo({ top: destination, behavior: "instant" });
+            stableSince = now;
+          } else if (stableSince !== null && now - stableSince >= 250) {
+            cancel();
+            return;
+          }
+        }
       }
+
+      frame = window.requestAnimationFrame(alignSection);
     };
 
-    tryScroll();
+    frame = window.requestAnimationFrame(alignSection);
   };
 
   useEffect(() => {
@@ -90,12 +132,13 @@ export function Nav() {
   return (
     <>
       {/* Desktop: right-side diamonds - hidden when in hero */}
-      <nav className={`fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3 transition-opacity duration-500 ${active === 'hero' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+      <nav aria-label="Section navigation" className={`fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden 2xl:flex flex-col gap-3 transition-opacity duration-500 ${active === 'hero' ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
         {sections.map((section) => (
           <a
             key={section.id}
             href={`#${section.id}`}
             aria-current={active === section.id ? "page" : undefined}
+            tabIndex={active === "hero" ? -1 : undefined}
             onClick={(event) => {
               event.preventDefault();
               scrollToSection(section.id);
@@ -118,7 +161,7 @@ export function Nav() {
       </nav>
 
       {/* Mobile: bottom bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 lg:hidden bg-base-light/95 backdrop-blur border-t border-cyan/20 shadow-[0_-2px_15px_rgba(0,230,230,0.1)]">
+      <nav aria-label="Section navigation" className="fixed bottom-0 left-0 right-0 z-40 2xl:hidden bg-base-light/95 backdrop-blur border-t border-cyan/20 shadow-[0_-2px_15px_rgba(0,230,230,0.1)]">
         <div className="flex justify-around py-3 px-2">
           {sections.map((section) => (
             <a

@@ -65,13 +65,12 @@ export function OpenSource() {
         onSelect={handleLanguageSelect}
       />
 
-      <div className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">
+      <div role="status" className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">
         <span className="text-steel-dim">{"//"}</span> Displaying {visible.length}{" "}
-        of {repos.length} repositories
+        of {filteredRepos.length} {selectedLanguages.length > 0 ? "matching repositories" : "repositories"}
         {selectedLanguages.length > 0 && (
           <span className="text-cyan ml-2">
-            (matching {selectedLanguages.length} filter
-            {selectedLanguages.length > 1 ? "s" : ""})
+            ({repos.length} total)
           </span>
         )}
         {remaining > 0 && (
@@ -81,7 +80,7 @@ export function OpenSource() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 content-visibility-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
         {visible.map((repo, index) => (
           <div
             key={repo.id}

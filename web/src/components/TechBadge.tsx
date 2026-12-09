@@ -11,6 +11,8 @@ export function TechBadge({ name, active = false, onClick }: TechBadgeProps) {
   if (onClick) {
     return (
       <button
+        type="button"
+        aria-pressed={active}
         onClick={onClick}
         className={`${baseClasses} cursor-pointer ${
           active

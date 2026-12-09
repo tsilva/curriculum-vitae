@@ -48,7 +48,8 @@ logs/
 # >>> END MANAGED <<<
 
 # Project-specific rules
-.claude/
+.claude/*
+!.claude/skills
 .opencode/
 
 # Visual Inspection Skill screenshots
@@ -76,5 +77,6 @@ test-results/
 galleries/
 /INBOX.md
 /.local/repo-inbox/
+
+# Private repository investigation and verification records
 /.internal/
-/.runbox.yaml

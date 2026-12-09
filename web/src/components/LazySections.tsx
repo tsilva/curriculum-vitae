@@ -29,15 +29,9 @@ const OpenSource = dynamic(
 export function LazySections() {
   return (
     <>
-      <div className="content-visibility-auto">
-        <Projects />
-      </div>
-      <div className="content-visibility-auto">
-        <OpenSource />
-      </div>
-      <div className="content-visibility-auto">
-        <Education />
-      </div>
+      <Projects />
+      <OpenSource />
+      <Education />
     </>
   );
 }

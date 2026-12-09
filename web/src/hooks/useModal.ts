@@ -48,6 +48,7 @@ interface UseModalOptions {
   onClose: () => void;
   dialogRef: RefObject<HTMLElement | null>;
   initialFocusRef?: RefObject<HTMLElement | null>;
+  suspendInteractionsRef?: RefObject<boolean>;
 }
 
 export function useModal({
@@ -55,6 +56,7 @@ export function useModal({
   onClose,
   dialogRef,
   initialFocusRef,
+  suspendInteractionsRef,
 }: UseModalOptions) {
   const modalId = useId();
 
@@ -68,7 +70,7 @@ export function useModal({
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
     const focusDialog = () => {
-      if (!isTopmostModal(modalId)) {
+      if (!isTopmostModal(modalId) || suspendInteractionsRef?.current) {
         return;
       }
 
@@ -85,7 +87,7 @@ export function useModal({
     const frameId = window.requestAnimationFrame(focusDialog);
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isTopmostModal(modalId)) {
+      if (!isTopmostModal(modalId) || suspendInteractionsRef?.current) {
         return;
       }
 
@@ -131,7 +133,7 @@ export function useModal({
     };
 
     const handleFocusIn = (e: FocusEvent) => {
-      if (!isTopmostModal(modalId)) {
+      if (!isTopmostModal(modalId) || suspendInteractionsRef?.current) {
         return;
       }
 
@@ -167,5 +169,5 @@ export function useModal({
         previousActiveElement.focus();
       }
     };
-  }, [dialogRef, initialFocusRef, isOpen, modalId, onClose]);
+  }, [dialogRef, initialFocusRef, isOpen, modalId, onClose, suspendInteractionsRef]);
 }

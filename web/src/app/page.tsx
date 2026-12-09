@@ -26,12 +26,8 @@ export default function Home() {
         <Nav />
         <main>
           <Hero ossCount={ossCount} />
-          <div className="content-visibility-auto">
-            <Backstory tldr={cvData.tldr} />
-          </div>
-          <div className="content-visibility-auto">
-            <Experience employers={cvData.employers} />
-          </div>
+          <Backstory tldr={cvData.tldr} />
+          <Experience employers={cvData.employers} />
           <aside aria-label="RELATED_SITES" className="sr-only">
             <h2>RELATED_SITES</h2>
             <ul>

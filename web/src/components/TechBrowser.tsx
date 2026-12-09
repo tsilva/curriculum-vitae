@@ -34,8 +34,8 @@ export function TechBrowser({
   });
 
   const filteredTechs = useMemo(() => {
-    if (!searchQuery.trim()) return technologies;
-    const query = searchQuery.toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return technologies;
     return technologies.filter((tech) =>
       tech.name.toLowerCase().includes(query)
     );
@@ -122,6 +122,7 @@ export function TechBrowser({
                 return (
                   <button
                     key={tech}
+                    aria-label={`Remove ${tech} filter`}
                     onClick={() => onToggle(tech)}
                     className="font-[family-name:var(--font-mono)] text-xs text-neon-green bg-neon-green/10 px-2 py-1 rounded flex items-center gap-1 hover:bg-neon-green/20 transition-colors cursor-pointer"
                   >
@@ -148,6 +149,7 @@ export function TechBrowser({
                 return (
                   <button
                     key={tech.name}
+                    aria-pressed={isSelected}
                     onClick={() => onToggle(tech.name)}
                     className={`text-left p-3 rounded-sm border transition-all font-[family-name:var(--font-mono)] text-xs cursor-pointer ${
                       isSelected

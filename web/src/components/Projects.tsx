@@ -166,13 +166,12 @@ export function Projects() {
         onBrowseAll={() => setIsTechBrowserOpen(true)}
       />
 
-      <div className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">
+      <div role="status" className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">
         <span className="text-steel-dim">{"//"}</span> Displaying {visible.length}{" "}
-        of {cvData.projects_db.length} records
+        of {filtered.length} {selectedTechs.length > 0 ? "matching projects" : "projects"}
         {selectedTechs.length > 0 && (
           <span className="text-cyan ml-2">
-            (matching {selectedTechs.length} filter
-            {selectedTechs.length > 1 ? "s" : ""})
+            ({cvData.projects_db.length} total)
           </span>
         )}
         {remaining > 0 && (
@@ -184,7 +183,7 @@ export function Projects() {
 
       <div
         key={filterKey}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8 content-visibility-auto"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8"
       >
         {visible.map((project, index) => (
           <div
