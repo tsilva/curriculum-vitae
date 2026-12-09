@@ -21,56 +21,8 @@ concurrency:
 jobs:
   verify:
     name: Verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-        with:
-          version: 10.27.0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-
-      - name: Install root dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Install web dependencies
-        run: npm --prefix web ci --ignore-scripts
-
-      - name: Validate dependency sources and audit
-        run: pnpm run security:check
-
-      - name: Lint
-        run: npm --prefix web run lint
-
-      - name: Test data generators
-        run: npm --prefix web run test:data
-
-      - name: Test repository collectors and sync merge guards
-        working-directory: web
-        run: |
-          node --test ../scripts/merge-cv-sync.test.mjs
-          node_modules/.bin/tsx --test ../scripts/test_github_public.mjs
-
-      - name: Type-check
-        run: npm --prefix web run typecheck
-
-      - name: Build production export
-        run: npm --prefix web run build
-
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-
-      - name: Run smoke tests
-        run: pnpm run smoke
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    with:
+      node-version: '22'
+      cache-dependency-path: '**/pnpm-lock.yaml'
+      timeout-minutes: 20

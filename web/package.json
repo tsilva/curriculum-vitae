@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "GIT_COMMIT_HASH=$(git rev-parse --short HEAD) node ../scripts/dev-server.mjs next dev",
-    "build": "export GIT_COMMIT_HASH=$([ -n \"$VERCEL_GIT_COMMIT_SHA\" ] && echo \"${VERCEL_GIT_COMMIT_SHA:0:7}\" || git rev-parse --short HEAD) && npm run assemble && npm run generate:cv && next build",
-    "build:local": "GALLERY_MODE=local npm run build",
-    "sync": "npm run fetch:github && npm run assemble && npm run generate:cv",
+    "build": "export GIT_COMMIT_HASH=$([ -n \"$VERCEL_GIT_COMMIT_SHA\" ] && echo \"${VERCEL_GIT_COMMIT_SHA:0:7}\" || git rev-parse --short HEAD) && pnpm run assemble && pnpm run generate:cv && next build",
+    "build:local": "GALLERY_MODE=local pnpm run build",
+    "sync": "pnpm run fetch:github && pnpm run assemble && pnpm run generate:cv",
     "start": "node ../scripts/dev-server.mjs next start",
     "lint": "node --require ./eslint-minimatch-compat.cjs ./node_modules/eslint/bin/eslint.js . --max-warnings=0",
     "typecheck": "tsc --noEmit",
@@ -38,40 +38,8 @@
     "postcss": "^8.5.32",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "minimatch": "11.0.10"
   },
-  "overrides": {
-    "next": "$next",
-    "postcss": "$postcss",
-    "source-map-js": "1.2.2",
-    "@next/eslint-plugin-next": {
-      "fast-glob": "npm:tinyglobby@0.2.15"
-    },
-    "gray-matter": {
-      "js-yaml": "4.3.2"
-    },
-    "fast-uri": "3.1.9",
-    "eslint-plugin-react-hooks": {
-      "zod": "4.6.6"
-    },
-    "zod@>=4 <4.6.6": "4.6.6",
-    "@sentry/bundler-plugin-core@5.3.0": {
-      "glob": "14.0.6"
-    },
-    "@sentry/bundler-plugins@10.75.3": {
-      "glob": "14.0.6"
-    },
-    "@sentry/bundler-plugins@11": {
-      "glob": "14.0.6"
-    },
-    "glob@14.0.6": {
-      "path-scurry": "3.0.0"
-    },
-    "minimatch": {
-      ".": "11.0.8",
-      "@isaacs/nonrecursive-glob-match": "1.1.0"
-    },
-    "glob@>=13.0.5 <14.0.6": "14.0.6",
-    "cross-spawn": "7.1.0"
-  }
+  "packageManager": "pnpm@10.27.0"
 }

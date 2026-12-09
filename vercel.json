@@ -1,6 +1,6 @@
 {
-  "buildCommand": "npm run build",
-  "installCommand": "npm install",
+  "buildCommand": "pnpm --dir web run build",
+  "installCommand": "pnpm install --frozen-lockfile --ignore-scripts",
   "headers": [
     {
       "source": "/(.*)",
