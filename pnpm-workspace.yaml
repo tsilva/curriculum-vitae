@@ -3,13 +3,10 @@ packages:
 
 # Each deployable package keeps its lockfile in its own directory.
 sharedWorkspaceLockfile: false
-minimumReleaseAge: 10080
+minimumReleaseAge: 1440
 blockExoticSubdeps: true
 ignoreScripts: true
 
-# Previously approved exact security update.
-minimumReleaseAgeExclude:
-  - source-map-js@1.2.2
 
 overrides:
   "next": "16.4.5"
