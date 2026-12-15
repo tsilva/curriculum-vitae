@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import githubRepos from "../../web/src/data/github-data.json";
 
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=",
@@ -95,7 +96,7 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
     "href", "https://www.linkedin.com/in/engtiagosilva/"
   );
   await hero.getByRole("link", { name: /see what I've built/i }).click();
-  await expect(page.locator("#projects")).toBeInViewport();
+  await expect(page.locator("section#projects")).toBeInViewport();
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
   await expect(projectCard).toBeVisible();
@@ -165,9 +166,8 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
 
   await page.goto("/");
 
-  await page.locator("#projects").scrollIntoViewIfNeeded();
-
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
+  await projectCard.scrollIntoViewIfNeeded();
   await expect(projectCard).toBeVisible();
   await projectCard.click();
 
@@ -276,8 +276,16 @@ test("technology search trims spaces and filter controls expose state and matchi
   await expect(projects.getByRole("status")).toContainText(/of 59 projects/);
 
   const openSource = page.locator("#opensource");
-  await openSource.getByRole("button", { name: "Python [28]", exact: true }).click();
-  await expect(openSource.getByRole("status")).toContainText(/of 28 matching repositories\s*\(50 total\)/);
+  // The GitHub snapshot changes independently of the homepage.
+  const repos = githubRepos.filter((repo) => !/^(template|sandbox)-/.test(repo.name));
+  const pythonCount = repos.filter((repo) => repo.language === "Python").length;
+  const pythonFilter = openSource.getByRole("button", { name: `Python [${pythonCount}]`, exact: true });
+  await expect(openSource.getByRole("status")).toContainText(`of ${repos.length} repositories`);
+  await pythonFilter.click();
+  await expect(pythonFilter).toHaveAttribute("aria-pressed", "true");
+  await expect(openSource.getByRole("status")).toContainText(
+    new RegExp(`of ${pythonCount} matching repositories\\s*\\(${repos.length} total\\)`)
+  );
 });
 
 test("section navigation stays clear of the project filter controls", async ({ page }) => {
