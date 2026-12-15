@@ -2,11 +2,13 @@
 
 import { useEffect, useState, type ComponentType } from "react";
 
-export function DeferredMatrixRain() {
-  const [Rain, setRain] = useState<ComponentType | null>(null);
+type RainProps = { running: boolean };
+
+export function DeferredMatrixRain({ running }: RainProps) {
+  const [Rain, setRain] = useState<ComponentType<RainProps> | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!running || Rain) return;
 
     let active = true;
     let observer: PerformanceObserver | undefined;
@@ -43,7 +45,7 @@ export function DeferredMatrixRain() {
       observer?.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [running, Rain]);
 
-  return Rain ? <Rain /> : null;
+  return Rain ? <Rain running={running} /> : null;
 }

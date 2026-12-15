@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { versionedAssetPath } from "@/lib/cache-token";
 import { SocialLinks } from "./SocialLinks";
+import { HeroHud } from "./HeroHud";
 import styles from "./Hero.module.css";
 
 const tynkerMilestone =
@@ -10,11 +11,26 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 export function Hero() {
   return (
     <section id="hero" aria-labelledby="name" className={styles.hero}>
-      <div className={styles.frame} aria-hidden="true" />
       <SocialLinks className={styles.social} />
 
-      <div className={styles.portrait}>
-        <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={116} height={116} preload />
+      <div className={styles.scanLabel} aria-hidden="true">◈ SCAN COMPLETE ◈</div>
+      <div className={styles.subject} aria-hidden="true">SUBJECT IDENTIFIED</div>
+      <div className={styles.target}>
+        <div className={styles.identity} aria-hidden="true">
+          <strong>■ SCAN ACTIVE</strong>
+          <span>ID: <b>TSV-1984</b></span>
+          <span>CLASS: <em>ENGINEER</em></span>
+          <span>THREAT: <b>NONE</b></span>
+        </div>
+        <div className={styles.portrait}>
+          <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={116} height={116} preload />
+          <div className={styles.scanner} aria-hidden="true" />
+        </div>
+        <div className={styles.coordinates} aria-hidden="true">
+          <strong>REC <i>●</i></strong>
+          <span>LAT: <b>38.7223</b></span>
+          <span>LON: <b>-9.1393</b></span>
+        </div>
       </div>
       <h1 id="name">TIAGO SILVA</h1>
       <p className={styles.role}>Founding Engineer <span>Full-Stack &amp; AI</span></p>
@@ -48,6 +64,7 @@ export function Hero() {
         <span>Based in Portugal</span>
         <span>Open to remote US roles</span>
       </p>
+      <HeroHud />
     </section>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Orbitron, Share_Tech_Mono, Fira_Code } from "next/font/google";
 import { ClientServices } from "@/components/ClientServices";
-import { DeferredMatrixRain } from "@/components/DeferredMatrixRain";
 import { siteUrl } from "@/lib/site-config";
 import { versionedAssetPath } from "@/lib/cache-token";
 import {
@@ -145,7 +144,6 @@ export default function RootLayout({
         />
       </head>
       <body className="font-[family-name:var(--font-body)] dot-grid scanlines crt-vignette antialiased">
-        <DeferredMatrixRain />
         {children}
         <ClientServices enableSpeedInsights={ENABLE_SPEED_INSIGHTS} />
       </body>

@@ -70,6 +70,30 @@ function trackBrowserIssues(page: Page) {
   };
 }
 
+test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const hero = page.locator("#hero");
+  const rain = hero.locator("canvas");
+  const pause = hero.getByRole("button", { name: "Pause HUD animations" });
+  const resume = hero.getByRole("button", { name: "Resume HUD animations" });
+  await expect(hero.getByText("KIROSHI OPTICS MK.4")).toBeVisible();
+  await expect(hero.getByText("SUBJECT IDENTIFIED")).toBeVisible();
+  await expect(rain).toBeVisible();
+  await pause.click();
+  await expect(resume).toBeVisible();
+  await expect(hero.locator('[data-running="false"]')).toHaveCount(1);
+  await resume.click();
+  await expect(hero.locator('[data-running="true"]')).toHaveCount(1);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(rain).toBeHidden();
+  await expect(pause).toBeHidden();
+  await expect(hero.locator('[data-running="false"]')).toHaveCount(1);
+  await expect(hero.getByRole("heading", { name: /tiago silva/i })).toBeVisible();
+});
+
 test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
@@ -214,7 +238,8 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   const contact = page.getByRole("link", { name: /let's talk on linkedin/i });
   const work = page.getByRole("link", { name: /see what I've built/i });
   const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
-  for (const action of [contact, work]) {
+  const pause = hero.getByRole("button", { name: "Pause HUD animations" });
+  for (const action of [contact, work, pause]) {
     await expect(action).toBeVisible();
     expect(await action.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(navTop);
   }
