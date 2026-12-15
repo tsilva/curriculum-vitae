@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { versionedAssetPath } from "@/lib/cache-token";
+import { SocialLinks } from "./SocialLinks";
 import styles from "./Hero.module.css";
 
 const tynkerMilestone =
@@ -9,13 +10,11 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
 export function Hero() {
   return (
     <section id="hero" aria-labelledby="name" className={styles.hero}>
-      <div className={styles.frame} aria-hidden="true">
-        <div className={styles.optics}>◈ &nbsp; KIROSHI OPTICS MK.4 &nbsp; ◈</div>
-        <div className={styles.signal}><span /></div>
-      </div>
+      <div className={styles.frame} aria-hidden="true" />
+      <SocialLinks className={styles.social} />
 
       <div className={styles.portrait}>
-        <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={105} height={105} preload />
+        <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={116} height={116} preload />
       </div>
       <h1 id="name">TIAGO SILVA</h1>
       <p className={styles.role}>Founding Engineer <span>Full-Stack &amp; AI</span></p>
@@ -39,6 +38,24 @@ export function Hero() {
         </li>
       </ul>
 
+      <div className={styles.actions}>
+        <a href="https://www.linkedin.com/in/engtiagosilva/" {...external} aria-label="Let's talk on LinkedIn">
+          Let&apos;s talk <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#projects">See what I&apos;ve built <span aria-hidden="true">↓</span></a>
+      </div>
+      <p className={styles.location}>
+        <span>Based in Portugal</span>
+        <span>Open to remote US roles</span>
+      </p>
+    </section>
+  );
+}
+
+export function CareerIntro() {
+  return (
+    <section className={styles.story} aria-labelledby="career-heading">
+      <h2 id="career-heading"><span aria-hidden="true">&gt;</span> BACKSTORY</h2>
       <div className={styles.bio}>
         <p>
           Started at <strong>Microsoft</strong>. <span className={styles.coFounder}>Co-founded <strong>Hive Solutions</strong>.</span>
@@ -72,38 +89,28 @@ export function Hero() {
             </span>
           </span>
         </p>
-      </div>
-
-      <p className={styles.now}>Now Fully AI-pilled.</p>
-      <div className={styles.links}>
-        <a
-          href="https://github.com/tsilva/college-cerebro"
-          {...external}
-          title="In 2005, I wrote my first neural network from scratch in C++."
-          aria-label="Early symptoms in 2005. My first neural network, written from scratch in C++, on GitHub"
-        >
-          Early symptoms in 2005<span aria-hidden="true">&nbsp;↗</span>
-        </a>
-        <span aria-hidden="true">·</span>
-        <a
-          href="https://github.com/tsilva?tab=repositories"
-          {...external}
-          title="See what I’ve been building on GitHub."
-          aria-label="Coding agents made it worse. Explore my GitHub repositories"
-        >
-          Coding agents made it worse<span aria-hidden="true">&nbsp;↗</span>
-        </a>
-      </div>
-
-      <p className={styles.location}>
-        <span>Based in Portugal</span>
-        <span>Open to remote opportunities with US teams</span>
-      </p>
-      <div className={styles.actions}>
-        <a href="https://www.linkedin.com/in/engtiagosilva/" {...external} aria-label="Let's talk on LinkedIn">
-          Let&apos;s talk <span aria-hidden="true">↗</span>
-        </a>
-        <a href="#projects">See what I&apos;ve built <span aria-hidden="true">↓</span></a>
+        <div>
+          <p className={styles.now}>Now Fully AI-pilled.</p>
+          <div className={styles.links}>
+            <a
+              href="https://github.com/tsilva/college-cerebro"
+              {...external}
+              title="In 2005, I wrote my first neural network from scratch in C++."
+              aria-label="Early symptoms in 2005. My first neural network, written from scratch in C++, on GitHub"
+            >
+              Early symptoms in 2005<span aria-hidden="true">&nbsp;↗</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/tsilva?tab=repositories"
+              {...external}
+              title="See what I’ve been building on GitHub."
+              aria-label="Coding agents made it worse. Explore my GitHub repositories"
+            >
+              Coding agents made it worse<span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

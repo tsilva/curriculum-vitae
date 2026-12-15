@@ -86,10 +86,18 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
     "60+ Projects shipped",
     "100M+ Users served",
   ]);
-  await expect(hero.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
+  const profiles = hero.getByRole("navigation", { name: "Social profiles" });
+  const links = profiles.getByRole("link");
+  await expect(links).toHaveCount(5);
+  expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("aria-label"))))
+    .toEqual(["GitHub", "X", "LinkedIn", "Hugging Face", "YouTube"]);
+  await expect(profiles).toHaveCSS("flex-direction", "column");
+  const story = page.getByRole("region", { name: /backstory/i });
+  await expect(story).not.toBeInViewport();
+  await expect(story.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
     "href", "https://github.com/tsilva/college-cerebro"
   );
-  await expect(hero.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
+  await expect(story.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
     "href", "https://github.com/tsilva?tab=repositories"
   );
   await expect(hero.getByRole("link", { name: /let's talk/i })).toHaveAttribute(
@@ -197,6 +205,12 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   const mobileNav = page.locator("nav").filter({ has: page.getByRole("link", { name: "EDU", exact: true }) }).last();
   await expect(mobileNav).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
+  const hero = page.locator("#hero");
+  const profiles = hero.getByRole("navigation", { name: "Social profiles" });
+  await expect(profiles).toHaveCSS("flex-direction", "row");
+  await expect(profiles).toBeInViewport({ ratio: 1 });
+  expect(await profiles.evaluate((el) => el.getBoundingClientRect().bottom))
+    .toBeLessThan(await hero.getByRole("img", { name: "Tiago Silva" }).evaluate((el) => el.getBoundingClientRect().top));
   const contact = page.getByRole("link", { name: /let's talk on linkedin/i });
   const work = page.getByRole("link", { name: /see what I've built/i });
   const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
