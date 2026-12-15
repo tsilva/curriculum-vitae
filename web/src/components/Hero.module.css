@@ -199,7 +199,9 @@
 .portrait:hover .scanner::before { animation-duration: 1.55s; }
 
 .hero:has(.frame[data-running="false"]) .coordinates i,
-.hero:has(.frame[data-running="false"]) .scanner::before {
+.hero:has(.frame[data-running="false"]) .scanner::before,
+.hero:has(.frame[data-running="false"]) .portrait::before,
+.hero:has(.frame[data-running="false"]) .portrait::after {
   animation-play-state: paused;
 }
 
@@ -263,8 +265,35 @@
 
 .portrait::after {
   inset: -13px;
-  background: repeating-conic-gradient(#ff507788 0 1deg, transparent 1deg 6deg);
+  /* Brighter index marks make the rotation readable among the fine ticks. */
+  background:
+    repeating-conic-gradient(#ff668bcc 0 1.5deg, transparent 1.5deg 30deg),
+    repeating-conic-gradient(#ff507788 0 1deg, transparent 1deg 6deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+}
+
+/* Each ring turns past its target, settles back and holds focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .portrait::before { animation: focus-arcs 5.8s cubic-bezier(.36, 0, .18, 1) infinite; }
+  .portrait::after { animation: focus-ticks 7.3s cubic-bezier(.42, 0, .24, 1) .16s infinite; }
+}
+
+@keyframes focus-arcs {
+  0%, 91%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(58deg); }
+  17%, 39% { transform: rotate(51deg); }
+  55% { transform: rotate(-24deg); }
+  61%, 79% { transform: rotate(-18deg); }
+  87% { transform: rotate(3deg); }
+}
+
+@keyframes focus-ticks {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  11% { transform: rotate(-39deg); }
+  15%, 32% { transform: rotate(-34deg); }
+  47% { transform: rotate(28deg); }
+  52%, 70% { transform: rotate(23deg); }
+  81% { transform: rotate(-3deg); }
 }
 
 .hero h1 {
@@ -460,7 +489,7 @@
 }
 
 .actions span { font-size: 18px; }
-.actions a:last-child span { color: var(--neon); }
+.actions a + a span { color: var(--neon); }
 .hero .actions a:first-child {
   gap: 15px;
   padding: 0 24px;
@@ -473,6 +502,8 @@
 }
 
 .hero .actions a:first-child:focus-visible { clip-path: none; }
+.hero .actions a:only-child { --neon: #54baff; }
+.hero .actions a:only-child:is(:hover, :focus-visible) { --neon: #85d2ff; }
 
 @media (min-width: 96rem) {
   .hero { --nav: 0px; }
@@ -555,7 +586,7 @@
   .identity span, .coordinates span { display: none; }
   .actions { gap: 12px; margin-inline: -8px; }
   .hero .actions a:first-child { padding: 0 11px; font-size: 12px; }
-  .actions a:last-child { font-size: 11.5px; gap: 5px; }
+  .actions a + a { font-size: 11.5px; gap: 5px; }
   .location { font-size: 11.5px; }
   .story { padding-inline: 13px; }
   .bio > * { padding-left: 18px; }

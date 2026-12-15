@@ -5,3 +5,6 @@ function normalizeSiteUrl(url: string): string {
 }
 
 export const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL);
+
+// Restore the LinkedIn button, secondary Projects link and availability line together.
+export const showHiringCTA = false;

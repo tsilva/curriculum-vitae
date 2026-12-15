@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import githubRepos from "../../web/src/data/github-data.json";
+import { showHiringCTA } from "../../web/src/lib/site-config";
 
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=",
@@ -78,18 +79,31 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
   const rain = hero.locator("canvas");
   const pause = hero.getByRole("button", { name: "Pause HUD animations" });
   const resume = hero.getByRole("button", { name: "Resume HUD animations" });
+  const portrait = hero.getByRole("img", { name: "Tiago Silva" });
+  const ringStyles = () => portrait.evaluate((image) =>
+    ["::before", "::after"].map((pseudo) => {
+      const style = getComputedStyle(image.parentElement!, pseudo);
+      return { name: style.animationName, duration: style.animationDuration, state: style.animationPlayState };
+    })
+  );
   await expect(hero.getByText("KIROSHI OPTICS MK.4")).toBeVisible();
   await expect(hero.getByText("SUBJECT IDENTIFIED")).toBeVisible();
   await expect(rain).toBeVisible();
+  const [arcs, ticks] = await ringStyles();
+  expect([arcs.name, ticks.name]).not.toContain("none");
+  expect(arcs.duration).not.toBe(ticks.duration);
   await pause.click();
   await expect(resume).toBeVisible();
   await expect(hero.locator('[data-running="false"]')).toHaveCount(1);
+  expect((await ringStyles()).map((ring) => ring.state)).toEqual(["paused", "paused"]);
   await resume.click();
   await expect(hero.locator('[data-running="true"]')).toHaveCount(1);
+  expect((await ringStyles()).map((ring) => ring.state)).toEqual(["running", "running"]);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(rain).toBeHidden();
   await expect(pause).toBeHidden();
+  expect((await ringStyles()).map((ring) => ring.name)).toEqual(["none", "none"]);
   await expect(hero.locator('[data-running="false"]')).toHaveCount(1);
   await expect(hero.getByRole("heading", { name: /tiago silva/i })).toBeVisible();
 });
@@ -124,10 +138,18 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
   await expect(story.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
     "href", "https://github.com/tsilva?tab=repositories"
   );
-  await expect(hero.getByRole("link", { name: /let's talk/i })).toHaveAttribute(
-    "href", "https://www.linkedin.com/in/engtiagosilva/"
-  );
-  await hero.getByRole("link", { name: /see what I've built/i }).click();
+  const contact = hero.getByRole("link", { name: /let's talk/i });
+  const work = hero.getByRole("link", { name: /see what I've built/i });
+  if (showHiringCTA) {
+    await expect(contact).toHaveAttribute("href", "https://www.linkedin.com/in/engtiagosilva/");
+  } else {
+    await expect(contact).toHaveCount(0);
+    await expect(work).toHaveCSS("font-weight", "600");
+  }
+  await expect(hero.getByText("Based in Portugal")).toHaveCount(showHiringCTA ? 1 : 0);
+  await expect(hero.getByText("Open to remote US roles")).toHaveCount(showHiringCTA ? 1 : 0);
+  await expect(work).toHaveAttribute("href", "#projects");
+  await work.click();
   await expect(page.locator("section#projects")).toBeInViewport();
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
@@ -239,7 +261,7 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   const work = page.getByRole("link", { name: /see what I've built/i });
   const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
   const pause = hero.getByRole("button", { name: "Pause HUD animations" });
-  for (const action of [contact, work, pause]) {
+  for (const action of showHiringCTA ? [contact, work, pause] : [work, pause]) {
     await expect(action).toBeVisible();
     expect(await action.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(navTop);
   }

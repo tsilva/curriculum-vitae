@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { versionedAssetPath } from "@/lib/cache-token";
+import { showHiringCTA } from "@/lib/site-config";
 import { SocialLinks } from "./SocialLinks";
 import { HeroHud } from "./HeroHud";
 import styles from "./Hero.module.css";
@@ -55,15 +56,19 @@ export function Hero() {
       </ul>
 
       <div className={styles.actions}>
-        <a href="https://www.linkedin.com/in/engtiagosilva/" {...external} aria-label="Let's talk on LinkedIn">
-          Let&apos;s talk <span aria-hidden="true">↗</span>
-        </a>
+        {showHiringCTA && (
+          <a href="https://www.linkedin.com/in/engtiagosilva/" {...external} aria-label="Let's talk on LinkedIn">
+            Let&apos;s talk <span aria-hidden="true">↗</span>
+          </a>
+        )}
         <a href="#projects">See what I&apos;ve built <span aria-hidden="true">↓</span></a>
       </div>
-      <p className={styles.location}>
-        <span>Based in Portugal</span>
-        <span>Open to remote US roles</span>
-      </p>
+      {showHiringCTA && (
+        <p className={styles.location}>
+          <span>Based in Portugal</span>
+          <span>Open to remote US roles</span>
+        </p>
+      )}
       <HeroHud />
     </section>
   );
