@@ -84,7 +84,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Tiago Silva",
-    jobTitle: "AI-Powered Fullstack Software Engineer",
+    jobTitle: "Founding Engineer",
     description: SITE_DESCRIPTION,
     url: siteUrl,
     image: versionedAssetPath(`${siteUrl}/avatar.webp`),

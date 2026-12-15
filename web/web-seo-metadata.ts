@@ -3,9 +3,9 @@ import { versionedAssetPath } from "./src/lib/cache-token";
 
 export const APP_THEME_COLOR = "#00E6E6";
 
-export const SITE_TITLE = "Tiago Silva | AI-Powered Fullstack Software Engineer CV";
+export const SITE_TITLE = "Tiago Silva | Founding Engineer · Full-Stack & AI";
 export const SITE_DESCRIPTION =
-  "AI-powered Fullstack Software Engineer with 20+ years of experience across AI, deep learning, full-stack engineering, Microsoft, Tynker, and 60+ shipped projects.";
+  "Founding engineer based in Portugal with 20+ years shipping software, including 10+ years working remotely for US companies. Full-stack engineering and AI.";
 
 const payload: Omit<Metadata, "metadataBase"> = {
   title: SITE_TITLE,
@@ -13,7 +13,7 @@ const payload: Omit<Metadata, "metadataBase"> = {
   keywords: [
     "Tiago Silva",
     "software engineer",
-    "AI-powered Fullstack Software Engineer",
+    "founding engineer",
     "software engineer CV",
     "AI engineer",
     "AI research engineer",

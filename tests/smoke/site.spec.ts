@@ -76,9 +76,26 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /tiago silva/i })).toBeVisible();
-  await expect(page.getByText(/fullstack software engineer/i)).toBeVisible();
-
-  await page.locator("#projects").scrollIntoViewIfNeeded();
+  const hero = page.locator("#hero");
+  await expect(hero.getByText(/founding engineer/i)).toContainText("Full-Stack & AI");
+  await expect(hero.getByText(/give me a hard problem/i)).toBeVisible();
+  await expect(hero.getByRole("listitem")).toHaveText([
+    "20+ Years shipping software",
+    "10+ yrs Remote for US companies",
+    "60+ Projects shipped",
+    "100M+ Users served",
+  ]);
+  await expect(hero.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
+    "href", "https://github.com/tsilva/college-cerebro"
+  );
+  await expect(hero.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
+    "href", "https://github.com/tsilva?tab=repositories"
+  );
+  await expect(hero.getByRole("link", { name: /let's talk/i })).toHaveAttribute(
+    "href", "https://www.linkedin.com/in/engtiagosilva/"
+  );
+  await hero.getByRole("link", { name: /see what I've built/i }).click();
+  await expect(page.locator("#projects")).toBeInViewport();
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
   await expect(projectCard).toBeVisible();
@@ -179,6 +196,14 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   await page.goto("http://127.0.0.1:4173/");
   const mobileNav = page.locator("nav").filter({ has: page.getByRole("link", { name: "EDU", exact: true }) }).last();
   await expect(mobileNav).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const contact = page.getByRole("link", { name: /let's talk on linkedin/i });
+  const work = page.getByRole("link", { name: /see what I've built/i });
+  const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
+  for (const action of [contact, work]) {
+    await expect(action).toBeVisible();
+    expect(await action.evaluate((el) => el.getBoundingClientRect().bottom)).toBeLessThan(navTop);
+  }
 
   await mobileNav.getByRole("link", { name: "EDU", exact: true }).click();
   await expect(page).toHaveURL(/#education$/);

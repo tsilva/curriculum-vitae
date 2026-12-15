@@ -11,7 +11,6 @@ import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
 const publicGithubRepos = githubRepos.filter(
   (repo) => !repo.name.startsWith("template-") && !repo.name.startsWith("sandbox-")
 );
-const ossCount = publicGithubRepos.length;
 const relatedSites = publicGithubRepos.filter(
   (repo) =>
     repo.homepageUrl &&
@@ -25,7 +24,7 @@ export default function Home() {
       <ScrollRevealProvider>
         <Nav />
         <main>
-          <Hero ossCount={ossCount} />
+          <Hero />
           <Backstory tldr={cvData.tldr} />
           <Experience employers={cvData.employers} />
           <aside aria-label="RELATED_SITES" className="sr-only">
