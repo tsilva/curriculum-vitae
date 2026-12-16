@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   audit:
-    uses: tsilva/.github/.github/workflows/daily-lighthouse.yml@2b59b6b44f77fbea8925c9c5f6bc7c33761dcd27
+    uses: tsilva/.github/.github/workflows/daily-lighthouse.yml@8c46fca16eb2f3433c32fca3ef79e95d102857f3
     with:
       url: "https://www.tsilva.eu/"
       shared-browser: true
