@@ -266,6 +266,60 @@
         "image": "/project-cards/topshelf.webp",
         "video": "/project-cards/topshelf.mp4"
       }
+    },
+    "us-likey": {
+      "card": {
+        "image": "/project-cards/us-likey.webp",
+        "video": "/project-cards/us-likey.mp4"
+      }
+    },
+    "win-atlas": {
+      "card": {
+        "image": "/project-cards/win-atlas.webp",
+        "video": "/project-cards/win-atlas.mp4"
+      }
+    },
+    "active-heroes": {
+      "card": {
+        "image": "/project-cards/active-heroes.webp",
+        "video": "/project-cards/active-heroes.mp4"
+      }
+    },
+    "furtile": {
+      "card": {
+        "image": "/project-cards/furtile.webp",
+        "video": "/project-cards/furtile.mp4"
+      }
+    },
+    "knod": {
+      "card": {
+        "image": "/project-cards/knod.webp",
+        "video": "/project-cards/knod.mp4"
+      }
+    },
+    "map-my-fitness-challenges": {
+      "card": {
+        "image": "/project-cards/map-my-fitness-challenges.webp",
+        "video": "/project-cards/map-my-fitness-challenges.mp4"
+      }
+    },
+    "project-capture": {
+      "card": {
+        "image": "/project-cards/project-capture.webp",
+        "video": "/project-cards/project-capture.mp4"
+      }
+    },
+    "randid": {
+      "card": {
+        "image": "/project-cards/randid.webp",
+        "video": "/project-cards/randid.mp4"
+      }
+    },
+    "valettab": {
+      "card": {
+        "image": "/project-cards/valettab.webp",
+        "video": "/project-cards/valettab.mp4"
+      }
     }
   },
   "webProjects": [
