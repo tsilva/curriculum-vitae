@@ -9,6 +9,7 @@ export interface Presentation {
   summary?: string;
   image?: string;
   video?: string;
+  card?: { image: string; video?: string };
   alt?: string;
   layout?: string;
   accent?: string;
