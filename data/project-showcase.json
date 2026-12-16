@@ -10,7 +10,8 @@
     "computer-capers",
     "kaboom",
     "karl-kustomize",
-    "topshelf"
+    "topshelf",
+    "live-classes"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -142,6 +143,13 @@
       }
     },
     "live-classes": {
+      "label": "Tynker · WebRTC",
+      "summary": "I built the live classroom where teachers could switch from explaining a concept to helping students code, all in one call.",
+      "image": "/showcase/live-classes.webp",
+      "video": "/showcase/live-classes.mp4",
+      "alt": "A teacher and student share a 3D editor, then see a custom character running in Minecraft.",
+      "layout": "platformer",
+      "accent": "#63ead7",
       "card": {
         "image": "/project-cards/live-classes.webp",
         "video": "/project-cards/live-classes.mp4"
