@@ -219,10 +219,16 @@
   .tabs:has(> :nth-child(9)) button:nth-child(n+4) { border-top: 1px solid #253548; }
   /* Ten projects fit in three rows of 3, 3 and 4. */
   .tabs:has(> :nth-child(10):last-child) button:nth-child(n+7) { flex-basis: 25%; }
+  /* Keep the longest label in the wider middle row. */
+  .tabs:has(> :nth-child(11):last-child) button:is(:nth-child(-n+4), :nth-child(n+8)) { flex-basis: 25%; }
+  .tabs:has(> :nth-child(11):last-child) button:nth-child(4) { border-top: 0; }
 }
 @container (741px < width <= 1018px) {
   .tabs:has(> :nth-child(9)) button { flex-basis: 20%; padding-inline: 3px; }
   .tabs:has(> :nth-child(9)) button:nth-child(n+6) { border-top: 1px solid #253548; }
+  .tabs:has(> :nth-child(11)) button { flex-basis: 16.66%; font-size: 12px; }
+  .tabs:has(> :nth-child(11)) button:nth-child(6) { border-top: 0; }
+  .tabs:has(> :nth-child(11)) small { display: none; }
 }
 @container (width > 1018px) {
   .tabs:has(> :nth-child(7)) button {
@@ -233,6 +239,7 @@
   .tabs:has(> :nth-child(9)) button { padding-inline: 3px; }
   .tabs:has(> :nth-child(9)) small { margin-right: 5px; }
   .tabs:has(> :nth-child(10)) small { display: none; }
+  .tabs:has(> :nth-child(11)) button { font-size: 14px; }
 }
 @container (max-width: 535px) {
   .tabs:has(> :nth-child(8):last-child) {

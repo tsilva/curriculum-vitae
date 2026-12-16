@@ -9,7 +9,8 @@
     "block-ide-version-30",
     "computer-capers",
     "kaboom",
-    "karl-kustomize"
+    "karl-kustomize",
+    "topshelf"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -292,6 +293,13 @@
       }
     },
     "topshelf": {
+      "label": "Rocksauce Studios · iOS",
+      "summary": "I built the iPhone app and backend from scratch, connecting orders to a local delivery fleet in Austin.",
+      "image": "/showcase/topshelf.webp",
+      "video": "/showcase/topshelf.mp4",
+      "alt": "TopShelf’s Austin launch screen, beer catalog and cart, followed by the delivery confirmation on an iPhone.",
+      "layout": "arena",
+      "accent": "#ff8899",
       "card": {
         "image": "/project-cards/topshelf.webp",
         "video": "/project-cards/topshelf.mp4"
