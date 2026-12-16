@@ -55,9 +55,13 @@ Manual and secret-change dispatches still require successful CI and bypass this 
 
 Only anonymous HTTPS GET and HEAD requests to `https://www.tsilva.eu/`
 without query strings, cookies, authorization, range or framework headers
-are eligible. Keep the browser revalidating and the edge lifetime at 20
-seconds. A successful purge response alone does not establish freshness.
-The short lifetime bounds stale HTML if an edge misses invalidation.
+are eligible. The homepage uses build-time data. Browsers revalidate on
+every visit and Cloudflare follows the 24-hour Cloudflare-CDN-Cache-Control
+header in web/vercel.json. Include PURGE in the method filter alongside
+GET and HEAD so URL invalidation matches the same key. Check any later
+bypass rules as well. A missed purge can leave old HTML for up to a day.
+Warm the old page, then confirm a fresh response and a HIT for the new
+release in the same Cloudflare location before the old entry expires.
 The separate pinned `refresh-cv.yml` job checks promotion evidence
 before purging that exact URL. It has no checkout and never purges the zone.
 The release browser verifies the new HTML and its script and stylesheet
