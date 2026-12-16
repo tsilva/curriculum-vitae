@@ -217,6 +217,8 @@
 @container (max-width: 741px) {
   .tabs:has(> :nth-child(9)) button { flex-basis: 33%; }
   .tabs:has(> :nth-child(9)) button:nth-child(n+4) { border-top: 1px solid #253548; }
+  /* Ten projects fit in three rows of 3, 3 and 4. */
+  .tabs:has(> :nth-child(10):last-child) button:nth-child(n+7) { flex-basis: 25%; }
 }
 @container (741px < width <= 1018px) {
   .tabs:has(> :nth-child(9)) button { flex-basis: 20%; padding-inline: 3px; }
@@ -230,6 +232,7 @@
   }
   .tabs:has(> :nth-child(9)) button { padding-inline: 3px; }
   .tabs:has(> :nth-child(9)) small { margin-right: 5px; }
+  .tabs:has(> :nth-child(10)) small { display: none; }
 }
 @container (max-width: 535px) {
   .tabs:has(> :nth-child(8):last-child) {

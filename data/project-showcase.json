@@ -8,7 +8,8 @@
     "collaborative-learning-system",
     "block-ide-version-30",
     "computer-capers",
-    "kaboom"
+    "kaboom",
+    "karl-kustomize"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -224,6 +225,13 @@
       }
     },
     "karl-kustomize": {
+      "label": "Karl Lagerfeld · E-commerce",
+      "summary": "I led development of the store where shoppers designed their own Karl Lagerfeld sneakers and ordered the pair they created.",
+      "image": "/showcase/karl-kustomize.webp",
+      "video": "/showcase/karl-kustomize.mp4",
+      "alt": "A shopper changes the stripe to burgundy and rotates the sneaker. The matching pair appears in hand and on foot.",
+      "layout": "arena",
+      "accent": "#ffafbf",
       "card": {
         "image": "/project-cards/karl-kustomize.webp",
         "video": "/project-cards/karl-kustomize.mp4"
