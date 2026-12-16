@@ -1,5 +1,5 @@
 import type { Project } from "@/types/cv";
-import { CornerBrackets } from "./CornerBrackets";
+import { overrides } from "@/lib/project-showcase";
 
 interface ProjectCardProps {
   project: Project;
@@ -7,42 +7,32 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onClick }: ProjectCardProps) {
+  const info = overrides[project.id];
+  const label = info?.label?.split(" · ").pop() ?? project.start;
+
   return (
-    <button
-      onClick={onClick}
-      aria-label={`Open details for ${project.title}`}
-      className="card-glow bg-surface border border-cyan/20 rounded-sm p-6 text-left w-full h-full cursor-pointer transition-all hover:border-cyan/40 hover:shadow-[0_0_20px_rgba(0,230,230,0.1),0_0_40px_rgba(0,230,230,0.05)] group flex flex-col relative"
-    >
-      <CornerBrackets />
-
-      <div className="flex-1 flex flex-col">
-        <div className="flex items-start justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="text-2xl flex-shrink-0">{project.emoji}</span>
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-cool-white group-hover:text-cyan transition-colors truncate glitch-hover">
-          {project.title}
+    <article className="card-glow bg-gradient-to-br from-[#132233] to-[#101926] border border-[#263f54] p-5 w-full h-full transition-colors hover:border-cyan/70 focus-within:border-cyan group flex flex-col relative">
+      <div className="flex items-baseline flex-wrap justify-between gap-2 mb-3">
+        <h3 className="font-[family-name:var(--font-display)] text-[17px] font-semibold text-cool-white group-hover:text-cyan [overflow-wrap:anywhere]">
+          {info?.name ?? project.title}
         </h3>
-          </div>
-          <span className="font-[family-name:var(--font-mono)] text-sm text-steel-dim flex-shrink-0">
-            <span className="text-cyan/70">{"//"}</span> {project.start}
-          </span>
-        </div>
-
-        <p
-          className="text-sm text-steel leading-[1.7] mb-4 line-clamp-3 [&_a]:text-cyan [&_a]:hover:underline"
-          dangerouslySetInnerHTML={{ __html: project.tldr }}
-        />
-      </div>
-
-      {/* Quick links - always at footer */}
-      <div className="flex items-center gap-3 mt-auto pt-3 border-t border-cyan/10 justify-between">
-        <span className="flex items-center gap-2 text-xs font-[family-name:var(--font-mono)] text-steel-dim group-hover:text-cyan transition-colors">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          Click for details
+        <span className="font-[family-name:var(--font-mono)] text-xs text-steel-dim">
+          {label}
         </span>
-        <div className="flex gap-3">
+      </div>
+      <div className="text-[15px] leading-[1.52] text-[#bdcfe1] font-sans mb-4 [&_a]:relative [&_a]:z-10 [&_a]:text-cyan [&_a]:hover:underline">
+        {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
+      </div>
+      <div className="flex items-center gap-3 mt-auto justify-between">
+        <button
+          type="button"
+          onClick={onClick}
+          aria-label={`Open details for ${project.title}`}
+          className="flex flex-1 items-center justify-between cursor-pointer text-xs font-[family-name:var(--font-mono)] text-cyan after:absolute after:inset-0"
+        >
+          Details <span aria-hidden="true">↗</span>
+        </button>
+        <div className="flex gap-2 relative">
           {project.links.length > 0 && project.links.slice(0, 3).map((link) => {
           // Skip Google Photos links if we have local gallery (shown in modal instead)
           if (project.gallery && project.gallery.length > 0 && /photos\.(app\.goo\.gl|google\.com)/.test(link.url)) {
@@ -88,7 +78,6 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${link.label} for ${project.title}`}
-            onClick={(e) => e.stopPropagation()}
             className="group/link relative text-steel hover:text-cyan transition-colors p-1.5 hover:shadow-[0_0_10px_rgba(0,230,230,0.15)]"
           >
             {icon}
@@ -101,6 +90,6 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
         })}
         </div>
       </div>
-    </button>
+    </article>
   );
 }

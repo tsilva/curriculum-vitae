@@ -2,6 +2,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { execSync } from "child_process";
+import { overrides, projectShowcase } from "../web/src/lib/project-showcase";
 import {
   readFrontmatterFiles,
   parseStartField,
@@ -254,6 +255,17 @@ function main() {
         ...(gallery ? { gallery } : {}),
       };
     });
+
+  // Fail the build on a typo before the browser ever sees a broken showcase.
+  const { newest } = projectShowcase(projects_db);
+  for (const [id, { image }] of Object.entries(overrides)) {
+    if (!newest.some(project => project.id === id)) {
+      throw new Error(`project-showcase.json: unknown override "${id}"`);
+    }
+    if (image && !fs.existsSync(path.join(ROOT, "web/public", image))) {
+      throw new Error(`project-showcase.json: missing cover for "${id}" at ${image}`);
+    }
+  }
 
   // Read misc from YAML
   const misc = readYaml(path.join(DATA_DIR, "misc.yaml"));

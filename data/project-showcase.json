@@ -1,0 +1,87 @@
+{
+  "featured": [
+    "byjus-coding-cup",
+    "help-agent",
+    "scummbench"
+  ],
+  "libraryOrder": [
+    "lynker",
+    "minecraft-editor",
+    "academy-sports-live-fit"
+  ],
+  "topics": {
+    "AI": ["scummbench", "help-agent", "neuralj"],
+    "Games": [
+      "minecraft-editor", "block-ide-arcade-maker", "byjus-coding-cup", "scummbench",
+      "crystal-clash", "minecraft-education-edition-integration", "mythicraft",
+      "kaboom", "fresh-deck-poker", "mariachi", "panzerini", "computer-capers"
+    ],
+    "Platform": [
+      "lynker", "live-classes", "quizzer", "coaching-system", "collaborative-learning-system",
+      "block-ide-version-30", "tynker-php-mongodb-odm", "colony-framework", "frontdoor", "take-the-bill"
+    ],
+    "Mobile": [
+      "academy-sports-live-fit", "byjus-coding-cup", "minecraft-editor", "kaboom",
+      "myswear-harrods-holographic-pyramid", "details-pal", "dont-mess-with-texas-report-a-litterer",
+      "energi-coach", "speakwrite", "talkit", "topshelf", "us-likey", "win-atlas", "active-heroes",
+      "furtile", "knod", "map-my-fitness-challenges", "project-capture", "randid", "valettab", "wego",
+      "clockadoodle", "discover-your-city", "rocklobby-ios-app", "schoooools"
+    ]
+  },
+  "overrides": {
+    "byjus-coding-cup": {
+      "name": "Coding Cup",
+      "label": "Tynker · Game engine",
+      "summary": "Kids coached soccer teams with code. I built the engine that ran millions of matches.",
+      "image": "/showcase/coding-cup.jpg",
+      "alt": "A team closing in on the goal in Coding Cup",
+      "layout": "match",
+      "accent": "#ffdf51"
+    },
+    "help-agent": {
+      "label": "Tynker · Production AI",
+      "summary": "I built and ran Tynker’s AI assistant for parents and schools, including the tools to test its answers.",
+      "image": "/showcase/help-agent.jpg",
+      "alt": "Tynker’s AI assistant answering a parent’s question",
+      "layout": "chat",
+      "accent": "#79c6ff"
+    },
+    "scummbench": {
+      "label": "Personal project · AI agents",
+      "summary": "I learned English playing adventure games. Now I use them to test AI agents.",
+      "image": "/showcase/scummbench.webp",
+      "alt": "ScummBench pixel art detective",
+      "layout": "logo",
+      "accent": "#71f8d3"
+    },
+    "lynker": {
+      "label": "Platform",
+      "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding."
+    },
+    "minecraft-editor": {
+      "label": "Games",
+      "summary": "A 3D editor kids used to create millions of Minecraft assets."
+    },
+    "academy-sports-live-fit": {
+      "name": "LIVE FIT",
+      "label": "Mobile",
+      "summary": "I fixed a partner’s SDK. They invited me to work on their own app."
+    }
+  },
+  "webProjects": [
+    {
+      "id": "scummbench",
+      "title": "ScummBench",
+      "emoji": "🧭",
+      "tldr": "Evaluating AI agents through adventure games.",
+      "start": "2026",
+      "client": "Personal project",
+      "technologies": ["Python", "JavaScript"],
+      "narrative": "Can an agent find the hotel laundry room? I built a benchmark that uses events inside an adventure game to check whether the agent reached its goal. The first task takes place in the opening hotel in Flight of the Amazon Queen. Results are provisional.",
+      "links": [
+        { "label": "Source on GitHub", "url": "https://github.com/tsilva/scummbench" },
+        { "label": "Benchmark results", "url": "https://github.com/tsilva/scummbench/blob/main/BENCHMARKS.md" }
+      ]
+    }
+  ]
+}

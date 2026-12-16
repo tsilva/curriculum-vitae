@@ -1,0 +1,160 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { versionedAssetPath } from "@/lib/cache-token";
+import { overrides } from "@/lib/project-showcase";
+import type { Project } from "@/types/cv";
+import styles from "./ProjectShowcase.module.css";
+
+function Cover({ project }: { project: Project }) {
+  const [failed, setFailed] = useState(false);
+  const { image, alt, layout } = overrides[project.id] ?? {};
+  const gallery = project.gallery ?? [];
+  const src = image ? versionedAssetPath(image) :
+    gallery.find(item => item.type === "image")?.path ?? gallery.find(item => item.thumbnail)?.thumbnail;
+
+  return (
+    <div className={styles.cover} data-layout={layout}>
+      {src && !failed ? (
+        <Image src={src} alt={alt ?? project.title} fill unoptimized onError={() => setFailed(true)} />
+      ) : (
+        <span aria-hidden="true">{project.emoji}</span>
+      )}
+    </div>
+  );
+}
+
+interface ShowcaseProps {
+  projects: Project[];
+  onOpen: (project: Project) => void;
+  suspended: boolean;
+}
+
+export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) {
+  const root = useRef<HTMLElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const [index, setIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const multiple = projects.length > 1;
+  const current = projects[index];
+
+  useEffect(() => {
+    if (!multiple || !root.current) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPlaying(!motion.matches);
+    let inView = false;
+    const updateVisibility = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.35;
+      updateVisibility();
+    }, { threshold: 0.35 });
+    observer.observe(root.current);
+    updatePreference();
+    motion.addEventListener("change", updatePreference);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", updatePreference);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, [multiple]);
+
+  function choose(next: number) {
+    setPlaying(false);
+    setIndex((next + projects.length) % projects.length);
+  }
+
+  function toggleExpanded() {
+    setPlaying(false);
+    setExpanded(!expanded);
+  }
+
+  if (!current) return null;
+  return (
+    <section
+      className={styles.showcase}
+      ref={root}
+      aria-label="Featured projects"
+      aria-roledescription={multiple ? "carousel" : undefined}
+      data-expanded={expanded}
+      data-running={visible && !suspended && playing}
+      style={{ "--accent": overrides[current.id]?.accent ?? "#45f5ee" } as CSSProperties}
+      onKeyDown={event => {
+        if (event.key === "Escape" && expanded) toggleExpanded();
+        if (multiple && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+          event.preventDefault();
+          choose(index + (event.key === "ArrowLeft" ? -1 : 1));
+        }
+      }}
+    >
+      <div
+        className={styles.stage}
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          start.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchEnd={event => {
+          if (!multiple || !start.current) return;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - start.current.x;
+          const dy = touch.clientY - start.current.y;
+          start.current = null;
+          if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) choose(index + (dx < 0 ? 1 : -1));
+        }}
+      >
+        <div className={styles.slides} aria-live={playing ? "off" : "polite"}>
+          {projects.map((project, i) => {
+            const info = overrides[project.id];
+            return (
+              <article key={project.id} className={styles.slide} inert={i !== index} aria-hidden={i !== index}>
+                <Cover project={project} />
+                <div className={styles.summary}>
+                  <div className={styles.label}>{info?.label ?? project.client}</div>
+                  <h3>{info?.name ?? project.title}</h3>
+                  {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
+                  <button type="button" className={styles.open} onClick={() => {
+                    setPlaying(false);
+                    onOpen(project);
+                  }}>View project <span aria-hidden="true">→</span></button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <button type="button" className={styles.zoom} aria-expanded={expanded}
+          aria-label={expanded ? "Restore project summary" : "Enlarge project image"} onClick={toggleExpanded}>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d={expanded ? "M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6" : "M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"} />
+          </svg>
+        </button>
+      </div>
+      {multiple && (
+        <div className={styles.bar}>
+          <div className={styles.tabs} role="group" aria-label="Jump to project">
+            {projects.map((project, i) => (
+              <button key={project.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}>
+                <small aria-hidden="true">{String(i + 1).padStart(2, "0")}</small>
+                {overrides[project.id]?.name ?? project.title}
+                {i === index && playing && (
+                  <span className={styles.progress} onAnimationEnd={() => setIndex((i + 1) % projects.length)} />
+                )}
+              </button>
+            ))}
+          </div>
+          <div className={styles.transport}>
+            <button type="button" aria-label="Previous project" onClick={() => choose(index - 1)}>‹</button>
+            <button type="button" aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(!playing)}>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d={playing ? "M5 3h3v14H5zM12 3h3v14h-3z" : "M5 3L17 10L5 17Z"} />
+              </svg>
+            </button>
+            <button type="button" aria-label="Next project" onClick={() => choose(index + 1)}>›</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,6 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 import githubRepos from "../../web/src/data/github-data.json";
 import { showHiringCTA } from "../../web/src/lib/site-config";
+import cv from "../../web/src/data/cv-data.json";
+import showcase from "../../data/project-showcase.json";
 
 const TINY_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=",
@@ -108,6 +110,44 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
   await expect(hero.getByRole("heading", { name: /tiago silva/i })).toBeVisible();
 });
 
+const projectsById = new Map([...cv.projects_db, ...showcase.webProjects].map(project => [project.id, project]));
+
+test("the project slideshow and curated library follow independent lists", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await routeGalleryRequests(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("link", { name: /see what I've built/i }).click();
+  const section = page.locator("#projects");
+  const cards = section.getByRole("button", { name: /^Open details for / });
+  for (const [i, id] of showcase.libraryOrder.slice(0, 3).entries()) {
+    await expect(cards.nth(i)).toHaveAccessibleName(`Open details for ${projectsById.get(id)!.title}`);
+  }
+  await section.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
+  const latest = Math.max(...Array.from(projectsById.values(), p => Number(p.start)));
+  const names = Array.from(projectsById.values()).filter(p => Number(p.start) === latest).map(p => p.title);
+  await expect(cards.first()).toHaveAccessibleName(`Open details for ${names.sort((a, b) => a.localeCompare(b))[0]}`);
+  const reel = section.getByRole("region", { name: "Featured projects" });
+  await expect(reel).toHaveCount(showcase.featured.length ? 1 : 0);
+  if (showcase.featured.length < 2) return;
+  await expect(reel.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+  const tabs = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
+  await expect(tabs).toHaveCount(showcase.featured.length);
+  await expect(tabs.first()).toHaveAttribute("aria-pressed", "true");
+  await reel.getByRole("button", { name: "Previous project" }).click();
+  await expect(tabs.last()).toHaveAttribute("aria-pressed", "true");
+  await tabs.last().press("ArrowRight");
+  await expect(tabs.first()).toHaveAttribute("aria-pressed", "true");
+  await reel.getByRole("button", { name: "Enlarge project image" }).click();
+  await page.keyboard.press("Escape");
+  const open = reel.getByRole("button", { name: "View project" });
+  await open.click();
+  const first = projectsById.get(showcase.featured[0])!;
+  await expect(page.getByRole("button", { name: `Close ${first.title} details` })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(open).toBeFocused();
+});
+
 test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
@@ -151,6 +191,7 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
   await expect(work).toHaveAttribute("href", "#projects");
   await work.click();
   await expect(page.locator("section#projects")).toBeInViewport();
+  await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
   await expect(projectCard).toBeVisible();
@@ -220,6 +261,7 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
 
   await page.goto("/");
 
+  await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
   await projectCard.scrollIntoViewIfNeeded();
   await expect(projectCard).toBeVisible();
@@ -321,20 +363,21 @@ test("technology search trims spaces and filter controls expose state and matchi
   await routeHostedTelemetry(page);
   await page.goto("/");
   const projects = page.locator("#projects");
-  const python = projects.getByRole("button", { name: "Python [16]", exact: true });
-  await python.click();
-  await expect(python).toHaveAttribute("aria-pressed", "true");
-  await expect(projects.getByRole("status")).toContainText(/Displaying \d+ of 16 matching projects\s*\(59 total\)/);
+  const pythonProjects = Array.from(projectsById.values()).filter(p => p.technologies.includes("Python")).length;
   await projects.getByRole("button", { name: /browse all/i }).click();
   const techBrowser = page.getByRole("dialog", { name: /tech_browser\.exe/i });
   await techBrowser.getByRole("textbox", { name: "Search technologies", exact: true }).fill(" Python ");
-  await expect(techBrowser.getByRole("button", { name: /^Python/ })).toHaveAttribute("aria-pressed", "true");
+  const python = techBrowser.getByRole("button", { name: /^Python/ });
+  await python.click();
+  await expect(python).toHaveAttribute("aria-pressed", "true");
   await expect(techBrowser.getByText(/No technologies found/)).toHaveCount(0);
   await page.keyboard.press("Escape");
+  await expect(projects.getByRole("status")).toContainText(
+    new RegExp(`of ${pythonProjects} matching projects\\s*\\(${projectsById.size} total\\)`)
+  );
   await projects.getByRole("button", { name: "Remove Python filter", exact: true }).click();
-  await expect(python).toHaveAttribute("aria-pressed", "false");
   await expect(projects.getByRole("button", { name: "ALL", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(projects.getByRole("status")).toContainText(/of 59 projects/);
+  await expect(projects.getByRole("status")).toContainText(`of ${projectsById.size} projects`);
 
   const openSource = page.locator("#opensource");
   // The GitHub snapshot changes independently of the homepage.
