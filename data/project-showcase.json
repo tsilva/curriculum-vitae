@@ -11,7 +11,8 @@
     "kaboom",
     "karl-kustomize",
     "topshelf",
-    "live-classes"
+    "live-classes",
+    "colony-framework"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -452,6 +453,13 @@
       }
     },
     "colony-framework": {
+      "label": "Hive Solutions · Python",
+      "summary": "I helped build Colony’s plugin system so developers could add or remove features while the server kept running.",
+      "image": "/showcase/colony-framework.webp",
+      "video": "/showcase/colony-framework.mp4",
+      "alt": "Colony’s comic illustrates a new feature arriving, then an animated walkthrough shows a plugin installing without downtime.",
+      "layout": "arena",
+      "accent": "#8fcfff",
       "card": {
         "image": "/project-cards/colony-framework.webp",
         "video": "/project-cards/colony-framework.mp4"
