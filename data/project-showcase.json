@@ -15,7 +15,8 @@
     "colony-framework",
     "knod",
     "panzerini",
-    "project-capture"
+    "project-capture",
+    "talkit"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -332,6 +333,13 @@
       }
     },
     "talkit": {
+      "label": "Rocksauce Studios · iOS",
+      "summary": "I fixed bugs in an iPhone social app where friends could share voice notes with a group in a few taps.",
+      "image": "/showcase/talkit.webp",
+      "video": "/showcase/talkit.mp4",
+      "alt": "Recording a voice note in TALKiT, choosing a group and sending the message.",
+      "layout": "arena",
+      "accent": "#ffce27",
       "card": {
         "summary": "People could share stories with friends by recording voice messages.",
         "image": "/project-cards/talkit.webp",
