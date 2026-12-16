@@ -46,8 +46,10 @@ Manual and secret-change dispatches still require successful CI and bypass this 
 
 Only anonymous HTTPS GET and HEAD requests to `https://www.tsilva.eu/`
 without query strings, cookies, authorization, range or framework headers
-are eligible. Keep the browser revalidating and the edge lifetime at ten
-minutes. The separate pinned `refresh-cv.yml` job checks promotion evidence
+are eligible. Keep the browser revalidating and the edge lifetime at 20
+seconds. A successful purge response alone does not establish freshness.
+The short lifetime bounds stale HTML if an edge misses invalidation.
+The separate pinned `refresh-cv.yml` job checks promotion evidence
 before purging that exact URL. It has no checkout and never purges the zone.
 The release browser verifies the new HTML and its script and stylesheet
 versions. After a rollback, purge the same URL and verify the restored version.
