@@ -12,7 +12,8 @@
     "karl-kustomize",
     "topshelf",
     "live-classes",
-    "colony-framework"
+    "colony-framework",
+    "knod"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -339,6 +340,13 @@
       }
     },
     "knod": {
+      "label": "Rocksauce Studios · iOS",
+      "summary": "I built core features of Knod’s iPhone app, where people discovered movies, books and music through others who shared their tastes.",
+      "image": "/showcase/knod.webp",
+      "video": "/showcase/knod.mp4",
+      "alt": "A 10 on Knod’s rating dial leads to a match with another viewer and a movie recommendation.",
+      "layout": "arena",
+      "accent": "#ffcf4c",
       "card": {
         "image": "/project-cards/knod.webp",
         "video": "/project-cards/knod.mp4"
