@@ -76,6 +76,11 @@
   .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
   .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 78%, var(--panel)); }
 }
+@container (min-width: 536px) and (max-width: 909px) {
+  /* Keep the behavior blocks and the 3D model together in narrow columns. */
+  .cover[data-layout="mobs"] :is(img, video) { object-fit: contain; background: var(--panel); }
+  .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 88%, var(--panel)); }
+}
 @container (min-width: 910px) {
   .cover[data-layout="match"] video,
   .cover[data-layout="mobs"] :is(img, video) { object-position: left center; }
