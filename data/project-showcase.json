@@ -1,6 +1,7 @@
 {
   "featured": [
     "byjus-coding-cup",
+    "crystal-clash",
     "minecraft-editor",
     "help-agent",
     "myswear-online-store"
@@ -42,12 +43,22 @@
       "layout": "match",
       "accent": "#ffdf51"
     },
+    "crystal-clash": {
+      "label": "Tynker · Multiplayer",
+      "summary": "Kids programmed the bots. I built the server-side virtual machine that ran millions of battles.",
+      "image": "/showcase/crystal-clash.webp",
+      "video": "/showcase/crystal-clash.mp4",
+      "alt": "Programmed bots competing as the Crystal Clash arena shrinks",
+      "layout": "arena",
+      "accent": "#e6a3ff"
+    },
     "minecraft-editor": {
       "label": "Tynker · 3D editor",
-      "summary": "I built a browser-based 3D editor that kids used to create millions of Minecraft assets.",
-      "image": "/showcase/minecraft-editor.webp",
-      "video": "/showcase/minecraft-editor.mp4",
-      "alt": "A stained-glass block designed in the editor and used in Minecraft",
+      "summary": "I built the 3D editor kids used to design millions of Minecraft assets and code how mobs behave.",
+      "image": "/showcase/minecraft-mobs.webp",
+      "video": "/showcase/minecraft-mobs.mp4",
+      "alt": "A gray wolf redesigned as a lion in the editor, then a pack of lions in Minecraft",
+      "layout": "mobs",
       "accent": "#71f8d3"
     },
     "help-agent": {
@@ -67,10 +78,6 @@
       "alt": "A custom high-top sneaker with yellow laces and a gold sole in MYSWEAR",
       "layout": "product",
       "accent": "#ffdf51"
-    },
-    "crystal-clash": {
-      "label": "Tynker · Multiplayer",
-      "summary": "Kids programmed the bots. I built the server-side virtual machine that ran millions of battles."
     },
     "scummbench": {
       "label": "Personal project · AI agents",

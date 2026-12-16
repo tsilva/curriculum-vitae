@@ -66,12 +66,19 @@
   background: linear-gradient(90deg, transparent 66%, #0e17254a 81%, var(--panel));
 }
 .cover[data-layout="match"] img { object-position: 9% center; transform: scale(1.16); }
+.cover[data-layout="arena"] {
+  background: radial-gradient(ellipse at center, #334e6b, #10182a 78%);
+}
+.cover[data-layout="arena"] :is(img, video) { object-fit: contain; background: transparent; }
+.cover[data-layout="arena"]::after { display: none; }
 .cover[data-layout="product"] :is(img, video) { object-position: right center; }
 @container (min-width: 536px) {
   .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
+  .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 78%, var(--panel)); }
 }
 @container (min-width: 910px) {
-  .cover[data-layout="match"] video { object-position: left center; }
+  .cover[data-layout="match"] video,
+  .cover[data-layout="mobs"] :is(img, video) { object-position: left center; }
 }
 .cover[data-layout="chat"] { background: radial-gradient(ellipse at 35% 78%, #688ade, #193771); }
 .cover[data-layout="chat"] img { object-fit: contain; transform: translate(-4%, 4%) scale(.9); clip-path: inset(8% 5% 0 round 5% 5% 0 0); }
@@ -162,11 +169,12 @@
 .transport button { display: grid; place-items: center; width: 44px; min-height: 44px; font-size: 22px; color: #c5dbee; }
 .transport button:hover, .tabs button:hover { color: white; background: #193046; }
 
-@container (max-width: 840px) {
+@container (max-width: 960px) {
   .tabs small { display: none; }
+  .tabs button { flex-basis: 100px; }
 }
 @container (max-width: 660px) {
-  .tabs button { flex-basis: 100px; }
+  .tabs button { flex-basis: 20%; padding-inline: 3px; }
   .summary { padding: 20px 14px 20px 8px; }
   .slide { grid-template-columns: 45% 55%; }
 }
@@ -188,6 +196,8 @@
   .cover[data-layout="product"] .preview { left: 8px; right: auto; }
   .bar { flex-direction: column; }
   .tabs button { flex-basis: 25%; min-height: 44px; font-size: clamp(10px, 3.45cqw, 13px); padding: 5px 2px; }
+  .tabs:has(> :nth-child(5)) button { flex-basis: 33%; }
+  .tabs:has(> :nth-child(5)) button:nth-child(n+4) { border-top: 1px solid #253548; }
   .transport { justify-content: center; gap: 18px; border-top: 1px solid #253548; }
 }
 @container (max-width: 300px) {
