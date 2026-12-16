@@ -38,4 +38,6 @@ Omit `video` for a still banner. Short silent clips play once on mouse entry or 
 - `topics` groups project IDs for the shortcut buttons. A project may belong to multiple topics. Browse all opens the full technology filter.
 - `webProjects` holds site-only entries such as ScummBench. These leave generated CV content and employer history unchanged.
 
+The banner fills the media area with each clip. Aim for 18:11 (1440 × 880) and keep important details away from the edges, especially on wider clips. Enlarging the preview shows the entire frame. All slides share rows for the label, title, summary and button, so long text can add space to every slide.
+
 Save and preview with `pnpm dev --port auto`. List changes appear in the development server without regenerating the CV. Run `pnpm --dir web run assemble` to check IDs, duplicate entries and media paths. Deploy a new build to publish changes.

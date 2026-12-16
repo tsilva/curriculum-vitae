@@ -159,6 +159,7 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
         <div className={styles.slides} aria-live={playing ? "off" : "polite"}>
           {projects.map((project, i) => {
             const info = overrides[project.id];
+            const title = info?.name ?? project.title;
             return (
               <article key={project.id} className={styles.slide} inert={i !== index} aria-hidden={i !== index}>
                 <Cover project={project}>
@@ -168,7 +169,7 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
                 </Cover>
                 <div className={styles.summary}>
                   <div className={styles.label}>{info?.label ?? project.client}</div>
-                  <h3>{info?.name ?? project.title}</h3>
+                  <h3 data-long={title.length > 18}>{title}</h3>
                   {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
                   <button type="button" className={styles.open} onClick={() => {
                     setPlaying(false);

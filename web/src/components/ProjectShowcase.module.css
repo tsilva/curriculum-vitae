@@ -23,13 +23,20 @@
 .showcase::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 .showcase button { cursor: pointer; }
 .stage { position: relative; }
-.slides { display: grid; isolation: isolate; }
-.slide {
-  grid-area: 1 / 1;
+/* Shared tracks keep the copy and action aligned as slides change. */
+.slides {
   display: grid;
-  grid-template-columns: 52% 48%;
+  isolation: isolate;
+  grid-template-rows: 1fr repeat(4, auto) 1fr;
+  /* At 54% width the tallest featured clips (18:11) use 33% of the banner width. */
+  min-height: 33cqw;
+}
+.slide {
+  grid-area: 1 / 1 / -1 / 2;
+  display: grid;
+  grid-template-columns: 54% 46%;
+  grid-template-rows: subgrid;
   min-width: 0;
-  min-height: clamp(270px, 36cqw, 380px);
   opacity: 0;
   visibility: hidden;
   background: var(--panel);
@@ -41,6 +48,7 @@
 @keyframes reveal { from { opacity: 0; } }
 
 .cover {
+  grid-area: 1 / 1 / -1 / 2;
   position: relative;
   display: grid;
   place-items: center;
@@ -65,37 +73,36 @@
   inset: 0;
   background: linear-gradient(90deg, transparent 66%, #0e17254a 81%, var(--panel));
 }
-.cover[data-layout="match"] img { object-position: 9% center; transform: scale(1.16); }
+.cover[data-layout="match"] :is(img, video) { object-position: left center; }
+.cover[data-layout="match"] img { transform: scale(1.16); }
 .cover:is([data-layout="arena"], [data-layout="platformer"]) {
   background: radial-gradient(ellipse at center, #334e6b, #10182a 78%);
-  & :is(img, video) { object-fit: contain; background: transparent; }
   &::after { display: none; }
 }
+/* Bias the wider cuts toward their score, participant list or disclosure. */
+.cover[data-layout="platformer"] :is(img, video) { object-position: 65% center; }
 .cover[data-layout="product"] img { object-position: right center; }
-@container (min-width: 536px) {
+@container (min-width: 761px) {
   .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
   .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 78%, var(--panel)); }
-}
-@container (min-width: 536px) and (max-width: 909px) {
-  /* Keep the behavior blocks and the 3D model together in narrow columns. */
-  .cover[data-layout="mobs"] :is(img, video) { object-fit: contain; background: var(--panel); }
-  .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 88%, var(--panel)); }
-}
-@container (min-width: 910px) {
-  .cover[data-layout="match"] video,
   .cover[data-layout="mobs"] :is(img, video) { object-position: left center; }
 }
 .cover[data-layout="chat"] { background: radial-gradient(ellipse at 35% 78%, #688ade, #193771); }
 .cover[data-layout="chat"] img { object-fit: contain; transform: translate(-4%, 4%) scale(.9); clip-path: inset(8% 5% 0 round 5% 5% 0 0); }
-/* Keep the on-screen labels visible across the entire demo. */
-.cover:is([data-layout="chat"], [data-layout="product"]) video { object-fit: contain; }
 .cover:is([data-layout="chat"], [data-layout="product"]):has(video[data-ready="true"])::after { display: none; }
 .cover[data-layout="logo"] {
   background: linear-gradient(#8bb9b314 1px, transparent 1px), linear-gradient(90deg,#8bb9b314 1px, transparent 1px), radial-gradient(ellipse at 45% 45%, #34463e, #10242e);
   background-size: 20px 20px, 20px 20px, auto;
 }
 .cover[data-layout="logo"] img { object-fit: contain; transform: translateX(-3%) scale(.85); }
-.summary { align-self: center; padding: 32px 4cqw 32px 2cqw; overflow-wrap: anywhere; }
+.summary {
+  grid-area: 2 / 2 / -2 / 3;
+  display: grid;
+  grid-template-rows: subgrid;
+  justify-items: start;
+  padding: 1.8cqw 2.5cqw;
+  overflow-wrap: anywhere;
+}
 .label {
   display: flex;
   align-items: center;
@@ -106,13 +113,14 @@
   color: var(--accent);
 }
 .label::before { content: ""; width: 20px; height: 2px; background: currentColor; }
-.summary h3 { font: 700 clamp(25px, 4.2cqw, 42px)/1.2 var(--font-display); margin: 12px 0; }
-.summary p { font: 400 clamp(15px, 2cqw, 19px)/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #ccdaea; text-wrap: pretty; }
+.summary h3 { font: 700 clamp(24px, 3.6cqw, 40px)/1.2 var(--font-display); margin: 1cqw 0; }
+.summary h3[data-long="true"] { font-size: clamp(21px, 2.95cqw, 33px); }
+.summary p { font: 400 clamp(15px, 1.75cqw, 19px)/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #ccdaea; text-wrap: pretty; }
 .open {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  margin-top: 22px;
+  margin-top: 1.8cqw;
   padding: 10px 18px;
   min-height: 44px;
   color: #07141d;
@@ -137,10 +145,11 @@
 }
 .preview { left: 60px; }
 .zoom:hover, .preview:hover { color: var(--ice); border-color: var(--ice); }
-.showcase[data-expanded="true"] .slide { display: block; min-height: 0; }
+.showcase[data-expanded="true"] .slides { grid-template-rows: auto; }
+.showcase[data-expanded="true"] .slide { display: block; }
 .showcase[data-expanded="true"] .summary, .showcase[data-expanded="true"] .cover::after { display: none; }
-.showcase[data-expanded="true"] .cover { aspect-ratio: 1.85; background: #0c1622; }
-.showcase[data-expanded="true"] .cover :is(img, video) { object-fit: contain; object-position: center; transform: none; clip-path: none; }
+.showcase[data-expanded="true"] .cover { height: auto; aspect-ratio: 16 / 9; background: #0c1622; }
+.showcase[data-expanded="true"] .cover :is(img, video) { padding: 0; object-fit: contain; object-position: center; transform: none; clip-path: none; }
 
 .bar, .segments, .transport { display: flex; }
 .bar {
@@ -223,24 +232,27 @@
   .segments { order: -1; flex-basis: 100%; }
   .segments button { min-height: 36px; position: static; }
   .tooltip { bottom: 100%; }
-  .summary { padding: 20px 14px 20px 8px; }
-  .slide { grid-template-columns: 45% 55%; }
 }
-@container (max-width: 535px) {
-  .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .cover { aspect-ratio: 2; }
-  /* Keep the score and the editor's play button clear of the mobile controls. */
-  .cover[data-layout="platformer"] :is(img, video) { padding-right: 56px; }
+@container (max-width: 760px) {
+  .slides { grid-template-rows: auto repeat(4, auto); }
+  .slide { grid-template-columns: minmax(0, 1fr); }
+  /* Keep controls off the score and captions on narrow screens. */
+  .cover { grid-row: 1; height: calc((100cqw - 56px) * 11 / 18); }
+  .cover :is(img, video) { padding-right: 56px; }
   .cover::after { background: linear-gradient(0deg, var(--panel), transparent 25%); }
   .cover[data-layout="match"] img { transform: none; }
-  .cover[data-layout="match"] video { object-position: center top; }
   .cover[data-layout="chat"] img { transform: translateY(8%); }
-  .summary { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; padding: 15px 19px 21px; }
+  .summary { grid-area: 2 / 1 / -1 / 2; padding: 15px 19px 21px; }
   .summary h3 { margin: 8px 0; }
   .summary p { margin-bottom: 15px; }
   .open { margin-top: auto; }
   .zoom { inset: 8px 8px auto auto; }
   .preview { inset: auto 8px 8px auto; }
+}
+@container (max-width: 325px) {
+  .summary { padding-inline: 14px; }
+  .label { letter-spacing: .03em; gap: 6px; }
+  .summary h3[data-long="true"] { font-size: 19px; }
 }
 @media (pointer: coarse) {
   .zoom, .preview { width: 44px; height: 44px; }

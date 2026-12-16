@@ -14,7 +14,8 @@
     "live-classes",
     "colony-framework",
     "knod",
-    "panzerini"
+    "panzerini",
+    "project-capture"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -402,6 +403,13 @@
       }
     },
     "project-capture": {
+      "label": "Rocksauce Studios · iOS",
+      "summary": "People could map UFO sightings and record the direction and elevation of the lights. I fixed bugs across the iPhone app.",
+      "image": "/showcase/project-capture.webp",
+      "video": "/showcase/project-capture.mp4",
+      "alt": "An Austin sighting on the map, a close-up of the reported lights and the app’s direction and elevation tools.",
+      "layout": "arena",
+      "accent": "#55eaff",
       "card": {
         "summary": "I fixed bugs in an iPhone app that let people report UFO sightings.",
         "image": "/project-cards/project-capture.webp",
