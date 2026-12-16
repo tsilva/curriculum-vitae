@@ -1,10 +1,13 @@
 {
   "featured": [
     "byjus-coding-cup",
+    "minecraft-editor",
     "help-agent",
-    "scummbench"
+    "myswear-online-store"
   ],
   "libraryOrder": [
+    "crystal-clash",
+    "scummbench",
     "lynker",
     "minecraft-editor",
     "academy-sports-live-fit"
@@ -39,6 +42,14 @@
       "layout": "match",
       "accent": "#ffdf51"
     },
+    "minecraft-editor": {
+      "label": "Tynker · 3D editor",
+      "summary": "I built a browser-based 3D editor that kids used to create millions of Minecraft assets.",
+      "image": "/showcase/minecraft-editor.webp",
+      "video": "/showcase/minecraft-editor.mp4",
+      "alt": "A stained-glass block designed in the editor and used in Minecraft",
+      "accent": "#71f8d3"
+    },
     "help-agent": {
       "label": "Tynker · Production AI",
       "summary": "I built and ran Tynker’s AI assistant for parents and schools, including the tools to test its answers.",
@@ -46,6 +57,20 @@
       "alt": "Tynker’s AI assistant answering a parent’s question",
       "layout": "chat",
       "accent": "#79c6ff"
+    },
+    "myswear-online-store": {
+      "name": "MYSWEAR",
+      "label": "Hive Solutions · E-commerce",
+      "summary": "I led development of a custom sneaker store where customers could design their own shoes.",
+      "image": "/showcase/myswear.webp",
+      "video": "/showcase/myswear.mp4",
+      "alt": "A custom high-top sneaker with yellow laces and a gold sole in MYSWEAR",
+      "layout": "product",
+      "accent": "#ffdf51"
+    },
+    "crystal-clash": {
+      "label": "Tynker · Multiplayer",
+      "summary": "Kids programmed the bots. I built the server-side virtual machine that ran millions of battles."
     },
     "scummbench": {
       "label": "Personal project · AI agents",
@@ -58,10 +83,6 @@
     "lynker": {
       "label": "Platform",
       "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding."
-    },
-    "minecraft-editor": {
-      "label": "Games",
-      "summary": "A 3D editor kids used to create millions of Minecraft assets."
     },
     "academy-sports-live-fit": {
       "name": "LIVE FIT",

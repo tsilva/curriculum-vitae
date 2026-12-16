@@ -66,6 +66,10 @@
   background: linear-gradient(90deg, transparent 66%, #0e17254a 81%, var(--panel));
 }
 .cover[data-layout="match"] img { object-position: 9% center; transform: scale(1.16); }
+.cover[data-layout="product"] :is(img, video) { object-position: right center; }
+@container (min-width: 536px) {
+  .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
+}
 @container (min-width: 910px) {
   .cover[data-layout="match"] video { object-position: left center; }
 }
@@ -158,8 +162,10 @@
 .transport button { display: grid; place-items: center; width: 44px; min-height: 44px; font-size: 22px; color: #c5dbee; }
 .transport button:hover, .tabs button:hover { color: white; background: #193046; }
 
-@container (max-width: 660px) {
+@container (max-width: 840px) {
   .tabs small { display: none; }
+}
+@container (max-width: 660px) {
   .tabs button { flex-basis: 100px; }
   .summary { padding: 20px 14px 20px 8px; }
   .slide { grid-template-columns: 45% 55%; }
@@ -177,9 +183,15 @@
   .open { margin-top: auto; }
   .zoom { inset: 8px 8px auto auto; }
   .preview { inset: auto 8px 8px auto; }
+  /* The product stays on the right throughout the customization demo. */
+  .stage:has(.slide[aria-hidden="false"] [data-layout="product"]) .zoom,
+  .cover[data-layout="product"] .preview { left: 8px; right: auto; }
   .bar { flex-direction: column; }
-  .tabs button { flex-basis: 32%; min-height: 44px; font-size: clamp(10px, 3.45cqw, 13px); padding: 5px 2px; }
+  .tabs button { flex-basis: 25%; min-height: 44px; font-size: clamp(10px, 3.45cqw, 13px); padding: 5px 2px; }
   .transport { justify-content: center; gap: 18px; border-top: 1px solid #253548; }
+}
+@container (max-width: 300px) {
+  .tabs button { flex-basis: 50%; }
 }
 @media (pointer: coarse) {
   .zoom, .preview { width: 44px; height: 44px; }
