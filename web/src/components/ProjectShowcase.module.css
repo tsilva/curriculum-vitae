@@ -211,15 +211,25 @@
   .tabs:has(> :nth-child(5):nth-last-child(-n+2)) button:nth-child(n+4) { border-top: 1px solid #253548; }
 }
 @container (max-width: 1018px) {
-  .tabs:has(> :nth-child(7)) button { flex-basis: 25%; }
-  .tabs:has(> :nth-child(7)) button:nth-child(n+5) { border-top: 1px solid #253548; }
+  .tabs:has(> :nth-child(7):nth-last-child(-n+2)) button { flex-basis: 25%; }
+  .tabs:has(> :nth-child(7):nth-last-child(-n+2)) button:nth-child(n+5) { border-top: 1px solid #253548; }
+}
+@container (max-width: 741px) {
+  .tabs:has(> :nth-child(9)) button { flex-basis: 33%; }
+  .tabs:has(> :nth-child(9)) button:nth-child(n+4) { border-top: 1px solid #253548; }
+}
+@container (741px < width <= 1018px) {
+  .tabs:has(> :nth-child(9)) button { flex-basis: 20%; padding-inline: 3px; }
+  .tabs:has(> :nth-child(9)) button:nth-child(n+6) { border-top: 1px solid #253548; }
 }
 @container (width > 1018px) {
-  .tabs:has(> :nth-child(7):nth-last-child(-n+2)) button {
+  .tabs:has(> :nth-child(7)) button {
     flex-basis: 0;
     min-width: min-content;
     overflow-wrap: normal;
   }
+  .tabs:has(> :nth-child(9)) button { padding-inline: 3px; }
+  .tabs:has(> :nth-child(9)) small { margin-right: 5px; }
 }
 @container (max-width: 535px) {
   .tabs:has(> :nth-child(8):last-child) {

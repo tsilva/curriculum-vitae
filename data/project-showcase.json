@@ -7,7 +7,8 @@
     "myswear-online-store",
     "collaborative-learning-system",
     "block-ide-version-30",
-    "computer-capers"
+    "computer-capers",
+    "kaboom"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -206,6 +207,13 @@
       }
     },
     "kaboom": {
+      "label": "Hive Solutions · Swift",
+      "summary": "One tap flips a tile and its neighbors. I led design and development of this timed puzzle game for iPhone, iPad, Apple Watch, and Apple TV.",
+      "image": "/showcase/kaboom.webp",
+      "video": "/showcase/kaboom.mp4",
+      "alt": "Three Kaboom! puzzles solved side by side in one, two, and three taps, each earning three stars.",
+      "layout": "arena",
+      "accent": "#ff8375",
       "card": {
         "image": "/project-cards/kaboom.webp",
         "video": "/project-cards/kaboom.mp4"
