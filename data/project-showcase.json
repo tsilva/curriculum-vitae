@@ -13,7 +13,8 @@
     "topshelf",
     "live-classes",
     "colony-framework",
-    "knod"
+    "knod",
+    "panzerini"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -443,6 +444,13 @@
       }
     },
     "panzerini": {
+      "label": "Hive Solutions · Codebits 2010",
+      "summary": "We built a bot arena in 48 hours. I wrote the sample bots’ AI so developers could pit their own Colony plugins against it.",
+      "image": "/showcase/panzerini.webp",
+      "video": "/showcase/panzerini.mp4",
+      "alt": "A hand-drawn Panzerini bot, its sprite and the game menu lead into a reconstructed arena with four competing bots.",
+      "layout": "platformer",
+      "accent": "#ffdc70",
       "card": {
         "image": "/project-cards/panzerini.webp",
         "video": "/project-cards/panzerini.mp4"
