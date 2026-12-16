@@ -41,7 +41,11 @@
       "video": "/showcase/coding-cup.mp4",
       "alt": "Coding Cup players kicking the ball toward the goal",
       "layout": "match",
-      "accent": "#ffdf51"
+      "accent": "#ffdf51",
+      "card": {
+        "image": "/project-cards/byjus-coding-cup.webp",
+        "video": "/project-cards/byjus-coding-cup.mp4"
+      }
     },
     "crystal-clash": {
       "label": "Tynker · Multiplayer",
@@ -63,7 +67,11 @@
       "video": "/showcase/minecraft-mobs.mp4",
       "alt": "A wolf is redesigned as a lion, then a three-headed chicken is programmed to shoot fireballs at the player in Minecraft.",
       "layout": "mobs",
-      "accent": "#71f8d3"
+      "accent": "#71f8d3",
+      "card": {
+        "image": "/project-cards/minecraft-editor.webp",
+        "video": "/project-cards/minecraft-editor.mp4"
+      }
     },
     "help-agent": {
       "label": "Tynker · Production AI",
@@ -71,7 +79,11 @@
       "image": "/showcase/help-agent.webp",
       "alt": "Tynker’s AI assistant answering a parent’s question",
       "layout": "chat",
-      "accent": "#79c6ff"
+      "accent": "#79c6ff",
+      "card": {
+        "image": "/project-cards/help-agent.webp",
+        "video": "/project-cards/help-agent.mp4"
+      }
     },
     "myswear-online-store": {
       "name": "MYSWEAR",
@@ -89,16 +101,46 @@
       "image": "/showcase/scummbench.webp",
       "alt": "ScummBench pixel art detective",
       "layout": "logo",
-      "accent": "#71f8d3"
+      "accent": "#71f8d3",
+      "card": {
+        "image": "/project-cards/scummbench.webp",
+        "video": "/project-cards/scummbench.mp4"
+      }
     },
     "lynker": {
       "label": "Platform",
-      "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding."
+      "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding.",
+      "card": {
+        "image": "/project-cards/lynker.webp",
+        "video": "/project-cards/lynker.mp4"
+      }
     },
     "academy-sports-live-fit": {
       "name": "LIVE FIT",
       "label": "Mobile",
-      "summary": "I fixed a partner’s SDK. They invited me to work on their own app."
+      "summary": "I fixed a partner’s SDK. They invited me to work on their own app.",
+      "card": {
+        "image": "/project-cards/academy-sports-live-fit.webp",
+        "video": "/project-cards/academy-sports-live-fit.mp4"
+      }
+    },
+    "block-ide-arcade-maker": {
+      "card": {
+        "image": "/project-cards/block-ide-arcade-maker.webp",
+        "video": "/project-cards/block-ide-arcade-maker.mp4"
+      }
+    },
+    "live-classes": {
+      "card": {
+        "image": "/project-cards/live-classes.webp",
+        "video": "/project-cards/live-classes.mp4"
+      }
+    },
+    "quizzer": {
+      "card": {
+        "image": "/project-cards/quizzer.webp",
+        "video": "/project-cards/quizzer.mp4"
+      }
     }
   },
   "webProjects": [
