@@ -71,7 +71,7 @@
 }
 .cover[data-layout="arena"] :is(img, video) { object-fit: contain; background: transparent; }
 .cover[data-layout="arena"]::after { display: none; }
-.cover[data-layout="product"] :is(img, video) { object-position: right center; }
+.cover[data-layout="product"] img { object-position: right center; }
 @container (min-width: 536px) {
   .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
   .cover[data-layout="mobs"]::after { background: linear-gradient(90deg, transparent 78%, var(--panel)); }
@@ -87,8 +87,9 @@
 }
 .cover[data-layout="chat"] { background: radial-gradient(ellipse at 35% 78%, #688ade, #193771); }
 .cover[data-layout="chat"] img { object-fit: contain; transform: translate(-4%, 4%) scale(.9); clip-path: inset(8% 5% 0 round 5% 5% 0 0); }
-.cover[data-layout="chat"] video { object-fit: contain; }
-.cover[data-layout="chat"]:has(video[data-ready="true"])::after { display: none; }
+/* Keep the on-screen labels visible across the entire demo. */
+.cover:is([data-layout="chat"], [data-layout="product"]) video { object-fit: contain; }
+.cover:is([data-layout="chat"], [data-layout="product"]):has(video[data-ready="true"])::after { display: none; }
 .cover[data-layout="logo"] {
   background: linear-gradient(#8bb9b314 1px, transparent 1px), linear-gradient(90deg,#8bb9b314 1px, transparent 1px), radial-gradient(ellipse at 45% 45%, #34463e, #10242e);
   background-size: 20px 20px, 20px 20px, auto;
@@ -198,9 +199,6 @@
   .open { margin-top: auto; }
   .zoom { inset: 8px 8px auto auto; }
   .preview { inset: auto 8px 8px auto; }
-  /* The product stays on the right throughout the customization demo. */
-  .stage:has(.slide[aria-hidden="false"] [data-layout="product"]) .zoom,
-  .cover[data-layout="product"] .preview { left: 8px; right: auto; }
   .bar { flex-direction: column; }
   .tabs button { flex-basis: 25%; min-height: 44px; font-size: clamp(10px, 3.45cqw, 13px); padding: 5px 2px; }
   .tabs:has(> :nth-child(5)) button { flex-basis: 33%; }
