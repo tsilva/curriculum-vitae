@@ -48,7 +48,7 @@
       "summary": "Kids programmed the bots. I built the server-side virtual machine that ran millions of battles.",
       "image": "/showcase/crystal-clash.webp",
       "video": "/showcase/crystal-clash.mp4",
-      "alt": "Programmed bots competing as the Crystal Clash arena shrinks",
+      "alt": "Crystal Clash blocks tell a bot to attack if it can or move to the nearest enemy, shown beside a battle in the shrinking arena.",
       "layout": "arena",
       "accent": "#e6a3ff"
     },
