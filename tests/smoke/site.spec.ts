@@ -131,12 +131,20 @@ test("the project slideshow and curated library follow independent lists", async
   await expect(reel).toHaveCount(showcase.featured.length ? 1 : 0);
   if (showcase.featured.length < 2) return;
   await expect(reel.getByRole("button", { name: "Play slideshow" })).toBeVisible();
-  const tabs = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
-  await expect(tabs).toHaveCount(showcase.featured.length);
-  await expect(tabs.first()).toHaveAttribute("aria-pressed", "true");
+  const segments = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
+  const total = String(showcase.featured.length).padStart(2, "0");
+  await expect(segments).toHaveCount(showcase.featured.length);
+  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(reel.getByText(`01 / ${total}`, { exact: true })).toBeVisible();
   const firstOverride = showcase.overrides[showcase.featured[0] as keyof typeof showcase.overrides];
+  const firstName = firstOverride && "name" in firstOverride
+    ? firstOverride.name : projectsById.get(showcase.featured[0])!.title;
+  await expect(segments.first()).toHaveAccessibleName(firstName);
+  const tooltip = segments.first().getByText(firstName, { exact: true });
+  await expect(tooltip).toBeHidden();
+  await segments.first().hover();
+  await expect(tooltip).toBeVisible();
   if (firstOverride && "video" in firstOverride) {
-    await tabs.first().scrollIntoViewIfNeeded();
     const preview = reel.locator("video");
     await expect(reel.getByRole("button", { name: "Play preview" })).toBeVisible();
     await expect(preview).not.toHaveAttribute("src");
@@ -144,10 +152,14 @@ test("the project slideshow and curated library follow independent lists", async
     await expect(preview).toHaveJSProperty("muted", true);
     await expect(reel.locator('article[aria-hidden="false"] img')).toBeVisible();
   }
+  await segments.last().click();
+  await expect(reel.getByText(`${total} / ${total}`, { exact: true })).toBeVisible();
+  await segments.last().press("ArrowRight");
+  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
   await reel.getByRole("button", { name: "Previous project" }).click();
-  await expect(tabs.last()).toHaveAttribute("aria-pressed", "true");
-  await tabs.last().press("ArrowRight");
-  await expect(tabs.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(segments.last()).toHaveAttribute("aria-pressed", "true");
+  await reel.getByRole("button", { name: "Next project" }).click();
+  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
   await reel.getByRole("button", { name: "Enlarge project image" }).click();
   await page.keyboard.press("Escape");
   const open = reel.getByRole("button", { name: "View project" });

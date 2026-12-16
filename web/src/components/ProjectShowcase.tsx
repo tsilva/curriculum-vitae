@@ -188,16 +188,24 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
       </div>
       {multiple && (
         <div className={styles.bar}>
-          <div className={styles.tabs} role="group" aria-label="Jump to project">
-            {projects.map((project, i) => (
-              <button key={project.id} type="button" aria-pressed={i === index} onClick={() => choose(i)}>
-                <small aria-hidden="true">{String(i + 1).padStart(2, "0")}</small>
-                {overrides[project.id]?.name ?? project.title}
-                {i === index && playing && (
-                  <span className={styles.progress} onAnimationEnd={() => setIndex((i + 1) % projects.length)} />
-                )}
-              </button>
-            ))}
+          <div className={styles.counter}>
+            <span>{String(index + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
+          </div>
+          <div className={styles.segments} role="group" aria-label="Jump to project">
+            {projects.map((project, i) => {
+              const name = overrides[project.id]?.name ?? project.title;
+              return (
+                <button key={project.id} type="button" aria-label={name}
+                  aria-pressed={i === index} onClick={() => choose(i)}>
+                  <span className={styles.track}>
+                    {i === index && playing && (
+                      <span className={styles.progress} onAnimationEnd={() => setIndex((i + 1) % projects.length)} />
+                    )}
+                  </span>
+                  <span className={styles.tooltip} aria-hidden="true">{name}</span>
+                </button>
+              );
+            })}
           </div>
           <div className={styles.transport}>
             <button type="button" aria-label="Previous project" onClick={() => choose(index - 1)}>‹</button>
