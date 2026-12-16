@@ -3,6 +3,7 @@
     "byjus-coding-cup",
     "crystal-clash",
     "scummbench",
+    "neuralj",
     "minecraft-editor",
     "help-agent",
     "myswear-online-store",
@@ -636,6 +637,13 @@
       }
     },
     "neuralj": {
+      "label": "Personal project · Java",
+      "summary": "I built an open-source neural network library in Java in 2005. It still trains today.",
+      "image": "/showcase/neuralj.webp",
+      "video": "/showcase/neuralj.mp4",
+      "alt": "A visualization of NeuralJ’s 2006 release learning XOR in 679 epochs. A light turns on when exactly one of two switches is on.",
+      "layout": "arena",
+      "accent": "#47fae2",
       "card": {
         "summary": "I created an open source Java library for building neural networks.",
         "image": "/project-cards/neuralj.webp",
