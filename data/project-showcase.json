@@ -19,7 +19,9 @@
     "project-capture",
     "talkit",
     "mythicraft",
-    "fresh-deck-poker"
+    "fresh-deck-poker",
+    "lynker",
+    "academy-sports-live-fit"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -134,8 +136,13 @@
       }
     },
     "lynker": {
-      "label": "Platform",
-      "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding.",
+      "label": "Tynker · Real-time messaging",
+      "summary": "I built and ran the messaging server behind Tynker’s shared code editors and live classes.",
+      "image": "/showcase/lynker.webp",
+      "video": "/showcase/lynker.mp4",
+      "alt": "Illustration of Lynker relaying code edits and chat messages between two students’ editors.",
+      "layout": "arena",
+      "accent": "#43f3e7",
       "card": {
         "summary": "I built the messaging server behind Tynker’s live coding classes.",
         "image": "/project-cards/lynker.webp",
@@ -144,8 +151,13 @@
     },
     "academy-sports-live-fit": {
       "name": "LIVE FIT",
-      "label": "Mobile",
-      "summary": "I fixed a partner’s SDK. They invited me to work on their own app.",
+      "label": "Academy Sports · iOS",
+      "summary": "I fixed the MapMyFitness SDK. They invited me to work on their own app.",
+      "image": "/showcase/live-fit.webp",
+      "video": "/showcase/live-fit.mp4",
+      "alt": "Animated iPhone screens showing how to record a workout, track pace on a map and revisit saved routes.",
+      "layout": "arena",
+      "accent": "#d0ff44",
       "card": {
         "summary": "I fixed bugs in the MapMyFitness SDK for this iPhone fitness tracker.",
         "image": "/project-cards/academy-sports-live-fit.webp",
