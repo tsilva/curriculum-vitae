@@ -74,7 +74,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-prebuilt-pipeline.yml@main
+    uses: tsilva/.github/.github/workflows/production-prebuilt-pipeline.yml@bfbc8c863d2086abc0ff7eec365749c181a5db42
     with:
       project_id: prj_r3jpAdDLcGZ4u6N7kvmjwXLZh2kN
       project_name: curriculum-vitae
@@ -86,3 +86,12 @@ jobs:
       stage_prebuilt: ${{ inputs.stage_prebuilt == true }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+  refresh:
+    needs: production
+    if: needs.production.result == 'success' && !inputs.stage_prebuilt
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: tsilva/.github/.github/workflows/refresh-cv.yml@bfbc8c863d2086abc0ff7eec365749c181a5db42

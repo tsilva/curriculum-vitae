@@ -41,3 +41,17 @@ with the previous successful automatic run. Changes confined to Markdown under
 The check considers both names of a renamed file. Mixed changes, missing history,
 divergent commits and comparisons of 300 or more files follow normal delivery.
 Manual and secret-change dispatches still require successful CI and bypass this filter.
+
+## Homepage cache
+
+Only anonymous HTTPS GET and HEAD requests to `https://www.tsilva.eu/`
+without query strings, cookies, authorization, range or framework headers
+are eligible. Keep the browser revalidating and the edge lifetime at ten
+minutes. The separate pinned `refresh-cv.yml` job checks promotion evidence
+before purging that exact URL. It has no checkout and never purges the zone.
+The release browser verifies the new HTML and its script and stylesheet
+versions. After a rollback, purge the same URL and verify the restored version.
+
+Lighthouse scores run daily and on manual request. Scheduled checks skip
+a deployment that already has a successful audit. Delivery still verifies
+the promoted version on every release.
