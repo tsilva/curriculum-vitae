@@ -17,7 +17,8 @@
     "panzerini",
     "project-capture",
     "talkit",
-    "mythicraft"
+    "mythicraft",
+    "fresh-deck-poker"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -490,6 +491,13 @@
       }
     },
     "fresh-deck-poker": {
+      "label": "Idle Games · Django",
+      "summary": "I extended Django’s admin interface so the team could manage player accounts, games and poker tables.",
+      "image": "/showcase/fresh-deck-poker.webp",
+      "video": "/showcase/fresh-deck-poker.mp4",
+      "alt": "A player goes all in with ace-king and wins with two pair when an ace lands on the river.",
+      "layout": "arena",
+      "accent": "#e6b6ff",
       "card": {
         "summary": "I built account management tools for an online multiplayer poker game.",
         "image": "/project-cards/fresh-deck-poker.webp",
