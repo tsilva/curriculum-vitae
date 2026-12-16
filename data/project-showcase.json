@@ -95,7 +95,11 @@
       "video": "/showcase/myswear.mp4",
       "alt": "A custom high-top sneaker with yellow laces and a gold sole in MYSWEAR",
       "layout": "product",
-      "accent": "#ffdf51"
+      "accent": "#ffdf51",
+      "card": {
+        "image": "/project-cards/myswear-online-store.webp",
+        "video": "/project-cards/myswear-online-store.mp4"
+      }
     },
     "scummbench": {
       "label": "Personal project · AI agents",
@@ -204,6 +208,54 @@
       "card": {
         "image": "/project-cards/myswear-harrods-holographic-pyramid.webp",
         "video": "/project-cards/myswear-harrods-holographic-pyramid.mp4"
+      }
+    },
+    "tynker-php-mongodb-odm": {
+      "card": {
+        "image": "/project-cards/tynker-php-mongodb-odm.webp",
+        "video": "/project-cards/tynker-php-mongodb-odm.mp4"
+      }
+    },
+    "windows-dev-center-app-middleware-partners": {
+      "card": {
+        "image": "/project-cards/windows-dev-center-app-middleware-partners.webp",
+        "video": "/project-cards/windows-dev-center-app-middleware-partners.mp4"
+      }
+    },
+    "details-pal": {
+      "card": {
+        "image": "/project-cards/details-pal.webp",
+        "video": "/project-cards/details-pal.mp4"
+      }
+    },
+    "dont-mess-with-texas-report-a-litterer": {
+      "card": {
+        "image": "/project-cards/dont-mess-with-texas-report-a-litterer.webp",
+        "video": "/project-cards/dont-mess-with-texas-report-a-litterer.mp4"
+      }
+    },
+    "energi-coach": {
+      "card": {
+        "image": "/project-cards/energi-coach.webp",
+        "video": "/project-cards/energi-coach.mp4"
+      }
+    },
+    "speakwrite": {
+      "card": {
+        "image": "/project-cards/speakwrite.webp",
+        "video": "/project-cards/speakwrite.mp4"
+      }
+    },
+    "talkit": {
+      "card": {
+        "image": "/project-cards/talkit.webp",
+        "video": "/project-cards/talkit.mp4"
+      }
+    },
+    "topshelf": {
+      "card": {
+        "image": "/project-cards/topshelf.webp",
+        "video": "/project-cards/topshelf.mp4"
       }
     }
   },
