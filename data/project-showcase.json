@@ -2,6 +2,7 @@
   "featured": [
     "byjus-coding-cup",
     "crystal-clash",
+    "scummbench",
     "minecraft-editor",
     "help-agent",
     "myswear-online-store",
@@ -126,8 +127,9 @@
       "label": "Personal project · AI agents",
       "summary": "I learned English playing adventure games. Now I use them to test AI agents.",
       "image": "/showcase/scummbench.webp",
-      "alt": "ScummBench pixel art detective",
-      "layout": "logo",
+      "video": "/showcase/scummbench.mp4",
+      "alt": "An AI agent uses a walkthrough to complete all 37 milestones in Flight of the Amazon Queen and reach the credits in 5,249 actions.",
+      "layout": "arena",
       "accent": "#71f8d3",
       "card": {
         "summary": "I use classic adventure games to test how AI agents solve puzzles.",
