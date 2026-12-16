@@ -258,12 +258,14 @@ function main() {
 
   // Fail the build on a typo before the browser ever sees a broken showcase.
   const { newest } = projectShowcase(projects_db);
-  for (const [id, { image }] of Object.entries(overrides)) {
+  for (const [id, { image, video }] of Object.entries(overrides)) {
     if (!newest.some(project => project.id === id)) {
       throw new Error(`project-showcase.json: unknown override "${id}"`);
     }
-    if (image && !fs.existsSync(path.join(ROOT, "web/public", image))) {
-      throw new Error(`project-showcase.json: missing cover for "${id}" at ${image}`);
+    for (const asset of [image, video]) {
+      if (asset && !fs.existsSync(path.join(ROOT, "web/public", asset))) {
+        throw new Error(`project-showcase.json: missing media for "${id}" at ${asset}`);
+      }
     }
   }
 

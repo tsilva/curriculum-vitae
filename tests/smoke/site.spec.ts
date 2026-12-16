@@ -134,6 +134,16 @@ test("the project slideshow and curated library follow independent lists", async
   const tabs = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
   await expect(tabs).toHaveCount(showcase.featured.length);
   await expect(tabs.first()).toHaveAttribute("aria-pressed", "true");
+  const firstOverride = showcase.overrides[showcase.featured[0] as keyof typeof showcase.overrides];
+  if (firstOverride && "video" in firstOverride) {
+    await tabs.first().scrollIntoViewIfNeeded();
+    const preview = reel.locator("video");
+    await expect(reel.getByRole("button", { name: "Play preview" })).toBeVisible();
+    await expect(preview).not.toHaveAttribute("src");
+    await expect(preview).toHaveJSProperty("paused", true);
+    await expect(preview).toHaveJSProperty("muted", true);
+    await expect(reel.locator('article[aria-hidden="false"] img')).toBeVisible();
+  }
   await reel.getByRole("button", { name: "Previous project" }).click();
   await expect(tabs.last()).toHaveAttribute("aria-pressed", "true");
   await tabs.last().press("ArrowRight");

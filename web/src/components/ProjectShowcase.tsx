@@ -7,7 +7,52 @@ import { overrides } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
 import styles from "./ProjectShowcase.module.css";
 
-function Cover({ project }: { project: Project }) {
+function PlaybackIcon({ playing }: { playing: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d={playing ? "M5 3h3v14H5zM12 3h3v14h-3z" : "M5 3L17 10L5 17Z"} />
+    </svg>
+  );
+}
+
+function Preview({ src, playing, onChange }: {
+  src: string;
+  playing: boolean;
+  onChange: (playing: boolean) => void;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (!playing) {
+      video.pause();
+      return;
+    }
+    // Keep the poster visible if the browser blocks muted playback.
+    let active = true;
+    video.play().catch(() => {
+      if (active) onChange(false);
+    });
+    return () => { active = false; };
+  }, [playing, onChange]);
+
+  if (failed) return null;
+  return (
+    <>
+      <video ref={ref} src={playing || ready ? src : undefined} muted playsInline loop preload="none" aria-hidden="true"
+        data-ready={ready} onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
+      <button type="button" className={styles.preview} aria-label={playing ? "Pause preview" : "Play preview"}
+        onClick={() => onChange(!playing)}>
+        <PlaybackIcon playing={playing} />
+      </button>
+    </>
+  );
+}
+
+function Cover({ project, children }: { project: Project; children?: React.ReactNode }) {
   const [failed, setFailed] = useState(false);
   const { image, alt, layout } = overrides[project.id] ?? {};
   const gallery = project.gallery ?? [];
@@ -21,6 +66,7 @@ function Cover({ project }: { project: Project }) {
       ) : (
         <span aria-hidden="true">{project.emoji}</span>
       )}
+      {children}
     </div>
   );
 }
@@ -36,19 +82,24 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [previewPlaying, setPreviewPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const multiple = projects.length > 1;
   const current = projects[index];
 
   useEffect(() => {
-    if (!multiple || !root.current) return;
+    if (!root.current) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPlaying(!motion.matches);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const updatePreference = () => {
+      setPlaying(multiple && !motion.matches);
+      setPreviewPlaying(!motion.matches && !connection?.saveData);
+    };
     let inView = false;
     const updateVisibility = () => setVisible(inView && !document.hidden);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= 0.35;
+    const observer = new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].intersectionRatio >= 0.35;
       updateVisibility();
     }, { threshold: 0.35 });
     observer.observe(root.current);
@@ -110,7 +161,11 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
             const info = overrides[project.id];
             return (
               <article key={project.id} className={styles.slide} inert={i !== index} aria-hidden={i !== index}>
-                <Cover project={project} />
+                <Cover project={project}>
+                  {info?.video && i === index && visible && !suspended && (
+                    <Preview src={versionedAssetPath(info.video)} playing={previewPlaying} onChange={setPreviewPlaying} />
+                  )}
+                </Cover>
                 <div className={styles.summary}>
                   <div className={styles.label}>{info?.label ?? project.client}</div>
                   <h3>{info?.name ?? project.title}</h3>
@@ -147,9 +202,7 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
           <div className={styles.transport}>
             <button type="button" aria-label="Previous project" onClick={() => choose(index - 1)}>‹</button>
             <button type="button" aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(!playing)}>
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path d={playing ? "M5 3h3v14H5zM12 3h3v14h-3z" : "M5 3L17 10L5 17Z"} />
-              </svg>
+              <PlaybackIcon playing={playing} />
             </button>
             <button type="button" aria-label="Next project" onClick={() => choose(index + 1)}>›</button>
           </div>

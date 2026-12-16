@@ -18,8 +18,9 @@ An ID can appear in both lists. A project always remains in the library, even wh
 
 ## Optional presentation settings
 
-- `overrides` supplies short names, summaries, labels, accent colors and images. A new slide uses its project title, client, summary and first gallery image by default, falling back to a video thumbnail or the project emoji. To customize an image, put the file in `web/public/showcase/` and set `image` to `/showcase/filename.webp` with descriptive `alt` text. Omit `layout` for standard cover cropping.
+- `overrides` supplies short names, summaries, labels, accent colors and media. A new slide uses its project title, client, summary and first gallery image by default, falling back to a video thumbnail or the project emoji. To customize an image, put the full-resolution cover in `web/public/showcase/` and set `image` to `/showcase/filename.webp` with descriptive `alt` text. Omit `layout` for standard cover cropping.
+- For a moving preview, add `"video": "/showcase/filename.mp4"` beside `image`. Use a short silent H.264 clip that shows the interaction within the eight-second slide. The cover stays visible until playback starts. Only the visible, active slide loads a clip. Reduced motion and browser data saver disable automatic video playback. The button on the media controls the preview independently of slide rotation. Remove `video` to return to a still.
 - `topics` groups project IDs for the shortcut buttons. A project may belong to multiple topics. Browse all opens the full technology filter.
 - `webProjects` holds site-only entries such as ScummBench. These leave generated CV content and employer history unchanged.
 
-Save and preview with `pnpm dev --port auto`. List changes appear in the development server without regenerating the CV. Run `pnpm --dir web run assemble` to check IDs, duplicate entries and cover paths. Deploy a new build to publish changes.
+Save and preview with `pnpm dev --port auto`. List changes appear in the development server without regenerating the CV. Run `pnpm --dir web run assemble` to check IDs, duplicate entries and media paths. Deploy a new build to publish changes.

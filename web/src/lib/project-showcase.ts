@@ -8,6 +8,7 @@ export interface Presentation {
   label?: string;
   summary?: string;
   image?: string;
+  video?: string;
   alt?: string;
   layout?: string;
   accent?: string;

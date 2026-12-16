@@ -33,15 +33,16 @@
       "name": "Coding Cup",
       "label": "Tynker · Game engine",
       "summary": "Kids coached soccer teams with code. I built the engine that ran millions of matches.",
-      "image": "/showcase/coding-cup.jpg",
-      "alt": "A team closing in on the goal in Coding Cup",
+      "image": "/showcase/coding-cup.webp",
+      "video": "/showcase/coding-cup.mp4",
+      "alt": "Coding Cup players kicking the ball toward the goal",
       "layout": "match",
       "accent": "#ffdf51"
     },
     "help-agent": {
       "label": "Tynker · Production AI",
       "summary": "I built and ran Tynker’s AI assistant for parents and schools, including the tools to test its answers.",
-      "image": "/showcase/help-agent.jpg",
+      "image": "/showcase/help-agent.webp",
       "alt": "Tynker’s AI assistant answering a parent’s question",
       "layout": "chat",
       "accent": "#79c6ff"
