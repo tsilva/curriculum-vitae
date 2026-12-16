@@ -20,6 +20,8 @@ An ID can appear in both lists. A project always remains in the library, even wh
 
 ## Optional presentation settings
 
+Library cards show the project’s start year and a single Details button. The dialog contains the project links. Use `card.name` for a shorter title and `card.summary` for a short plain-text description that fits two lines on desktop. Both apply only to the library. Omit them to reuse the featured text or the project’s title and TLDR.
+
 Library cards use a shared placeholder until their project has a `card` entry in `overrides`. Store decorative banners in `web/public/project-cards/` at the same aspect ratio as the 476 × 188 Crystal Clash artwork. The featured slide and gallery keep their own media.
 
 ```json

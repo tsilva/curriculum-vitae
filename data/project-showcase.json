@@ -53,6 +53,7 @@
       "layout": "match",
       "accent": "#ffdf51",
       "card": {
+        "summary": "Kids coached soccer teams with code. My engine ran millions of matches.",
         "image": "/project-cards/byjus-coding-cup.webp",
         "video": "/project-cards/byjus-coding-cup.mp4"
       }
@@ -63,6 +64,7 @@
       "image": "/showcase/crystal-clash.webp",
       "video": "/showcase/crystal-clash.mp4",
       "card": {
+        "summary": "I built the virtual machine that ran kids’ code in millions of bot battles.",
         "image": "/project-cards/crystal-clash.webp",
         "video": "/project-cards/crystal-clash.mp4"
       },
@@ -79,6 +81,7 @@
       "layout": "mobs",
       "accent": "#71f8d3",
       "card": {
+        "summary": "Kids used my 3D editor to design Minecraft mobs and code their behavior.",
         "image": "/project-cards/minecraft-editor.webp",
         "video": "/project-cards/minecraft-editor.mp4"
       }
@@ -92,6 +95,7 @@
       "layout": "chat",
       "accent": "#79c6ff",
       "card": {
+        "summary": "I built and tested Tynker’s AI assistant for parents and schools.",
         "image": "/project-cards/help-agent.webp",
         "video": "/project-cards/help-agent.mp4"
       }
@@ -106,6 +110,7 @@
       "layout": "product",
       "accent": "#ffdf51",
       "card": {
+        "summary": "I led development of a store where shoppers designed their own sneakers.",
         "image": "/project-cards/myswear-online-store.webp",
         "video": "/project-cards/myswear-online-store.mp4"
       }
@@ -118,6 +123,7 @@
       "layout": "logo",
       "accent": "#71f8d3",
       "card": {
+        "summary": "I use classic adventure games to test how AI agents solve puzzles.",
         "image": "/project-cards/scummbench.webp",
         "video": "/project-cards/scummbench.mp4"
       }
@@ -126,6 +132,7 @@
       "label": "Platform",
       "summary": "The real-time messaging service behind Tynker’s live classes and collaborative coding.",
       "card": {
+        "summary": "I built the messaging server behind Tynker’s live coding classes.",
         "image": "/project-cards/lynker.webp",
         "video": "/project-cards/lynker.mp4"
       }
@@ -135,12 +142,15 @@
       "label": "Mobile",
       "summary": "I fixed a partner’s SDK. They invited me to work on their own app.",
       "card": {
+        "summary": "I fixed bugs in the MapMyFitness SDK for this iPhone fitness tracker.",
         "image": "/project-cards/academy-sports-live-fit.webp",
         "video": "/project-cards/academy-sports-live-fit.mp4"
       }
     },
     "block-ide-arcade-maker": {
       "card": {
+        "name": "Arcade Maker",
+        "summary": "Kids could remix and publish arcade games without writing code.",
         "image": "/project-cards/block-ide-arcade-maker.webp",
         "video": "/project-cards/block-ide-arcade-maker.mp4"
       }
@@ -154,18 +164,21 @@
       "layout": "platformer",
       "accent": "#63ead7",
       "card": {
+        "summary": "Teachers could explain a lesson and help students code in one video call.",
         "image": "/project-cards/live-classes.webp",
         "video": "/project-cards/live-classes.mp4"
       }
     },
     "quizzer": {
       "card": {
+        "summary": "I built placement tests that let students solve coding problems.",
         "image": "/project-cards/quizzer.webp",
         "video": "/project-cards/quizzer.mp4"
       }
     },
     "coaching-system": {
       "card": {
+        "summary": "Teachers could schedule lessons, track progress and give feedback.",
         "image": "/project-cards/coaching-system.webp",
         "video": "/project-cards/coaching-system.mp4"
       }
@@ -180,6 +193,7 @@
       "layout": "arena",
       "accent": "#44f9ed",
       "card": {
+        "summary": "Students could share projects, chat and comment on each other’s code.",
         "image": "/project-cards/collaborative-learning-system.webp",
         "video": "/project-cards/collaborative-learning-system.mp4"
       }
@@ -194,6 +208,7 @@
       "layout": "platformer",
       "accent": "#b6ee64",
       "card": {
+        "summary": "I redesigned Tynker’s editor so kids could build and play their own levels.",
         "image": "/project-cards/block-ide-version-30.webp",
         "video": "/project-cards/block-ide-version-30.mp4"
       }
@@ -207,18 +222,22 @@
       "layout": "arena",
       "accent": "#ffdc47",
       "card": {
+        "summary": "At 12, I wrote an Amiga adventure game that Amiga Format reviewed.",
         "image": "/project-cards/computer-capers.webp",
         "video": "/project-cards/computer-capers.mp4"
       }
     },
     "minecraft-education-edition-integration": {
       "card": {
+        "name": "Minecraft Education",
+        "summary": "I added a coding panel so students could create mobs during gameplay.",
         "image": "/project-cards/minecraft-education-edition-integration.webp",
         "video": "/project-cards/minecraft-education-edition-integration.mp4"
       }
     },
     "mythicraft": {
       "card": {
+        "summary": "Students learned to mod Minecraft by building a world inspired by myths.",
         "image": "/project-cards/mythicraft.webp",
         "video": "/project-cards/mythicraft.mp4"
       }
@@ -232,6 +251,7 @@
       "layout": "arena",
       "accent": "#ff8375",
       "card": {
+        "summary": "I led development of a timed puzzle game where one tap flips several tiles.",
         "image": "/project-cards/kaboom.webp",
         "video": "/project-cards/kaboom.mp4"
       }
@@ -245,60 +265,74 @@
       "layout": "arena",
       "accent": "#ffafbf",
       "card": {
+        "summary": "Shoppers could design and order their own Karl Lagerfeld sneakers.",
         "image": "/project-cards/karl-kustomize.webp",
         "video": "/project-cards/karl-kustomize.mp4"
       }
     },
     "lugar-da-joia": {
       "card": {
+        "summary": "I helped launch the first online shop for a Portuguese jewelry chain.",
         "image": "/project-cards/lugar-da-joia.webp",
         "video": "/project-cards/lugar-da-joia.mp4"
       }
     },
     "myswear-harrods-holographic-pyramid": {
       "card": {
+        "name": "MYSWEAR at Harrods",
+        "summary": "Harrods shoppers could preview custom shoes as holograms before ordering.",
         "image": "/project-cards/myswear-harrods-holographic-pyramid.webp",
         "video": "/project-cards/myswear-harrods-holographic-pyramid.mp4"
       }
     },
     "tynker-php-mongodb-odm": {
       "card": {
+        "name": "PHP MongoDB ODM",
+        "summary": "A custom mapper connected Tynker’s legacy PHP code to MongoDB.",
         "image": "/project-cards/tynker-php-mongodb-odm.webp",
         "video": "/project-cards/tynker-php-mongodb-odm.mp4"
       }
     },
     "windows-dev-center-app-middleware-partners": {
       "card": {
+        "name": "Middleware Partners",
+        "summary": "Microsoft partners could list their middleware in Windows Dev Center.",
         "image": "/project-cards/windows-dev-center-app-middleware-partners.webp",
         "video": "/project-cards/windows-dev-center-app-middleware-partners.mp4"
       }
     },
     "details-pal": {
       "card": {
+        "summary": "A Bluetooth collar sent daily activity data to a dog owner’s iPhone.",
         "image": "/project-cards/details-pal.webp",
         "video": "/project-cards/details-pal.mp4"
       }
     },
     "dont-mess-with-texas-report-a-litterer": {
       "card": {
+        "name": "Don’t Mess With Texas",
+        "summary": "Drivers could report littering to the Texas Department of Transportation.",
         "image": "/project-cards/dont-mess-with-texas-report-a-litterer.webp",
         "video": "/project-cards/dont-mess-with-texas-report-a-litterer.mp4"
       }
     },
     "energi-coach": {
       "card": {
+        "summary": "The app suggested breaks and added them to the user’s calendar.",
         "image": "/project-cards/energi-coach.webp",
         "video": "/project-cards/energi-coach.mp4"
       }
     },
     "speakwrite": {
       "card": {
+        "summary": "Users could record audio on an iPhone and send it for human transcription.",
         "image": "/project-cards/speakwrite.webp",
         "video": "/project-cards/speakwrite.mp4"
       }
     },
     "talkit": {
       "card": {
+        "summary": "People could share stories with friends by recording voice messages.",
         "image": "/project-cards/talkit.webp",
         "video": "/project-cards/talkit.mp4"
       }
@@ -312,30 +346,35 @@
       "layout": "arena",
       "accent": "#ff8899",
       "card": {
+        "summary": "I built the iPhone app and backend for a local delivery fleet in Austin.",
         "image": "/project-cards/topshelf.webp",
         "video": "/project-cards/topshelf.mp4"
       }
     },
     "us-likey": {
       "card": {
+        "summary": "People could share their favorite products, places and foods with friends.",
         "image": "/project-cards/us-likey.webp",
         "video": "/project-cards/us-likey.mp4"
       }
     },
     "win-atlas": {
       "card": {
+        "summary": "Career quizzes helped people explore jobs that matched their interests.",
         "image": "/project-cards/win-atlas.webp",
         "video": "/project-cards/win-atlas.mp4"
       }
     },
     "active-heroes": {
       "card": {
+        "summary": "People could track workouts and share them to raise funds for veterans.",
         "image": "/project-cards/active-heroes.webp",
         "video": "/project-cards/active-heroes.mp4"
       }
     },
     "furtile": {
       "card": {
+        "summary": "I built an iPhone app and backend to connect pet owners with breeders.",
         "image": "/project-cards/furtile.webp",
         "video": "/project-cards/furtile.mp4"
       }
@@ -349,96 +388,114 @@
       "layout": "arena",
       "accent": "#ffcf4c",
       "card": {
+        "summary": "People rated books, music and movies to get personal recommendations.",
         "image": "/project-cards/knod.webp",
         "video": "/project-cards/knod.mp4"
       }
     },
     "map-my-fitness-challenges": {
       "card": {
+        "name": "MapMyFitness",
+        "summary": "I added fitness challenges, weight tracking and sleep logs to the app.",
         "image": "/project-cards/map-my-fitness-challenges.webp",
         "video": "/project-cards/map-my-fitness-challenges.mp4"
       }
     },
     "project-capture": {
       "card": {
+        "summary": "I fixed bugs in an iPhone app that let people report UFO sightings.",
         "image": "/project-cards/project-capture.webp",
         "video": "/project-cards/project-capture.mp4"
       }
     },
     "randid": {
       "card": {
+        "summary": "Send a photo and get a random picture back from another person.",
         "image": "/project-cards/randid.webp",
         "video": "/project-cards/randid.mp4"
       }
     },
     "valettab": {
       "card": {
+        "summary": "Drivers could request their car from the valet using their phone.",
         "image": "/project-cards/valettab.webp",
         "video": "/project-cards/valettab.mp4"
       }
     },
     "wego": {
       "card": {
+        "summary": "I built an iPhone app that worked with several affordable fitness trackers.",
         "image": "/project-cards/wego.webp",
         "video": "/project-cards/wego.mp4"
       }
     },
     "china-pro-tools": {
       "card": {
+        "summary": "I built a tool to help exporters analyze trade figures for China.",
         "image": "/project-cards/china-pro-tools.webp",
         "video": "/project-cards/china-pro-tools.mp4"
       }
     },
     "clockadoodle": {
       "card": {
+        "summary": "I worked on an iPhone alarm clock that played YouTube videos.",
         "image": "/project-cards/clockadoodle.webp",
         "video": "/project-cards/clockadoodle.mp4"
       }
     },
     "discover-your-city": {
       "card": {
+        "summary": "I built a travel app with guided tours for architecture enthusiasts.",
         "image": "/project-cards/discover-your-city.webp",
         "video": "/project-cards/discover-your-city.mp4"
       }
     },
     "rocklobby": {
       "card": {
+        "summary": "Fans could find shows and buy tickets while artists booked venues.",
         "image": "/project-cards/rocklobby.webp",
         "video": "/project-cards/rocklobby.mp4"
       }
     },
     "rocklobby-ios-app": {
       "card": {
+        "name": "Rocklobby for iOS",
+        "summary": "I built the iPhone client for a music network linking fans and artists.",
         "image": "/project-cards/rocklobby-ios-app.webp",
         "video": "/project-cards/rocklobby-ios-app.mp4"
       }
     },
     "fresh-deck-poker": {
       "card": {
+        "summary": "I built account management tools for an online multiplayer poker game.",
         "image": "/project-cards/fresh-deck-poker.webp",
         "video": "/project-cards/fresh-deck-poker.mp4"
       }
     },
     "parfois-b2b-portal": {
       "card": {
+        "summary": "The portal handled messages and transactions for the accessories brand.",
         "image": "/project-cards/parfois-b2b-portal.webp",
         "video": "/project-cards/parfois-b2b-portal.mp4"
       }
     },
     "bargania": {
       "card": {
+        "summary": "People could compare daily deals from several providers in one place.",
         "image": "/project-cards/bargania.webp",
         "video": "/project-cards/bargania.mp4"
       }
     },
     "a-la-carte": {
       "card": {
+        "summary": "Diners could search nearby restaurants by dish and price range.",
         "image": "/project-cards/a-la-carte.webp",
         "video": "/project-cards/a-la-carte.mp4"
       }
     },
     "mariachi": {
       "card": {
+        "summary": "I built the physics engine and 3D model importer for a mobile arcade game.",
         "image": "/project-cards/mariachi.webp",
         "video": "/project-cards/mariachi.mp4"
       }
@@ -452,18 +509,21 @@
       "layout": "platformer",
       "accent": "#ffdc70",
       "card": {
+        "summary": "Programmers wrote AI for competing bots in this game built in 48 hours.",
         "image": "/project-cards/panzerini.webp",
         "video": "/project-cards/panzerini.mp4"
       }
     },
     "schoooools": {
       "card": {
+        "summary": "Students, parents and teachers could share schoolwork in one place.",
         "image": "/project-cards/schoooools.webp",
         "video": "/project-cards/schoooools.mp4"
       }
     },
     "take-the-bill": {
       "card": {
+        "summary": "I worked on an invoicing app that companies ran in private clouds.",
         "image": "/project-cards/take-the-bill.webp",
         "video": "/project-cards/take-the-bill.mp4"
       }
@@ -477,48 +537,58 @@
       "layout": "arena",
       "accent": "#8fcfff",
       "card": {
+        "summary": "Developers could load and remove plugins without restarting the server.",
         "image": "/project-cards/colony-framework.webp",
         "video": "/project-cards/colony-framework.mp4"
       }
     },
     "frontdoor": {
       "card": {
+        "summary": "I built both the interface and backend for an online point of sale system.",
         "image": "/project-cards/frontdoor.webp",
         "video": "/project-cards/frontdoor.mp4"
       }
     },
     "mch-workflow-helpdesk-innovation": {
       "card": {
+        "name": "MCH Helpdesk",
+        "summary": "Our team built a shared knowledge base for help desk staff.",
         "image": "/project-cards/mch-workflow-helpdesk-innovation.webp",
         "video": "/project-cards/mch-workflow-helpdesk-innovation.mp4"
       }
     },
     "nihonaid": {
       "card": {
+        "summary": "I built a study tool that introduced kanji in order of complexity.",
         "image": "/project-cards/nihonaid.webp",
         "video": "/project-cards/nihonaid.mp4"
       }
     },
     "clube-de-karate-da-maia": {
       "card": {
+        "summary": "I built a Joomla website for the karate club where I trained.",
         "image": "/project-cards/clube-de-karate-da-maia.webp",
         "video": "/project-cards/clube-de-karate-da-maia.mp4"
       }
     },
     "neuralj": {
       "card": {
+        "summary": "I created an open source Java library for building neural networks.",
         "image": "/project-cards/neuralj.webp",
         "video": "/project-cards/neuralj.mp4"
       }
     },
     "clube-do-paiva": {
       "card": {
+        "summary": "I built the PHP backend for an adventure sports company’s website.",
         "image": "/project-cards/clube-do-paiva.webp",
         "video": "/project-cards/clube-do-paiva.mp4"
       }
     },
     "european-student-moon-orbiter": {
       "card": {
+        "name": "Student Moon Orbiter",
+        "summary": "I led the student team writing software for the orbiter’s data handler.",
         "image": "/project-cards/european-student-moon-orbiter.webp",
         "video": "/project-cards/european-student-moon-orbiter.mp4"
       }
