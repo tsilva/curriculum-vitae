@@ -66,11 +66,11 @@
   background: linear-gradient(90deg, transparent 66%, #0e17254a 81%, var(--panel));
 }
 .cover[data-layout="match"] img { object-position: 9% center; transform: scale(1.16); }
-.cover[data-layout="arena"] {
+.cover:is([data-layout="arena"], [data-layout="platformer"]) {
   background: radial-gradient(ellipse at center, #334e6b, #10182a 78%);
+  & :is(img, video) { object-fit: contain; background: transparent; }
+  &::after { display: none; }
 }
-.cover[data-layout="arena"] :is(img, video) { object-fit: contain; background: transparent; }
-.cover[data-layout="arena"]::after { display: none; }
 .cover[data-layout="product"] img { object-position: right center; }
 @container (min-width: 536px) {
   .cover[data-layout="product"]::after { background: linear-gradient(90deg, transparent 90%, var(--panel)); }
@@ -186,13 +186,11 @@
   .summary { padding: 20px 14px 20px 8px; }
   .slide { grid-template-columns: 45% 55%; }
 }
-@container (min-width: 536px) and (max-width: 741px) {
-  .tabs:has(> :nth-child(6):last-child) button { flex-basis: 33%; }
-  .tabs:has(> :nth-child(6):last-child) button:nth-child(n+4) { border-top: 1px solid #253548; }
-}
 @container (max-width: 535px) {
   .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .cover { aspect-ratio: 2; }
+  /* Keep the score and the editor's play button clear of the mobile controls. */
+  .cover[data-layout="platformer"] :is(img, video) { padding-right: 56px; }
   .cover::after { background: linear-gradient(0deg, var(--panel), transparent 25%); }
   .cover[data-layout="match"] img { transform: none; }
   .cover[data-layout="match"] video { object-position: center top; }
@@ -205,9 +203,23 @@
   .preview { inset: auto 8px 8px auto; }
   .bar { flex-direction: column; }
   .tabs button { flex-basis: 25%; min-height: 44px; font-size: clamp(10px, 3.45cqw, 13px); padding: 5px 2px; }
-  .tabs:has(> :nth-child(5)) button { flex-basis: 33%; }
-  .tabs:has(> :nth-child(5)) button:nth-child(n+4) { border-top: 1px solid #253548; }
   .transport { justify-content: center; gap: 18px; border-top: 1px solid #253548; }
+}
+/* Balance two rows when the full set of tabs no longer fits. */
+@container (max-width: 741px) {
+  .tabs:has(> :nth-child(5):nth-last-child(-n+2)) button { flex-basis: 33%; }
+  .tabs:has(> :nth-child(5):nth-last-child(-n+2)) button:nth-child(n+4) { border-top: 1px solid #253548; }
+}
+@container (max-width: 1018px) {
+  .tabs:has(> :nth-child(7)) button { flex-basis: 25%; }
+  .tabs:has(> :nth-child(7)) button:nth-child(n+5) { border-top: 1px solid #253548; }
+}
+@container (width > 1018px) {
+  .tabs:has(> :nth-child(7):last-child) button {
+    flex-basis: 0;
+    min-width: min-content;
+    overflow-wrap: normal;
+  }
 }
 @container (max-width: 300px) {
   .tabs button { flex-basis: 50%; }

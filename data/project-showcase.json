@@ -5,7 +5,8 @@
     "minecraft-editor",
     "help-agent",
     "myswear-online-store",
-    "collaborative-learning-system"
+    "collaborative-learning-system",
+    "block-ide-version-30"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -169,6 +170,14 @@
       }
     },
     "block-ide-version-30": {
+      "name": "Block IDE",
+      "label": "Tynker · Platformer editor",
+      "summary": "Kids could build a level and play it in seconds. I redesigned Tynker’s block editor around a new extension framework.",
+      "image": "/showcase/platformers.webp",
+      "video": "/showcase/platformers.mp4",
+      "alt": "A player places three coins in a Tynker level, then jumps across a gap to collect all three.",
+      "layout": "platformer",
+      "accent": "#b6ee64",
       "card": {
         "image": "/project-cards/block-ide-version-30.webp",
         "video": "/project-cards/block-ide-version-30.mp4"
