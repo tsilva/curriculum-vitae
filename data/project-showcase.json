@@ -16,7 +16,8 @@
     "knod",
     "panzerini",
     "project-capture",
-    "talkit"
+    "talkit",
+    "mythicraft"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -238,6 +239,13 @@
       }
     },
     "mythicraft": {
+      "label": "Tynker · Minecraft modding",
+      "summary": "I embedded the Minecraft editor in Tynker’s lessons so kids could design mythical creatures and take them into the game.",
+      "image": "/showcase/mythicraft.webp",
+      "video": "/showcase/mythicraft.mp4",
+      "alt": "A custom skin and a winged horse in the editor, followed by a ride through the forest and a run beneath dragons.",
+      "layout": "arena",
+      "accent": "#cba7ff",
       "card": {
         "summary": "Students learned to mod Minecraft by building a world inspired by myths.",
         "image": "/project-cards/mythicraft.webp",
