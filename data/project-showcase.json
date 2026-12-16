@@ -192,7 +192,11 @@
       "video": "/showcase/computer-capers.mp4",
       "alt": "A shop in Computer Capers transitions to the same scene in Amiga Format’s review, alongside a photo of Tiago at 12.",
       "layout": "arena",
-      "accent": "#ffdc47"
+      "accent": "#ffdc47",
+      "card": {
+        "image": "/project-cards/computer-capers.webp",
+        "video": "/project-cards/computer-capers.mp4"
+      }
     },
     "minecraft-education-edition-integration": {
       "card": {
@@ -337,6 +341,138 @@
       "card": {
         "image": "/project-cards/valettab.webp",
         "video": "/project-cards/valettab.mp4"
+      }
+    },
+    "wego": {
+      "card": {
+        "image": "/project-cards/wego.webp",
+        "video": "/project-cards/wego.mp4"
+      }
+    },
+    "china-pro-tools": {
+      "card": {
+        "image": "/project-cards/china-pro-tools.webp",
+        "video": "/project-cards/china-pro-tools.mp4"
+      }
+    },
+    "clockadoodle": {
+      "card": {
+        "image": "/project-cards/clockadoodle.webp",
+        "video": "/project-cards/clockadoodle.mp4"
+      }
+    },
+    "discover-your-city": {
+      "card": {
+        "image": "/project-cards/discover-your-city.webp",
+        "video": "/project-cards/discover-your-city.mp4"
+      }
+    },
+    "rocklobby": {
+      "card": {
+        "image": "/project-cards/rocklobby.webp",
+        "video": "/project-cards/rocklobby.mp4"
+      }
+    },
+    "rocklobby-ios-app": {
+      "card": {
+        "image": "/project-cards/rocklobby-ios-app.webp",
+        "video": "/project-cards/rocklobby-ios-app.mp4"
+      }
+    },
+    "fresh-deck-poker": {
+      "card": {
+        "image": "/project-cards/fresh-deck-poker.webp",
+        "video": "/project-cards/fresh-deck-poker.mp4"
+      }
+    },
+    "parfois-b2b-portal": {
+      "card": {
+        "image": "/project-cards/parfois-b2b-portal.webp",
+        "video": "/project-cards/parfois-b2b-portal.mp4"
+      }
+    },
+    "bargania": {
+      "card": {
+        "image": "/project-cards/bargania.webp",
+        "video": "/project-cards/bargania.mp4"
+      }
+    },
+    "a-la-carte": {
+      "card": {
+        "image": "/project-cards/a-la-carte.webp",
+        "video": "/project-cards/a-la-carte.mp4"
+      }
+    },
+    "mariachi": {
+      "card": {
+        "image": "/project-cards/mariachi.webp",
+        "video": "/project-cards/mariachi.mp4"
+      }
+    },
+    "panzerini": {
+      "card": {
+        "image": "/project-cards/panzerini.webp",
+        "video": "/project-cards/panzerini.mp4"
+      }
+    },
+    "schoooools": {
+      "card": {
+        "image": "/project-cards/schoooools.webp",
+        "video": "/project-cards/schoooools.mp4"
+      }
+    },
+    "take-the-bill": {
+      "card": {
+        "image": "/project-cards/take-the-bill.webp",
+        "video": "/project-cards/take-the-bill.mp4"
+      }
+    },
+    "colony-framework": {
+      "card": {
+        "image": "/project-cards/colony-framework.webp",
+        "video": "/project-cards/colony-framework.mp4"
+      }
+    },
+    "frontdoor": {
+      "card": {
+        "image": "/project-cards/frontdoor.webp",
+        "video": "/project-cards/frontdoor.mp4"
+      }
+    },
+    "mch-workflow-helpdesk-innovation": {
+      "card": {
+        "image": "/project-cards/mch-workflow-helpdesk-innovation.webp",
+        "video": "/project-cards/mch-workflow-helpdesk-innovation.mp4"
+      }
+    },
+    "nihonaid": {
+      "card": {
+        "image": "/project-cards/nihonaid.webp",
+        "video": "/project-cards/nihonaid.mp4"
+      }
+    },
+    "clube-de-karate-da-maia": {
+      "card": {
+        "image": "/project-cards/clube-de-karate-da-maia.webp",
+        "video": "/project-cards/clube-de-karate-da-maia.mp4"
+      }
+    },
+    "neuralj": {
+      "card": {
+        "image": "/project-cards/neuralj.webp",
+        "video": "/project-cards/neuralj.mp4"
+      }
+    },
+    "clube-do-paiva": {
+      "card": {
+        "image": "/project-cards/clube-do-paiva.webp",
+        "video": "/project-cards/clube-do-paiva.mp4"
+      }
+    },
+    "european-student-moon-orbiter": {
+      "card": {
+        "image": "/project-cards/european-student-moon-orbiter.webp",
+        "video": "/project-cards/european-student-moon-orbiter.mp4"
       }
     }
   },
