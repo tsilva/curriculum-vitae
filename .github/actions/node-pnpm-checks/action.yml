@@ -23,12 +23,16 @@ runs:
   - name: Type-check
     run: pnpm --dir web run typecheck
     shell: bash -e {0}
-  - name: Build production export
-    run: pnpm --dir web run build
-    shell: bash -e {0}
-  - name: Install Chromium
-    run: pnpm exec playwright install --with-deps chromium
-    shell: bash -e {0}
+  - name: Build production export and install Chromium
+    shell: bash
+    run: |
+      set -euo pipefail
+      pnpm exec playwright install --with-deps chromium &
+      browser=$!
+      rc=0
+      pnpm --dir web run build || rc=1
+      wait "$browser" || rc=1
+      exit "$rc"
   - name: Run smoke tests
     run: pnpm run smoke
     shell: bash -e {0}
