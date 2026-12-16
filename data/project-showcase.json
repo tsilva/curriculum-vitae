@@ -4,7 +4,8 @@
     "crystal-clash",
     "minecraft-editor",
     "help-agent",
-    "myswear-online-store"
+    "myswear-online-store",
+    "collaborative-learning-system"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -150,6 +151,14 @@
       }
     },
     "collaborative-learning-system": {
+      "name": "Collaborative Learning",
+      "label": "Tynker · Real-time collaboration",
+      "summary": "Move a block in one editor and watch it snap into place in another. I built live project sharing, chat, and code comments for Tynker.",
+      "image": "/showcase/collaborative-learning.webp",
+      "video": "/showcase/collaborative-learning.mp4",
+      "alt": "Two Tynker editors showing the same code as one user moves a block and the other sees the change live.",
+      "layout": "arena",
+      "accent": "#44f9ed",
       "card": {
         "image": "/project-cards/collaborative-learning-system.webp",
         "video": "/project-cards/collaborative-learning-system.mp4"

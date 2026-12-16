@@ -186,6 +186,10 @@
   .summary { padding: 20px 14px 20px 8px; }
   .slide { grid-template-columns: 45% 55%; }
 }
+@container (min-width: 536px) and (max-width: 741px) {
+  .tabs:has(> :nth-child(6):last-child) button { flex-basis: 33%; }
+  .tabs:has(> :nth-child(6):last-child) button:nth-child(n+4) { border-top: 1px solid #253548; }
+}
 @container (max-width: 535px) {
   .slide { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .cover { aspect-ratio: 2; }
