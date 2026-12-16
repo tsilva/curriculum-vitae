@@ -22,7 +22,8 @@
     "mythicraft",
     "fresh-deck-poker",
     "lynker",
-    "academy-sports-live-fit"
+    "academy-sports-live-fit",
+    "map-my-fitness-challenges"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -435,6 +436,14 @@
       }
     },
     "map-my-fitness-challenges": {
+      "name": "MapMyFitness",
+      "label": "Rocksauce Studios · iOS",
+      "summary": "After fixing their SDK, I built Challenges, weight tracking and sleep logs for the MapMyFitness app.",
+      "image": "/showcase/mapmyfitness.webp",
+      "video": "/showcase/mapmyfitness.mp4",
+      "alt": "A 30-day challenge in the MapMyFitness iPhone app shows 346 of 600 points and a ranking in the top 19%.",
+      "layout": "arena",
+      "accent": "#49d9ff",
       "card": {
         "name": "MapMyFitness",
         "summary": "I added fitness challenges, weight tracking and sleep logs to the app.",
