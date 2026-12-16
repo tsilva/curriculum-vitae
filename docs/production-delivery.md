@@ -57,3 +57,6 @@ versions. After a rollback, purge the same URL and verify the restored version.
 Lighthouse scores run daily and on manual request. Scheduled checks skip
 a deployment that already has a successful audit. Delivery still verifies
 the promoted version on every release.
+
+Run `node --test scripts/home-cache.test.mjs` to check cache lifetimes and
+the refresh job’s production gate.
