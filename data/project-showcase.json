@@ -77,6 +77,7 @@
       "label": "Tynker · Production AI",
       "summary": "I built and ran Tynker’s AI assistant for parents and schools, including the tools to test its answers.",
       "image": "/showcase/help-agent.webp",
+      "video": "/showcase/help-agent.mp4",
       "alt": "Tynker’s AI assistant answering a parent’s question",
       "layout": "chat",
       "accent": "#79c6ff",

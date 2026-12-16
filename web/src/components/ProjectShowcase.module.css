@@ -87,6 +87,8 @@
 }
 .cover[data-layout="chat"] { background: radial-gradient(ellipse at 35% 78%, #688ade, #193771); }
 .cover[data-layout="chat"] img { object-fit: contain; transform: translate(-4%, 4%) scale(.9); clip-path: inset(8% 5% 0 round 5% 5% 0 0); }
+.cover[data-layout="chat"] video { object-fit: contain; }
+.cover[data-layout="chat"]:has(video[data-ready="true"])::after { display: none; }
 .cover[data-layout="logo"] {
   background: linear-gradient(#8bb9b314 1px, transparent 1px), linear-gradient(90deg,#8bb9b314 1px, transparent 1px), radial-gradient(ellipse at 45% 45%, #34463e, #10242e);
   background-size: 20px 20px, 20px 20px, auto;
