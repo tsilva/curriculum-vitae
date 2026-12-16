@@ -142,6 +142,60 @@
         "image": "/project-cards/quizzer.webp",
         "video": "/project-cards/quizzer.mp4"
       }
+    },
+    "coaching-system": {
+      "card": {
+        "image": "/project-cards/coaching-system.webp",
+        "video": "/project-cards/coaching-system.mp4"
+      }
+    },
+    "collaborative-learning-system": {
+      "card": {
+        "image": "/project-cards/collaborative-learning-system.webp",
+        "video": "/project-cards/collaborative-learning-system.mp4"
+      }
+    },
+    "block-ide-version-30": {
+      "card": {
+        "image": "/project-cards/block-ide-version-30.webp",
+        "video": "/project-cards/block-ide-version-30.mp4"
+      }
+    },
+    "minecraft-education-edition-integration": {
+      "card": {
+        "image": "/project-cards/minecraft-education-edition-integration.webp",
+        "video": "/project-cards/minecraft-education-edition-integration.mp4"
+      }
+    },
+    "mythicraft": {
+      "card": {
+        "image": "/project-cards/mythicraft.webp",
+        "video": "/project-cards/mythicraft.mp4"
+      }
+    },
+    "kaboom": {
+      "card": {
+        "image": "/project-cards/kaboom.webp",
+        "video": "/project-cards/kaboom.mp4"
+      }
+    },
+    "karl-kustomize": {
+      "card": {
+        "image": "/project-cards/karl-kustomize.webp",
+        "video": "/project-cards/karl-kustomize.mp4"
+      }
+    },
+    "lugar-da-joia": {
+      "card": {
+        "image": "/project-cards/lugar-da-joia.webp",
+        "video": "/project-cards/lugar-da-joia.mp4"
+      }
+    },
+    "myswear-harrods-holographic-pyramid": {
+      "card": {
+        "image": "/project-cards/myswear-harrods-holographic-pyramid.webp",
+        "video": "/project-cards/myswear-harrods-holographic-pyramid.mp4"
+      }
     }
   },
   "webProjects": [
