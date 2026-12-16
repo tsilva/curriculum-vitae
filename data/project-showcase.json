@@ -6,7 +6,8 @@
     "help-agent",
     "myswear-online-store",
     "collaborative-learning-system",
-    "block-ide-version-30"
+    "block-ide-version-30",
+    "computer-capers"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -182,6 +183,15 @@
         "image": "/project-cards/block-ide-version-30.webp",
         "video": "/project-cards/block-ide-version-30.mp4"
       }
+    },
+    "computer-capers": {
+      "label": "Commodore Amiga · 1996",
+      "summary": "At 12, I built an adventure game in AMOS Basic without internet access. Amiga Format reviewed it in December 1997.",
+      "image": "/showcase/computer-capers.webp",
+      "video": "/showcase/computer-capers.mp4",
+      "alt": "A shop in Computer Capers transitions to the same scene in Amiga Format’s review, alongside a photo of Tiago at 12.",
+      "layout": "arena",
+      "accent": "#ffdc47"
     },
     "minecraft-education-edition-integration": {
       "card": {

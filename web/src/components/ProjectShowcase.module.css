@@ -215,8 +215,18 @@
   .tabs:has(> :nth-child(7)) button:nth-child(n+5) { border-top: 1px solid #253548; }
 }
 @container (width > 1018px) {
-  .tabs:has(> :nth-child(7):last-child) button {
+  .tabs:has(> :nth-child(7):nth-last-child(-n+2)) button {
     flex-basis: 0;
+    min-width: min-content;
+    overflow-wrap: normal;
+  }
+}
+@container (max-width: 535px) {
+  .tabs:has(> :nth-child(8):last-child) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tabs:has(> :nth-child(8):last-child) button {
     min-width: min-content;
     overflow-wrap: normal;
   }
