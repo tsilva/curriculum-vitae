@@ -6,6 +6,7 @@
     "help-agent",
     "myswear-online-store",
     "collaborative-learning-system",
+    "myswear-harrods-holographic-pyramid",
     "block-ide-version-30",
     "computer-capers",
     "kaboom",
@@ -289,6 +290,14 @@
       }
     },
     "myswear-harrods-holographic-pyramid": {
+      "name": "MYSWEAR at Harrods",
+      "label": "Hive Solutions · WebSockets",
+      "summary": "I connected the tablet to a four-sided holographic display so shoppers could see their shoe designs change in real time.",
+      "image": "/showcase/harrods.webp",
+      "video": "/showcase/harrods.mp4",
+      "alt": "The Harrods installation and a labeled reconstruction of the tablet and holographic shoe changing in sync.",
+      "layout": "arena",
+      "accent": "#ffdc96",
       "card": {
         "name": "MYSWEAR at Harrods",
         "summary": "Harrods shoppers could preview custom shoes as holograms before ordering.",

@@ -169,7 +169,7 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
                 </Cover>
                 <div className={styles.summary}>
                   <div className={styles.label}>{info?.label ?? project.client}</div>
-                  <h3 data-long={title.length > 18}>{title}</h3>
+                  <h3 data-long={title.length >= 18}>{title}</h3>
                   {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
                   <button type="button" className={styles.open} onClick={() => {
                     setPlaying(false);
