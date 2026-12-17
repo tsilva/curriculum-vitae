@@ -47,6 +47,18 @@
       "alt": "LLAME answers a question about France, then shows the individual tokens in its reply.",
       "layout": "arena",
       "accent": "#69f2b2"
+    },
+    {
+      "repo": "gradlab",
+      "name": "GradLab",
+      "label": "Reinforcement learning",
+      "summary": "I built a toolkit for training game agents. At 31.2M steps, this one cleared Level 1-1 in 299 of 310 trials.",
+      "action": "View on PyPI",
+      "image": "/showcase/gradlab.webp",
+      "video": "/showcase/gradlab.mp4",
+      "alt": "Two GradLab replays show the agent stuck on the stairs at 8.4 million steps and clearing the level at 31.2 million.",
+      "layout": "arena",
+      "accent": "#58f2c0"
     }
   ],
   "pinned": [
