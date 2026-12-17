@@ -55,7 +55,7 @@ and public response before adding the filename to `galleries-manifest.json` and
 the full object key and lowercase digest to `data/gallery-sha256.json`.
 Keep old keys for existing links. Check HTTP 206 and seeking for new videos.
 
-Pin the contract, release and homepage refresh together. Authorize the exact refresh
+Pin the contract and release together. Retain the approved homepage refresh pin. Authorize the exact refresh
 revision and publisher before switching. Preserve the previous release manifest,
 publisher revision and purge authorization for rollback. Use a full handoff after
-changing delivery configuration. Routine releases verify every omitted object.
+changing delivery configuration. Routine releases verify every object in storage and download the manifest and changed assets from the CDN. Missing release evidence forces a full check. The push watcher handles independent verification for the exact release attempt.

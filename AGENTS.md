@@ -145,7 +145,7 @@ pnpm run generate:cv     # Regenerate CV.md from data/
 The `scripts/assemble-cv-data.ts` script reads `GALLERY_MODE` and generates cache-tokened gallery URLs:
 - **Local mode**: `/galleries/{project}/{filename}`
 - **R2 mode** uses direct, per-file SHA-256 URLs on the public R2 domain for Production (`NEXT_R2=true`). Preserve published gallery keys. Register new verified keys in `galleries-manifest.json` and `data/gallery-sha256.json`. Legacy paths redirect to R2.
-- Publish showcase media and Next.js bundles via the shared workflow. Keep the CV refresh, contract and release pins identical. See [media delivery](docs/project-showcase.md#production-media).
+- Publish showcase media and Next.js bundles via the shared workflow. Update the contract and release pins together. Keep the separately authorized CV refresh pin. See [media delivery](docs/project-showcase.md#production-media).
 
 ## Key Commands
 
