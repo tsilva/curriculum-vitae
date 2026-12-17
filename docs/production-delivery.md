@@ -60,8 +60,8 @@ every visit and Cloudflare follows the 24-hour Cloudflare-CDN-Cache-Control
 header in web/vercel.json. Include PURGE in the method filter alongside
 GET and HEAD so URL invalidation matches the same key. Check any later
 bypass rules as well. A missed purge can leave old HTML for up to a day.
-Warm the old page, then confirm a fresh response and a HIT for the new
-release in the same Cloudflare location before the old entry expires.
+Warm the old page, then check the new release before the old entry expires
+using the routing checks below.
 The separate pinned `refresh-cv.yml` job checks promotion evidence
 before purging that exact URL. It has no checkout and never purges the zone.
 The release browser verifies the new HTML and its script and stylesheet
@@ -78,9 +78,11 @@ the refresh job’s production gate.
 
 Production delivery checks Cloudflare's ordered cache rules and the
 registered purge targets while staging. Promotion requires a warm HIT on
-the canonical homepage. After the targeted purge, the same Cloudflare
-location must serve the new release from cache before the previous entry
-would have expired. The browser revalidates HTML. Query, cookie, authorization
+the canonical homepage. After the targeted purge, prefer a cache hit
+for the promoted release at the original Cloudflare location before expiry.
+If routing changes completely, both browser contexts must return HITs for
+that release in two consecutive rounds before expiry. This verifies freshness
+at the new edge. A stale response blocks this fallback. The browser revalidates HTML. Query, cookie, authorization
 and range requests and Next.js data and prefetch requests must bypass shared caching.
 Keep the separate live bundle check enabled.
 
