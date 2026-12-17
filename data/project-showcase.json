@@ -15,6 +15,7 @@
     "karl-kustomize",
     "topshelf",
     "live-classes",
+    "quizzer",
     "colony-framework",
     "knod",
     "panzerini",
@@ -191,6 +192,13 @@
       }
     },
     "quizzer": {
+      "label": "Tynker · Assessment",
+      "summary": "I built a placement test where kids could answer a question, then write code to solve a puzzle.",
+      "image": "/showcase/quizzer.webp",
+      "video": "/showcase/quizzer.mp4",
+      "alt": "A student selects an answer and drags a Walk block into place. A Candy Quest example shows how to reach the candy in three steps.",
+      "layout": "arena",
+      "accent": "#49e8dc",
       "card": {
         "summary": "I built placement tests that let students solve coding problems.",
         "image": "/project-cards/quizzer.webp",
