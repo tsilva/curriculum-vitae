@@ -71,6 +71,18 @@
       "alt": "RepoMan flags stale branches, displays sample website traffic and checks off a repository task.",
       "layout": "arena",
       "accent": "#89baff"
+    },
+    {
+      "repo": "waxon",
+      "name": "Waxon",
+      "label": "AI · Spaced repetition",
+      "summary": "I built a study app that spots gaps in your answers and schedules your next review.",
+      "action": "Try it",
+      "image": "/showcase/waxon.webp",
+      "video": "/showcase/waxon.mp4",
+      "alt": "A draft answer about token IDs, followed by Waxon’s feedback on an earlier question about classification accuracy.",
+      "layout": "arena",
+      "accent": "#f4ce90"
     }
   ],
   "pinned": [
