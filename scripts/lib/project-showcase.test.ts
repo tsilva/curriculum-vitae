@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { projectShowcase } from "../../web/src/lib/project-showcase";
@@ -36,4 +37,27 @@ test("invalid IDs fail with the name of the list and offending project", () => {
   assert.throws(() => projectShowcase(source, { ...config, libraryOrder: ["old", "old"] }), /libraryOrder.*duplicate.*old/);
   assert.throws(() => projectShowcase(source, { ...config, topics: { Games: ["typo"] } }), /Games.*unknown.*typo/);
   assert.throws(() => projectShowcase(source, { ...config, webProjects: [source[0]] }), /Duplicate project ID/);
+});
+
+test("every gallery asset and thumbnail has its own verified release token", () => {
+  const read = (path: string) => JSON.parse(readFileSync(new URL("../../" + path, import.meta.url), "utf8"));
+  const galleries: Record<string, string[]> = read("galleries-manifest.json");
+  const hashes: Record<string, string> = read("data/gallery-sha256.json");
+  const keys = Object.entries(galleries).flatMap(([project, files]) =>
+    files.map(file => `galleries/${project}/${file}`)
+  );
+  assert.ok(keys.length > 0);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const key of keys) {
+    assert.match(hashes[key], /^[0-9a-f]{64}$/, key);
+    assert.ok(key.split("/").length === 3 && !key.split("/").some(part =>
+      !part || part === "." || part === ".." || part.includes("\\")
+    ), key);
+  }
+  const config = read("web/vercel.json");
+  assert.deepEqual(config.redirects.find((rule: { source: string }) => rule.source === "/galleries/:path*"), {
+    source: "/galleries/:path*",
+    destination: "https://curriculum-vitae-r2.tsilva.eu/galleries/:path*",
+    permanent: false,
+  });
 });
