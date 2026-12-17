@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="readme-logo.png" alt="curriculum-vitae markdown logo" width="512"/>
+  <img src="logo.png" alt="curriculum-vitae markdown logo" width="512"/>
   <br />
   <!-- repo-tagline:start -->
   <strong>👋 Explore my software engineering career and shipped projects 💻</strong>

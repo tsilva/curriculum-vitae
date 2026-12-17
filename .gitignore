@@ -55,7 +55,7 @@ logs/
 # Visual Inspection Skill screenshots
 .visual-inspection-screenshots/
 *.png
-!readme-logo.png
+!/logo.png
 !architecture.png
 !web/public/*.png
 !web/public/**/*.png
