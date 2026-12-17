@@ -39,7 +39,27 @@
     "take-the-bill",
     "energi-coach",
     "win-atlas",
-    "schoooools"
+    "schoooools",
+    "furtile",
+    "lugar-da-joia",
+    "speakwrite",
+    "windows-dev-center-app-middleware-partners",
+    "valettab",
+    "china-pro-tools",
+    "dont-mess-with-texas-report-a-litterer",
+    "bargania",
+    "us-likey",
+    "a-la-carte",
+    "active-heroes",
+    "european-student-moon-orbiter",
+    "nihonaid",
+    "minecraft-education-edition-integration",
+    "mariachi",
+    "parfois-b2b-portal",
+    "tynker-php-mongodb-odm",
+    "clube-de-karate-da-maia",
+    "mch-workflow-helpdesk-innovation",
+    "clube-do-paiva"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -286,6 +306,14 @@
       }
     },
     "minecraft-education-edition-integration": {
+      "name": "Minecraft Education",
+      "label": "Tynker · Education",
+      "summary": "I integrated Tynker’s block editor into Minecraft Education so students could code and deploy mobs without leaving the game.",
+      "image": "/showcase/minecraft-education-edition-integration.webp",
+      "video": "/showcase/minecraft-education-edition-integration.mp4",
+      "alt": "An illustrated example shows a block coding panel placing animals in a voxel landscape.",
+      "layout": "arena",
+      "accent": "#99ec8b",
       "card": {
         "name": "Minecraft Education",
         "summary": "I added a coding panel so students could create mobs during gameplay.",
@@ -336,6 +364,13 @@
       }
     },
     "lugar-da-joia": {
+      "label": "Hive Solutions · Commerce",
+      "summary": "I led the team that took this jewelry chain online and connected its first storefront to its existing systems.",
+      "image": "/showcase/lugar-da-joia.webp",
+      "video": "/showcase/lugar-da-joia.mp4",
+      "alt": "A walkthrough of the original Lugar da Jóia store moves from the campaign page to a pair of filigree earrings and their product details.",
+      "layout": "arena",
+      "accent": "#deaeff",
       "card": {
         "summary": "I helped launch the first online shop for a Portuguese jewelry chain.",
         "image": "/project-cards/lugar-da-joia.webp",
@@ -359,6 +394,14 @@
       }
     },
     "tynker-php-mongodb-odm": {
+      "name": "PHP MongoDB ODM",
+      "label": "Tynker · Data layer",
+      "summary": "A custom object mapper connected Tynker’s legacy PHP code to MongoDB. I was the lead engineer.",
+      "image": "/showcase/tynker-php-mongodb-odm.webp",
+      "video": "/showcase/tynker-php-mongodb-odm.mp4",
+      "alt": "An illustrative example maps a PHP object to a MongoDB document and back.",
+      "layout": "arena",
+      "accent": "#88edba",
       "card": {
         "name": "PHP MongoDB ODM",
         "summary": "A custom mapper connected Tynker’s legacy PHP code to MongoDB.",
@@ -367,6 +410,14 @@
       }
     },
     "windows-dev-center-app-middleware-partners": {
+      "name": "Middleware Partners",
+      "label": "Microsoft · Developer tools",
+      "summary": "I coordinated design and development and helped build the Windows Dev Center directory for middleware partners.",
+      "image": "/showcase/windows-dev-center-app-middleware-partners.webp",
+      "video": "/showcase/windows-dev-center-app-middleware-partners.mp4",
+      "alt": "The Windows Dev Center directory leads to the partner application and a preview of a middleware listing.",
+      "layout": "arena",
+      "accent": "#61bcff",
       "card": {
         "name": "Middleware Partners",
         "summary": "Microsoft partners could list their middleware in Windows Dev Center.",
@@ -389,6 +440,14 @@
       }
     },
     "dont-mess-with-texas-report-a-litterer": {
+      "name": "Don’t Mess With Texas",
+      "label": "iOS · Civic tech",
+      "summary": "I fixed bugs and added features to the app Texans used to report roadside litter by voice or manual entry.",
+      "image": "/showcase/dont-mess-with-texas-report-a-litterer.webp",
+      "video": "/showcase/dont-mess-with-texas-report-a-litterer.mp4",
+      "alt": "A walkthrough of the Texas litter report form identifies the vehicle, who tossed the litter and what they discarded.",
+      "layout": "arena",
+      "accent": "#ff7070",
       "card": {
         "name": "Don’t Mess With Texas",
         "summary": "Drivers could report littering to the Texas Department of Transportation.",
@@ -411,6 +470,13 @@
       }
     },
     "speakwrite": {
+      "label": "iOS · Transcription",
+      "summary": "I fixed critical bugs in an iPhone app that sent voice recordings to human transcriptionists.",
+      "image": "/showcase/speakwrite.webp",
+      "video": "/showcase/speakwrite.mp4",
+      "alt": "An animated SpeakWrite walkthrough records four seconds of audio and highlights the Submit button.",
+      "layout": "arena",
+      "accent": "#ff857e",
       "card": {
         "summary": "Users could record audio on an iPhone and send it for human transcription.",
         "image": "/project-cards/speakwrite.webp",
@@ -446,6 +512,13 @@
       }
     },
     "us-likey": {
+      "label": "iOS · Social network",
+      "summary": "I fixed bugs and shipped features for an app where friends shared favorite places, products and food.",
+      "image": "/showcase/us-likey.webp",
+      "video": "/showcase/us-likey.mp4",
+      "alt": "Original US Likey screens show a Paris photo, a collection of favorites and a prompt to recommend a camera to a friend.",
+      "layout": "arena",
+      "accent": "#c7fa38",
       "card": {
         "summary": "People could share their favorite products, places and foods with friends.",
         "image": "/project-cards/us-likey.webp",
@@ -467,6 +540,13 @@
       }
     },
     "active-heroes": {
+      "label": "iOS · Fundraising",
+      "summary": "I fixed critical bugs in a fitness app that helped people turn shared workouts into support for veterans.",
+      "image": "/showcase/active-heroes.webp",
+      "video": "/showcase/active-heroes.mp4",
+      "alt": "Original Active Heroes screens show the charity profile and workout map alongside an illustrated activity trace.",
+      "layout": "arena",
+      "accent": "#ff8080",
       "card": {
         "summary": "People could track workouts and share them to raise funds for veterans.",
         "image": "/project-cards/active-heroes.webp",
@@ -474,6 +554,13 @@
       }
     },
     "furtile": {
+      "label": "iOS · Social network",
+      "summary": "I built the iPhone app and backend from scratch so pet owners could find a match and contact breeders.",
+      "image": "/showcase/furtile.webp",
+      "video": "/showcase/furtile.mp4",
+      "alt": "A walkthrough using Furtile screens filters the pet feed by species and opens the breeder contact option on a Bengal cat’s profile.",
+      "layout": "arena",
+      "accent": "#ffbd89",
       "card": {
         "summary": "I built an iPhone app and backend to connect pet owners with breeders.",
         "image": "/project-cards/furtile.webp",
@@ -539,6 +626,13 @@
       }
     },
     "valettab": {
+      "label": "iOS · Valet parking",
+      "summary": "I fixed bugs and added payment features to an app that let drivers call for their car and pay from their phone.",
+      "image": "/showcase/valettab.webp",
+      "video": "/showcase/valettab.mp4",
+      "alt": "A ValetTab walkthrough moves from a parking ticket to a pickup request and the charge review screen.",
+      "layout": "arena",
+      "accent": "#ffd595",
       "card": {
         "summary": "Drivers could request their car from the valet using their phone.",
         "image": "/project-cards/valettab.webp",
@@ -560,6 +654,13 @@
       }
     },
     "china-pro-tools": {
+      "label": "East Point · Trade data",
+      "summary": "I built the full application for exporters to analyze shipment volumes and research buyers in China.",
+      "image": "/showcase/china-pro-tools.webp",
+      "video": "/showcase/china-pro-tools.mp4",
+      "alt": "A recreated tour of China Pro Tools follows the monthly volume chart and opens the buyer search and results table.",
+      "layout": "arena",
+      "accent": "#b4dc64",
       "card": {
         "summary": "I built a tool to help exporters analyze trade figures for China.",
         "image": "/project-cards/china-pro-tools.webp",
@@ -639,6 +740,13 @@
       }
     },
     "parfois-b2b-portal": {
+      "label": "Hive Solutions · B2B",
+      "summary": "I joined as a consultant, then led the team that delivered the fashion brand’s communications and transactions portal.",
+      "image": "/showcase/parfois-b2b-portal.webp",
+      "video": "/showcase/parfois-b2b-portal.mp4",
+      "alt": "An illustrated exchange shows messages and transactions moving through the Parfois business portal.",
+      "layout": "arena",
+      "accent": "#f7bd95",
       "card": {
         "summary": "The portal handled messages and transactions for the accessories brand.",
         "image": "/project-cards/parfois-b2b-portal.webp",
@@ -646,6 +754,13 @@
       }
     },
     "bargania": {
+      "label": "Hive Solutions · Daily deals",
+      "summary": "I built the core deal aggregator and wrote and translated the copy for the site and its campaigns.",
+      "image": "/showcase/bargania.webp",
+      "video": "/showcase/bargania.mp4",
+      "alt": "A Bargania walkthrough scrolls through daily deals, highlights a restaurant discount and shows the saved offers.",
+      "layout": "arena",
+      "accent": "#5befbd",
       "card": {
         "summary": "People could compare daily deals from several providers in one place.",
         "image": "/project-cards/bargania.webp",
@@ -653,6 +768,13 @@
       }
     },
     "a-la-carte": {
+      "label": "Hive Solutions · Search",
+      "summary": "I built the pipeline that turned scattered menu data into a search by dish, price and distance.",
+      "image": "/showcase/a-la-carte.webp",
+      "video": "/showcase/a-la-carte.mp4",
+      "alt": "A reconstructed search for francesinha uses the original price list, menu and map screens from A La Carte.",
+      "layout": "arena",
+      "accent": "#ffac98",
       "card": {
         "summary": "Diners could search nearby restaurants by dish and price range.",
         "image": "/project-cards/a-la-carte.webp",
@@ -660,6 +782,13 @@
       }
     },
     "mariachi": {
+      "label": "Hive Solutions · Mobile game",
+      "summary": "I wrote the game logic, 3D model importer and physics engine for a cross-platform mobile shooter.",
+      "image": "/showcase/mariachi.webp",
+      "video": "/showcase/mariachi.mp4",
+      "alt": "A technical illustration with the original Mariachi logo shows a wireframe model, shaded geometry and simulated projectiles.",
+      "layout": "arena",
+      "accent": "#ffcb64",
       "card": {
         "summary": "I built the physics engine and 3D model importer for a mobile arcade game.",
         "image": "/project-cards/mariachi.webp",
@@ -737,6 +866,14 @@
       }
     },
     "mch-workflow-helpdesk-innovation": {
+      "name": "MCH Helpdesk",
+      "label": "FEUP · Enterprise software",
+      "summary": "I coached an 11-person team and connected management with the developers who delivered a helpdesk knowledge base.",
+      "image": "/showcase/mch-workflow-helpdesk-innovation.webp",
+      "video": "/showcase/mch-workflow-helpdesk-innovation.mp4",
+      "alt": "An illustrated support question leads to an article in a shared knowledge base and a reply.",
+      "layout": "arena",
+      "accent": "#a9c7ff",
       "card": {
         "name": "MCH Helpdesk",
         "summary": "Our team built a shared knowledge base for help desk staff.",
@@ -745,6 +882,13 @@
       }
     },
     "nihonaid": {
+      "label": "Personal · Machine learning",
+      "summary": "I used a neural network to decide when to show me a kanji again, based on how well I remembered it.",
+      "image": "/showcase/nihonaid.webp",
+      "video": "/showcase/nihonaid.mp4",
+      "alt": "An illustrated kanji review reveals the meaning of mountain and shows how a recall rating changes the next review.",
+      "layout": "arena",
+      "accent": "#ffb1b8",
       "card": {
         "summary": "I built a study tool that introduced kanji in order of complexity.",
         "image": "/project-cards/nihonaid.webp",
@@ -752,6 +896,14 @@
       }
     },
     "clube-de-karate-da-maia": {
+      "name": "Karate da Maia",
+      "label": "Community · Web",
+      "summary": "I customized Joomla to build a website for the karate club where I trained for years.",
+      "image": "/showcase/clube-de-karate-da-maia.webp",
+      "video": "/showcase/clube-de-karate-da-maia.mp4",
+      "alt": "An illustrated example shows a karate club notice moving from a content editor to the club website.",
+      "layout": "arena",
+      "accent": "#ff9782",
       "card": {
         "summary": "I built a Joomla website for the karate club where I trained.",
         "image": "/project-cards/clube-de-karate-da-maia.webp",
@@ -773,6 +925,13 @@
       }
     },
     "clube-do-paiva": {
+      "label": "Adventure sports · Web",
+      "summary": "I built the PHP backend and MySQL database for an adventure sports company’s website.",
+      "image": "/showcase/clube-do-paiva.webp",
+      "video": "/showcase/clube-do-paiva.mp4",
+      "alt": "An illustrated river route traces a website request through PHP to MySQL and back.",
+      "layout": "arena",
+      "accent": "#6de6ed",
       "card": {
         "summary": "I built the PHP backend for an adventure sports company’s website.",
         "image": "/project-cards/clube-do-paiva.webp",
@@ -780,6 +939,14 @@
       }
     },
     "european-student-moon-orbiter": {
+      "name": "Student Moon Orbiter",
+      "label": "ESA · Student mission",
+      "summary": "I coordinated the student software team for the proposed lunar orbiter’s onboard data handler.",
+      "image": "/showcase/european-student-moon-orbiter.webp",
+      "video": "/showcase/european-student-moon-orbiter.mp4",
+      "alt": "A concept illustration of the planned lunar orbiter highlights the onboard computer and the flow of data.",
+      "layout": "arena",
+      "accent": "#7bdcff",
       "card": {
         "name": "Student Moon Orbiter",
         "summary": "I led the student team writing software for the orbiter’s data handler.",
