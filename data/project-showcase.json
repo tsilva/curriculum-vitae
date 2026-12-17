@@ -35,7 +35,8 @@
     "rocklobby-ios-app",
     "clockadoodle",
     "wego",
-    "randid"
+    "randid",
+    "take-the-bill"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -670,6 +671,13 @@
       }
     },
     "take-the-bill": {
+      "label": "Hive Solutions · Invoicing",
+      "summary": "I built frontend and backend features for a cloud invoicing platform we used to run our own business.",
+      "image": "/showcase/take-the-bill.webp",
+      "video": "/showcase/take-the-bill.mp4",
+      "alt": "A walkthrough reconstructed from Take the Bill’s screens shows a logo design invoice for Hive Solutions totaling €750.50. An animated paper invoice updates as the details are entered.",
+      "layout": "arena",
+      "accent": "#8edfff",
       "card": {
         "summary": "I worked on an invoicing app that companies ran in private clouds.",
         "image": "/project-cards/take-the-bill.webp",
