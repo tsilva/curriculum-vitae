@@ -6,7 +6,15 @@ const rawAssetCacheToken =
 export const assetCacheToken =
   rawAssetCacheToken.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 64) || "dev";
 
+const showcase: Record<string, string> = JSON.parse(process.env.SHOWCASE_HASHES || "{}");
+
 export function versionedAssetPath(path: string): string {
+  if (path.startsWith("/showcase/") && Object.keys(showcase).length) {
+    const digest = showcase[path];
+    if (!digest) throw new Error("Unpublished showcase file " + path);
+    return `https://curriculum-vitae-r2.tsilva.eu/site-assets/${digest}${path}?v=${digest}`;
+  }
+
   const hashIndex = path.indexOf("#");
   const base = hashIndex === -1 ? path : path.slice(0, hashIndex);
   const hash = hashIndex === -1 ? "" : path.slice(hashIndex);

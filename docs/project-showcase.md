@@ -41,3 +41,21 @@ Omit `video` for a still banner. Short silent clips play once on mouse entry or 
 The banner fills the media area with each clip. Aim for 18:11 (1440 × 880) and keep important details away from the edges, especially on wider clips. Enlarging the preview shows the entire frame. All slides share rows for the label, title, summary and button, so long text can add space to every slide.
 
 Save and preview with `pnpm dev --port auto`. List changes appear in the development server without regenerating the CV. Run `pnpm --dir web run assemble` to check IDs, duplicate entries and media paths. Deploy a new build to publish changes.
+
+## Production media
+
+The shared GitHub Actions build sets `NEXT_R2=true`. Keep showcase MP4 and WebP files in
+`web/public/showcase/` with lowercase letters, digits and hyphens in the basename.
+The build hashes the bytes, publishes immutable versions on the CV R2 domain and
+redirects previous same-origin paths. Changing a file creates a new URL.
+
+For galleries, upload new bytes under a new key with the correct content type and
+`Cache-Control: public, max-age=31536000, immutable`. Verify the stored SHA-256
+and public response before adding the filename to `galleries-manifest.json` and
+the full object key and lowercase digest to `data/gallery-sha256.json`.
+Keep old keys for existing links. Check HTTP 206 and seeking for new videos.
+
+Pin the contract, release and homepage refresh together. Authorize the exact refresh
+revision and publisher before switching. Preserve the previous release manifest,
+publisher revision and purge authorization for rollback. Use a full handoff after
+changing delivery configuration. Routine releases verify every omitted object.

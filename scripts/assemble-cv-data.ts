@@ -17,6 +17,7 @@ const OUTPUT_PATH = path.join(ROOT, "web", "src", "data", "cv-data.json");
 const MANIFEST_PATH = path.join(ROOT, "galleries-manifest.json");
 const GALLERY_ORDER_PATH = path.join(DATA_DIR, "gallery-order.yaml");
 
+const directRelease = process.env.NEXT_R2 === "true";
 const GALLERY_MODE = process.env.GALLERY_MODE || "r2";
 const R2_PUBLIC_URL =
   process.env.R2_PUBLIC_URL || "https://curriculum-vitae-r2.tsilva.eu";
@@ -130,10 +131,26 @@ function scanGalleries(): Map<string, GalleryMedia[]> {
       }),
     );
 
-  if (!hasLocal && GALLERY_MODE === "r2" && fs.existsSync(MANIFEST_PATH)) {
+  if (directRelease && (GALLERY_MODE !== "r2" || !fs.existsSync(MANIFEST_PATH))) {
+    throw new Error("R2 production builds require the gallery manifest");
+  }
+  if ((directRelease || !hasLocal) && GALLERY_MODE === "r2" && fs.existsSync(MANIFEST_PATH)) {
     console.log("Using galleries manifest for R2 mode");
     const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
+    const hashes: Record<string,string> = directRelease
+      ? JSON.parse(fs.readFileSync(path.join(DATA_DIR, "gallery-sha256.json"), "utf8"))
+      : {};
     for (const [projectId, files] of Object.entries(manifest)) {
+      function galleryUrl(name: string) {
+        if (!directRelease) return withCacheToken(`${baseUrl}/${projectId}/${name}`);
+        const key = `galleries/${projectId}/${name}`;
+        const digest = hashes[key];
+        if (!/^[a-f0-9]{64}$/.test(digest) || [projectId, name].some(
+          part => !part || part === "." || part === ".." || /[\\/]/.test(part)
+        )) throw new Error("Unverified gallery media: " + key);
+        return "https://curriculum-vitae-r2.tsilva.eu/" +
+          key.split("/").map(encodeURIComponent).join("/") + "?v=" + digest;
+      }
       const media: GalleryMedia[] = [];
       for (const filename of files as string[]) {
         if (filename.endsWith(".thumb.webp")) continue;
@@ -146,10 +163,10 @@ function scanGalleries(): Map<string, GalleryMedia[]> {
           media.push({
             filename,
             type: isImage ? "image" : "video",
-            path: withCacheToken(`${baseUrl}/${projectId}/${filename}`),
+            path: galleryUrl(filename),
             thumbnail:
               isVideo && hasThumbnail
-                ? withCacheToken(`${baseUrl}/${projectId}/${thumbFilename}`)
+                ? galleryUrl(thumbFilename)
                 : undefined,
           });
         }

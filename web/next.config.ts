@@ -1,4 +1,6 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 import { isAbsolute, join, resolve } from "node:path";
 import { withSentryConfig } from "@sentry/nextjs/config";
@@ -21,12 +23,25 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
   });
 }
 
+const useR2 = process.env.NEXT_R2 === "true";
+const cdn = "https://curriculum-vitae-r2.tsilva.eu/site-assets";
+const showcaseDir = join(process.cwd(), "public", "showcase");
+const showcaseHashes = useR2 ? Object.fromEntries(
+  readdirSync(showcaseDir).sort().map(name => {
+    if (!/^[a-z0-9-]+[.](mp4|webp)$/.test(name)) throw new Error("Unexpected showcase file " + name);
+    const digest = createHash("sha256").update(readFileSync(join(showcaseDir, name))).digest("hex");
+    return ["/showcase/" + name, digest];
+  })
+) : {};
+
 const nextConfig: NextConfig = {
+  ...(useR2 ? { assetPrefix: cdn + "/next", crossOrigin: "anonymous" as const } : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
   output: "export",
   outputFileTracingRoot: join(process.cwd(), ".."),
   env: {
+    SHOWCASE_HASHES: JSON.stringify(showcaseHashes),
     ASSET_CACHE_TOKEN:
       process.env.ASSET_CACHE_TOKEN ||
       process.env.GIT_COMMIT_HASH ||
