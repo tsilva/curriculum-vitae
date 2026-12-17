@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import type { GitHubRepo } from "@/types/cv";
-import githubRepos from "@/data/github-data.json";
+import { orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
 import { RepoCard } from "./RepoCard";
 import { FilterBar } from "./FilterBar";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
@@ -13,12 +13,8 @@ const RepoModal = dynamic(
   { ssr: false }
 );
 
-const filteredGithubRepos = githubRepos.filter(
-  (repo) => !repo.name.startsWith("template-") && !repo.name.startsWith("sandbox-")
-);
-
 export function OpenSource() {
-  const repos = useMemo(() => filteredGithubRepos as GitHubRepo[], []);
+  const [order, setOrder] = useState<RepositoryOrder>("curated");
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const [modalRepo, setModalRepo] = useState<GitHubRepo | null>(null);
 
@@ -32,16 +28,17 @@ export function OpenSource() {
     return Object.entries(langMap)
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => b.count - a.count);
-  }, [repos]);
+  }, []);
 
   const filteredRepos = useMemo(() => {
-    if (selectedLanguages.length === 0) return repos;
-    return repos.filter((repo) =>
+    const sorted = order === "curated" ? repos : orderRepositories(repos, order);
+    if (selectedLanguages.length === 0) return sorted;
+    return sorted.filter((repo) =>
       selectedLanguages.some((lang) => repo.language === lang)
     );
-  }, [repos, selectedLanguages]);
+  }, [order, selectedLanguages]);
 
-  const { visible, remaining, loadMoreRef, ITEMS_PER_PAGE } = useInfiniteScroll(filteredRepos, [selectedLanguages]);
+  const { visible, remaining, loadMoreRef, ITEMS_PER_PAGE } = useInfiniteScroll(filteredRepos, [selectedLanguages, order]);
 
   const handleLanguageSelect = (lang: string | null) => {
     if (lang === null) {
@@ -63,6 +60,21 @@ export function OpenSource() {
         technologies={languages}
         selected={selectedLanguages}
         onSelect={handleLanguageSelect}
+        sort={
+          <label className="ml-auto flex items-center gap-2 max-sm:basis-full max-sm:justify-between font-[family-name:var(--font-mono)] text-xs text-steel-dim">
+            <span className="sm:max-lg:hidden">Sort by</span>
+            <select
+              aria-label="Sort open source repositories"
+              className="border border-cyan/25 bg-surface text-cool-white cursor-pointer px-2 h-[30px]"
+              value={order}
+              onChange={event => setOrder(event.target.value as RepositoryOrder)}
+            >
+              <option value="curated">Curated</option>
+              <option value="recent">Recently updated</option>
+              <option value="stars">Most starred</option>
+            </select>
+          </label>
+        }
       />
 
       <div role="status" className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">

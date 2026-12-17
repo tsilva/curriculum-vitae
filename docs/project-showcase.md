@@ -59,3 +59,9 @@ Pin the contract and release together. Retain the approved homepage refresh pin.
 revision and publisher before switching. Preserve the previous release manifest,
 publisher revision and purge authorization for rollback. Use a full handoff after
 changing delivery configuration. Routine releases verify every object in storage and download the manifest and changed assets from the CDN. Missing release evidence forces a full check. The push watcher handles independent verification for the exact release attempt.
+
+## Open source
+
+Edit [oss-showcase.json](../data/oss-showcase.json) to change the open source section independently of the hero and library. List GitHub repository names in `pinned` in display order. The first page holds 12 cards. Missing pins are skipped. All other public entries follow by latest update. The **Recently updated** and **Most starred** views ignore pins. Language filters preserve the selected order.
+
+Use `homepageOverrides` for public demo URLs when GitHub lists an outdated homepage. These overrides apply to the cards, details, related sites and `/cv.json` across GitHub data refreshes. Remove an override when the upstream homepage is corrected.

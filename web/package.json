@@ -15,7 +15,7 @@
     "generate:cv": "tsx ../scripts/generate-cv.ts",
     "fetch:github": "tsx ../scripts/fetch-github.ts",
     "stats": "tsx ../scripts/count-technologies.ts",
-    "test:data": "tsx --test ../scripts/lib/data-utils.test.ts ../scripts/lib/project-showcase.test.ts"
+    "test:data": "tsx --test ../scripts/lib/data-utils.test.ts ../scripts/lib/project-showcase.test.ts ../scripts/lib/oss-showcase.test.ts"
   },
   "dependencies": {
     "@sentry/nextjs": "11.10.0",

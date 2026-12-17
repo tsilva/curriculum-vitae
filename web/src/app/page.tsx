@@ -1,4 +1,4 @@
-import githubRepos from "@/data/github-data.json";
+import { relatedSites } from "@/lib/oss-showcase";
 import { cvData } from "@/lib/cv-data";
 import { CareerIntro, Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
@@ -7,16 +7,6 @@ import { Backstory } from "@/components/Backstory";
 import { Experience } from "@/components/Experience";
 import { LazySections } from "@/components/LazySections";
 import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
-
-const publicGithubRepos = githubRepos.filter(
-  (repo) => !repo.name.startsWith("template-") && !repo.name.startsWith("sandbox-")
-);
-const relatedSites = publicGithubRepos.filter(
-  (repo) =>
-    repo.homepageUrl &&
-    repo.homepageUrl.endsWith(".tsilva.eu") &&
-    repo.homepageUrl !== "https://www.tsilva.eu"
-);
 
 export default function Home() {
   return (

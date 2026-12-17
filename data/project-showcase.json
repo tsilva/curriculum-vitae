@@ -1021,8 +1021,7 @@
       "technologies": ["Python", "JavaScript"],
       "narrative": "Can an agent find the hotel laundry room? I built a benchmark that uses events inside an adventure game to check whether the agent reached its goal. The first task takes place in the opening hotel in Flight of the Amazon Queen. Results are provisional.",
       "links": [
-        { "label": "Source on GitHub", "url": "https://github.com/tsilva/scummbench" },
-        { "label": "Benchmark results", "url": "https://github.com/tsilva/scummbench/blob/main/BENCHMARKS.md" }
+        { "label": "Watch the benchmark demo", "url": "/showcase/scummbench.mp4" }
       ]
     }
   ]

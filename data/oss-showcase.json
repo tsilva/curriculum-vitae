@@ -1,0 +1,20 @@
+{
+  "pinned": [
+    "aigrounds",
+    "agentbridge",
+    "llame",
+    "gradlab",
+    "scummweb",
+    "repoman",
+    "waxon",
+    "runbox",
+    "modelarchviz",
+    "aipit",
+    "agentbox",
+    "demosim"
+  ],
+  "homepageOverrides": {
+    "modelviz": "https://modelviz.tsilva.eu",
+    "embeddingviz": "https://embeddingviz.tsilva.eu"
+  }
+}
