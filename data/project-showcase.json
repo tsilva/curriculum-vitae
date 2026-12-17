@@ -36,7 +36,8 @@
     "clockadoodle",
     "wego",
     "randid",
-    "take-the-bill"
+    "take-the-bill",
+    "energi-coach"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -394,6 +395,13 @@
       }
     },
     "energi-coach": {
+      "label": "iOS · WatchKit",
+      "summary": "I tackled complex bugs across the iPhone and Apple Watch apps for a personal energy coach.",
+      "image": "/showcase/energi-coach.webp",
+      "video": "/showcase/energi-coach.mp4",
+      "alt": "A walkthrough reconstructed from Energi Coach’s screens shows an evening reflection scheduled on Apple Watch, prompts on iPhone and a completion trophy on the watch.",
+      "layout": "arena",
+      "accent": "#ffb663",
       "card": {
         "summary": "The app suggested breaks and added them to the user’s calendar.",
         "image": "/project-cards/energi-coach.webp",
