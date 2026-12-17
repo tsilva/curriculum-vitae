@@ -31,7 +31,8 @@
     "map-my-fitness-challenges",
     "details-pal",
     "discover-your-city",
-    "rocklobby"
+    "rocklobby",
+    "rocklobby-ios-app"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -566,6 +567,14 @@
       }
     },
     "rocklobby-ios-app": {
+      "name": "Rocklobby for iOS",
+      "label": "iPhone · Objective-C",
+      "summary": "I rebuilt Rocklobby’s iPhone app from scratch and shipped it on time and on budget.",
+      "image": "/showcase/rocklobby-ios.webp",
+      "video": "/showcase/rocklobby-ios.mp4",
+      "alt": "A walkthrough reconstructed from Rocklobby’s iPhone screens shows a fan rating a Built to Spill concert, sharing a photo and viewing the post in the feed.",
+      "layout": "arena",
+      "accent": "#40d9f4",
       "card": {
         "name": "Rocklobby for iOS",
         "summary": "I built the iPhone client for a music network linking fans and artists.",
