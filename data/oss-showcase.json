@@ -11,6 +11,18 @@
       "alt": "Beneath a Steel Sky in the ScummWEB launcher",
       "layout": "arena",
       "accent": "#99e070"
+    },
+    {
+      "repo": "aigrounds",
+      "name": "AI Grounds",
+      "label": "AI education · 65 lessons",
+      "summary": "I built interactive lessons that let you trace a Transformer’s next-word prediction down to a single neuron.",
+      "action": "Try it",
+      "image": "/showcase/aigrounds.webp",
+      "video": "/showcase/aigrounds.mp4",
+      "alt": "A chalkboard asks which word comes next in “The cat likes to…”",
+      "layout": "arena",
+      "accent": "#ffe581"
     }
   ],
   "pinned": [
