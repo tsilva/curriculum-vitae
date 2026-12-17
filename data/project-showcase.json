@@ -32,7 +32,8 @@
     "details-pal",
     "discover-your-city",
     "rocklobby",
-    "rocklobby-ios-app"
+    "rocklobby-ios-app",
+    "clockadoodle"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -532,6 +533,13 @@
       }
     },
     "clockadoodle": {
+      "label": "iOS · Video alarms",
+      "summary": "I built most of an iPhone alarm clock that let you wake up to your favorite YouTube videos.",
+      "image": "/showcase/clockadoodle.webp",
+      "video": "/showcase/clockadoodle.mp4",
+      "alt": "A walkthrough reconstructed from Clockadoodle’s iPhone screens shows a YouTube link being set as an alarm. The sun rises as the alarm goes off at 8:30 AM.",
+      "layout": "arena",
+      "accent": "#ffb74c",
       "card": {
         "summary": "I worked on an iPhone alarm clock that played YouTube videos.",
         "image": "/project-cards/clockadoodle.webp",
