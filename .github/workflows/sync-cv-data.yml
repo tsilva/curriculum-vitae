@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node and pnpm
-        uses: tsilva/.github/.github/actions/setup-node-pnpm@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
+        uses: tsilva/.github/.github/actions/setup-node-pnpm@0257fdb248f7b0b09a2bf857e2379a1dac6e8ef6
         with:
           node-version: "22"
           cache-dependency-path: "**/pnpm-lock.yaml"
