@@ -59,6 +59,18 @@
       "alt": "Two GradLab replays show the agent stuck on the stairs at 8.4 million steps and clearing the level at 31.2 million.",
       "layout": "arena",
       "accent": "#58f2c0"
+    },
+    {
+      "repo": "repoman",
+      "name": "RepoMan",
+      "label": "Swift · macOS",
+      "summary": "I built a Mac app to spot failing builds, track website traffic and manage tasks across my Git repositories.",
+      "action": "Visit site",
+      "image": "/showcase/repoman.webp",
+      "video": "/showcase/repoman.mp4",
+      "alt": "RepoMan flags stale branches, displays sample website traffic and checks off a repository task.",
+      "layout": "arena",
+      "accent": "#89baff"
     }
   ],
   "pinned": [
