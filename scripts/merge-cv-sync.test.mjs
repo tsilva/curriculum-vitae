@@ -5,7 +5,7 @@ import { syncState } from "./merge-cv-sync.mjs";
 const sha = "a".repeat(40);
 const pr = () => ({ headRefOid: sha, baseRefName: "main", headRefName: "codex/automated-cv-sync",
   state: "OPEN", isCrossRepository: false, files: [{ path: "web/src/data/github-data.json" }],
-  statusCheckRollup: ["Verify", "Dependency review / Review dependency changes", "scan / Scan committed secrets"].map(name => ({
+  statusCheckRollup: ["Verify / Node and pnpm checks", "Dependency review / Review dependency changes", "scan / Scan committed secrets"].map(name => ({
     __typename: "CheckRun", name, status: "COMPLETED", conclusion: "SUCCESS",
   })),
 });

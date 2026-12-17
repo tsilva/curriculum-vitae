@@ -17,16 +17,19 @@ Install a dedicated GitHub App on **only `tsilva/curriculum-vitae`**, granting:
 - Checks: read.
 - Metadata: read (automatic).
 
-In the repository's Actions settings, configure the variable
-`CV_SYNC_APP_CLIENT_ID` and secret `CV_SYNC_APP_PRIVATE_KEY`. Configure the
-private key directly in GitHub; do not copy a personal CLI login into Actions.
+Set the public Actions variable `CV_SYNC_APP_CLIENT_ID`. Provision
+`CV_SYNC_APP_PRIVATE_KEY` only in Infisical project `cv-sync-automation`,
+Production (`prod`), at the root. The pinned publication job reads only that
+key through GitHub OIDC. Generation has no access to the reader. Changes
+to the caller require updating its digest in the shared delivery registry
+and approving the new job revision in Infisical.
 Leave automatic merging enabled and retain the repository's required checks.
 The workflow refuses to publish without this configuration instead of falling
 back to `GITHUB_TOKEN`, whose automated PR runs can require manual approval.
 
 After lint, data tests, collector tests and a build, the workflow mints a
 short-lived token restricted to this repository. It opens the generated-data PR
-and waits for `Verify`, `Dependency review / Review dependency changes` and
+and waits for `Verify / Node and pnpm checks`, `Dependency review / Review dependency changes` and
 `scan / Scan committed secrets` to succeed on that exact head SHA. It then requests a normal squash merge, with no
 administrator bypass. Unexpected files, branches, forks, changed revisions,
 failed checks or a 20-minute wait timeout prevent merging. The token is revoked
@@ -38,9 +41,10 @@ Metadata synchronization preserves the saved gallery version to avoid commits
 caused only by a different sync commit hash. Production builds continue to
 version gallery assets using the release commit.
 
-To verify setup, manually dispatch **Sync CV Data** on `main`, inspect the
-generated-data PR and its checks, and verify the merged commit's Production
-delivery reaches READY on the configured domains. No-change runs create no PR.
+To verify setup, dispatch **Sync CV Data** on `main` with `verify_only`
+enabled. This checks the data package and installation access, then revokes
+the token without publishing. For normal publication, verify the checks
+on the generated PR and confirm the merged revision reaches Production.
 
 ## Collection and recovery
 

@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 
 const GENERATED_FILES = new Set(["CV.md", "web/src/data/cv-data.json", "web/src/data/github-data.json"]);
 const REQUIRED_CHECKS = [
-  "Verify",
+  "Verify / Node and pnpm checks",
   "Dependency review / Review dependency changes",
   "scan / Scan committed secrets",
 ];
