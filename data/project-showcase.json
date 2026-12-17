@@ -27,7 +27,8 @@
     "fresh-deck-poker",
     "lynker",
     "academy-sports-live-fit",
-    "map-my-fitness-challenges"
+    "map-my-fitness-challenges",
+    "details-pal"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -363,6 +364,13 @@
       }
     },
     "details-pal": {
+      "label": "iOS · Bluetooth",
+      "summary": "I built the iPhone app that synced with a dog’s collar and tracked daily activity goals.",
+      "image": "/showcase/details-pal.webp",
+      "video": "/showcase/details-pal.mp4",
+      "alt": "Animated walkthrough of McKenzie’s collar syncing with the app and reaching 115% of the daily activity goal.",
+      "layout": "arena",
+      "accent": "#74f7db",
       "card": {
         "summary": "A Bluetooth collar sent daily activity data to a dog owner’s iPhone.",
         "image": "/project-cards/details-pal.webp",
