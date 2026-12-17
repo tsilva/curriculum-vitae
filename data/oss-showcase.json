@@ -23,6 +23,18 @@
       "alt": "A chalkboard asks which word comes next in “The cat likes to…”",
       "layout": "arena",
       "accent": "#ffe581"
+    },
+    {
+      "repo": "agentbridge",
+      "name": "AgentBridge",
+      "label": "Python · AI gateway",
+      "summary": "I built a local, OpenAI-compatible API. Change one line to switch between Claude Code, Codex and OpenRouter.",
+      "action": "View on PyPI",
+      "image": "/showcase/agentbridge.webp",
+      "video": "/showcase/agentbridge.mp4",
+      "alt": "AgentBridge routes requests from one app to Claude Code, Codex or OpenRouter based on the model name.",
+      "layout": "arena",
+      "accent": "#80f4cb"
     }
   ],
   "pinned": [
