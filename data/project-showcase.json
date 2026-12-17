@@ -34,7 +34,8 @@
     "rocklobby",
     "rocklobby-ios-app",
     "clockadoodle",
-    "wego"
+    "wego",
+    "randid"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -506,6 +507,13 @@
       }
     },
     "randid": {
+      "label": "iOS · Photo sharing",
+      "summary": "Send a photo, get a random one back. I built most of the backend and part of the iPhone app.",
+      "image": "/showcase/randid.webp",
+      "video": "/showcase/randid.mp4",
+      "alt": "A walkthrough reconstructed from Randid’s iPhone screens shows a fan sending a crowd photo, receiving a random concert shot and tapping the heart.",
+      "layout": "arena",
+      "accent": "#ff7189",
       "card": {
         "summary": "Send a photo and get a random picture back from another person.",
         "image": "/project-cards/randid.webp",
