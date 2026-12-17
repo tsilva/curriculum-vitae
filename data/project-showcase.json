@@ -33,7 +33,8 @@
     "discover-your-city",
     "rocklobby",
     "rocklobby-ios-app",
-    "clockadoodle"
+    "clockadoodle",
+    "wego"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -519,6 +520,13 @@
       }
     },
     "wego": {
+      "label": "iOS · Wearables",
+      "summary": "I built the iPhone app from scratch, integrating five different fitness trackers over Bluetooth and the headphone jack.",
+      "image": "/showcase/wego.webp",
+      "video": "/showcase/wego.mp4",
+      "alt": "A walkthrough reconstructed from WeGo’s iPhone screens shows five fitness trackers, a sync to 11,000 steps and the switch from daily to weekly activity.",
+      "layout": "arena",
+      "accent": "#b9f749",
       "card": {
         "summary": "I built an iPhone app that worked with several affordable fitness trackers.",
         "image": "/project-cards/wego.webp",
