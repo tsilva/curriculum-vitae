@@ -35,6 +35,18 @@
       "alt": "AgentBridge routes requests from one app to Claude Code, Codex or OpenRouter based on the model name.",
       "layout": "arena",
       "accent": "#80f4cb"
+    },
+    {
+      "repo": "llame",
+      "name": "LLAME",
+      "label": "WebGPU · On-device AI",
+      "summary": "I built a chat app that runs language and vision models in your browser. Your messages stay on your device.",
+      "action": "Try it",
+      "image": "/showcase/llame.webp",
+      "video": "/showcase/llame.mp4",
+      "alt": "LLAME answers a question about France, then shows the individual tokens in its reply.",
+      "layout": "arena",
+      "accent": "#69f2b2"
     }
   ],
   "pinned": [
