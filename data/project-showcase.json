@@ -10,6 +10,7 @@
     "collaborative-learning-system",
     "myswear-harrods-holographic-pyramid",
     "block-ide-version-30",
+    "block-ide-arcade-maker",
     "computer-capers",
     "kaboom",
     "karl-kustomize",
@@ -170,6 +171,14 @@
       }
     },
     "block-ide-arcade-maker": {
+      "name": "Arcade Maker",
+      "label": "Tynker · Game creation",
+      "summary": "I designed a system that let kids remix and publish games without writing a line of code.",
+      "image": "/showcase/platformers.webp",
+      "video": "/showcase/platformers.mp4",
+      "alt": "A reconstructed Tynker platformer demo shows three coins being placed in a level, then collected in one jump.",
+      "layout": "platformer",
+      "accent": "#b6ee64",
       "card": {
         "name": "Arcade Maker",
         "summary": "Kids could remix and publish arcade games without writing code.",
@@ -229,13 +238,13 @@
     },
     "block-ide-version-30": {
       "name": "Block IDE",
-      "label": "Tynker · Platformer editor",
-      "summary": "Kids could build a level and play it in seconds. I redesigned Tynker’s block editor around a new extension framework.",
-      "image": "/showcase/platformers.webp",
-      "video": "/showcase/platformers.mp4",
-      "alt": "A player places three coins in a Tynker level, then jumps across a gap to collect all three.",
-      "layout": "platformer",
-      "accent": "#b6ee64",
+      "label": "Tynker · Visual programming",
+      "summary": "I redesigned Tynker’s block editor around a new extension system. Here, a few blocks turn the mouse into a paintbrush.",
+      "image": "/showcase/block-ide.webp",
+      "video": "/showcase/block-ide.mp4",
+      "alt": "A student adds pen color and size blocks, then draws a blue smiley face with the running program.",
+      "layout": "arena",
+      "accent": "#55edce",
       "card": {
         "summary": "I redesigned Tynker’s editor so kids could build and play their own levels.",
         "image": "/project-cards/block-ide-version-30.webp",
