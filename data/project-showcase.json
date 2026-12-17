@@ -30,7 +30,8 @@
     "academy-sports-live-fit",
     "map-my-fitness-challenges",
     "details-pal",
-    "discover-your-city"
+    "discover-your-city",
+    "rocklobby"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -551,6 +552,13 @@
       }
     },
     "rocklobby": {
+      "label": "Web · Live music",
+      "summary": "I led and built a live music social network connecting fans, artists and venues.",
+      "image": "/showcase/rocklobby.webp",
+      "video": "/showcase/rocklobby.mp4",
+      "alt": "A Rocklobby ticket and spinning record introduce a walkthrough of concert listings, the show map and a five-star review.",
+      "layout": "arena",
+      "accent": "#55d9e8",
       "card": {
         "summary": "Fans could find shows and buy tickets while artists booked venues.",
         "image": "/project-cards/rocklobby.webp",
