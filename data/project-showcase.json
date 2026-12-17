@@ -37,7 +37,8 @@
     "wego",
     "randid",
     "take-the-bill",
-    "energi-coach"
+    "energi-coach",
+    "win-atlas"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -451,6 +452,13 @@
       }
     },
     "win-atlas": {
+      "label": "iOS · Career guidance",
+      "summary": "I built the iPhone app and integrated it with the backend, helping students discover careers that matched their interests.",
+      "image": "/showcase/win-atlas.webp",
+      "video": "/showcase/win-atlas.mp4",
+      "alt": "A reconstructed WIN Atlas walkthrough shows a shake of the phone spinning the job picker from web development to carpentry, then opening the carpenter profile.",
+      "layout": "arena",
+      "accent": "#ffb43d",
       "card": {
         "summary": "Career quizzes helped people explore jobs that matched their interests.",
         "image": "/project-cards/win-atlas.webp",
