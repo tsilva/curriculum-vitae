@@ -19,6 +19,7 @@
     "quizzer",
     "coaching-system",
     "colony-framework",
+    "frontdoor",
     "knod",
     "panzerini",
     "project-capture",
@@ -641,6 +642,13 @@
       }
     },
     "frontdoor": {
+      "label": "Hive Solutions · Point of sale",
+      "summary": "I built the frontend and backend of a cloud-based POS that brought checkout, inventory and reporting together.",
+      "image": "/showcase/frontdoor.webp",
+      "video": "/showcase/frontdoor.mp4",
+      "alt": "Frontdoor’s checkout, receipts, invoices and inventory screens alongside a reconstructed sales dashboard.",
+      "layout": "arena",
+      "accent": "#65ceff",
       "card": {
         "summary": "I built both the interface and backend for an online point of sale system.",
         "image": "/project-cards/frontdoor.webp",
