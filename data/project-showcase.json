@@ -17,6 +17,7 @@
     "topshelf",
     "live-classes",
     "quizzer",
+    "coaching-system",
     "colony-framework",
     "knod",
     "panzerini",
@@ -215,6 +216,13 @@
       }
     },
     "coaching-system": {
+      "label": "Tynker · Online learning",
+      "summary": "I built the tools coaches used to schedule lessons, track progress and answer questions with code.",
+      "image": "/showcase/coaching-system.webp",
+      "video": "/showcase/coaching-system.mp4",
+      "alt": "A student asks how to make a character speak. A coach replies with a say block. A separate example shows a wizard saying hello.",
+      "layout": "arena",
+      "accent": "#6eeac5",
       "card": {
         "summary": "Teachers could schedule lessons, track progress and give feedback.",
         "image": "/project-cards/coaching-system.webp",
