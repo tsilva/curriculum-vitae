@@ -29,7 +29,8 @@
     "lynker",
     "academy-sports-live-fit",
     "map-my-fitness-challenges",
-    "details-pal"
+    "details-pal",
+    "discover-your-city"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -536,6 +537,13 @@
       }
     },
     "discover-your-city": {
+      "label": "iOS · Architecture",
+      "summary": "I built an iPhone architecture guide and the backend that powered its city tours.",
+      "image": "/showcase/discover-your-city.webp",
+      "video": "/showcase/discover-your-city.mp4",
+      "alt": "An animated New York streetscape lights up as a visitor opens the Sperone Westwater Gallery on a map and adds a travel note.",
+      "layout": "arena",
+      "accent": "#f3d529",
       "card": {
         "summary": "I built a travel app with guided tours for architecture enthusiasts.",
         "image": "/project-cards/discover-your-city.webp",
