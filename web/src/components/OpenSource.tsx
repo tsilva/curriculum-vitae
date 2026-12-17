@@ -3,10 +3,13 @@
 import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import type { GitHubRepo } from "@/types/cv";
-import { orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
+import { featuredRepositories, orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
+import { RepositoryShowcase } from "./ProjectShowcase";
 import { RepoCard } from "./RepoCard";
 import { FilterBar } from "./FilterBar";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+
+const featured = featuredRepositories(repos);
 
 const RepoModal = dynamic(
   () => import("./RepoModal").then((mod) => ({ default: mod.RepoModal })),
@@ -55,6 +58,8 @@ export function OpenSource() {
       <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl font-bold text-cyan mb-10 reveal neon-glow-cyan">
         <span className="text-magenta">&gt;</span> OPEN_SOURCE
       </h2>
+
+      {featured.length > 0 && <RepositoryShowcase repositories={featured} suspended={!!modalRepo} />}
 
       <FilterBar
         technologies={languages}

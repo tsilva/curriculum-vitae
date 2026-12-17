@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import settings from "../../data/oss-showcase.json";
-import { orderRepositories, publicGithubRepos, relatedSites } from "../../web/src/lib/oss-showcase";
+import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites } from "../../web/src/lib/oss-showcase";
 
 const repo = (name: string, year: number, stars: number) => ({
   id: name, name, stars, updatedAt: year + "-01-01T00:00:00Z", language: "Python",
@@ -29,4 +29,18 @@ test("visible pins lead the catalog and related sites use the same public demo l
     assert.equal(publicGithubRepos.find(repo => repo.name === name)?.homepageUrl, url);
     assert.equal(relatedSites.find(repo => repo.name === name)?.homepageUrl, url);
   }
+});
+
+test("the banner follows feature order, skips missing repositories and uses public links", () => {
+  const first = repo("one", 2024, 3);
+  const second = { ...repo("two", 2025, 1), homepageUrl: "https://two.tsilva.eu/" };
+  const features = ["two", "missing", "one"].map(name => ({ ...settings.featured[0], repo: name }));
+  const slides = featuredRepositories([first, second], features);
+  assert.deepEqual(slides.map(slide => slide.id), ["two", "one"]);
+  assert.equal(slides[0].homepage, "https://two.tsilva.eu");
+  assert.equal(slides[1].homepage, null);
+  assert.equal(slides[1].source, first.url);
+  assert.equal(slides[1].start, "2020");
+  assert.deepEqual(featuredRepositories([first], []), []);
+  assert.deepEqual(featuredRepositories([]), []);
 });

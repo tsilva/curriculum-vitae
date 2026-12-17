@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
-import { overrides } from "@/lib/project-showcase";
+import type { featuredRepositories } from "@/lib/oss-showcase";
+import { overrides, type Presentation } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
 import { ProjectEraBadge } from "./ProjectDate";
 import styles from "./ProjectShowcase.module.css";
@@ -53,9 +54,21 @@ function Preview({ src, playing, onChange }: {
   );
 }
 
-function Cover({ project, children }: { project: Project; children?: React.ReactNode }) {
+interface Slide {
+  id: string;
+  name: string;
+  label: string;
+  start: string;
+  media: Presentation;
+  gallery?: Project["gallery"];
+  emoji: string;
+  description: ReactNode;
+  actions: (pause: () => void) => ReactNode;
+}
+
+function Cover({ project, children }: { project: Slide; children?: ReactNode }) {
   const [failed, setFailed] = useState(false);
-  const { image, alt, layout } = overrides[project.id] ?? {};
+  const { image, alt, layout } = project.media;
   const gallery = project.gallery ?? [];
   const src = image ? versionedAssetPath(image) :
     gallery.find(item => item.type === "image")?.path ?? gallery.find(item => item.thumbnail)?.thumbnail;
@@ -63,7 +76,7 @@ function Cover({ project, children }: { project: Project; children?: React.React
   return (
     <div className={styles.cover} data-layout={layout}>
       {src && !failed ? (
-        <Image src={src} alt={alt ?? project.title} fill unoptimized onError={() => setFailed(true)} />
+        <Image src={src} alt={alt ?? project.name} fill unoptimized onError={() => setFailed(true)} />
       ) : (
         <span aria-hidden="true">{project.emoji}</span>
       )}
@@ -79,6 +92,57 @@ interface ShowcaseProps {
 }
 
 export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) {
+  const slides: Slide[] = projects.map(project => {
+    const info = overrides[project.id] ?? {};
+    return {
+      id: project.id,
+      name: info.name ?? project.title,
+      start: project.start,
+      label: info.label ?? project.client,
+      emoji: project.emoji,
+      gallery: project.gallery,
+      media: info,
+      description: info.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />,
+      actions: pause => (
+        <button type="button" className={styles.open} onClick={() => {
+          pause();
+          onOpen(project);
+        }}>View project <span aria-hidden="true">→</span></button>
+      ),
+    };
+  });
+  return <Showcase projects={slides} label="Featured projects" suspended={suspended} />;
+}
+
+export function RepositoryShowcase({ repositories, suspended }: {
+  repositories: ReturnType<typeof featuredRepositories>;
+  suspended: boolean;
+}) {
+  const slides: Slide[] = repositories.map(repo => ({
+    id: repo.id,
+    name: repo.name,
+    label: repo.label,
+    start: repo.start,
+    emoji: "⌘",
+    media: repo,
+    description: <p>{repo.summary}</p>,
+    actions: pause => (
+      <div className={styles.actions}>
+        {repo.homepage && (
+          <a className={styles.open} href={repo.homepage} target="_blank" rel="noopener noreferrer" onClick={pause}>
+            {repo.action} <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <a className={repo.homepage ? styles.source : styles.open} href={repo.source} target="_blank" rel="noopener noreferrer" onClick={pause}>
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    ),
+  }));
+  return <Showcase projects={slides} label="Featured open source projects" suspended={suspended} />;
+}
+
+function Showcase({ projects, label, suspended }: { projects: Slide[]; label: string; suspended: boolean }) {
   const root = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
@@ -129,11 +193,11 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
     <section
       className={styles.showcase}
       ref={root}
-      aria-label="Featured projects"
+      aria-label={label}
       aria-roledescription={multiple ? "carousel" : undefined}
       data-expanded={expanded}
       data-running={visible && !suspended && playing}
-      style={{ "--accent": overrides[current.id]?.accent ?? "#45f5ee" } as CSSProperties}
+      style={{ "--accent": current.media.accent ?? "#45f5ee" } as CSSProperties}
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) toggleExpanded();
         if (multiple && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
@@ -159,26 +223,23 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
       >
         <div className={styles.slides} aria-live={playing ? "off" : "polite"}>
           {projects.map((project, i) => {
-            const info = overrides[project.id];
-            const title = info?.name ?? project.title;
+            const info = project.media;
+            const title = project.name;
             return (
               <article key={project.id} className={styles.slide} inert={i !== index} aria-hidden={i !== index}>
                 <Cover project={project}>
-                  {info?.video && i === index && visible && !suspended && (
+                  {info.video && i === index && visible && !suspended && (
                     <Preview src={versionedAssetPath(info.video)} playing={previewPlaying} onChange={setPreviewPlaying} />
                   )}
                 </Cover>
                 <div className={styles.era}><ProjectEraBadge year={project.start} /></div>
                 <div className={styles.summary}>
                   <div className={styles.label}>
-                    <span>{info?.label ?? project.client}{" ·\u00a0"}<time dateTime={project.start}>{project.start}</time></span>
+                    <span>{project.label}{" ·\u00a0"}<time dateTime={project.start}>{project.start}</time></span>
                   </div>
                   <h3 data-long={title.length >= 18}>{title}</h3>
-                  {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
-                  <button type="button" className={styles.open} onClick={() => {
-                    setPlaying(false);
-                    onOpen(project);
-                  }}>View project <span aria-hidden="true">→</span></button>
+                  {project.description}
+                  {project.actions(() => setPlaying(false))}
                 </div>
               </article>
             );
@@ -198,7 +259,7 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
           </div>
           <div className={styles.segments} role="group" aria-label="Jump to project">
             {projects.map((project, i) => {
-              const name = overrides[project.id]?.name ?? project.title;
+              const name = project.name;
               return (
                 <button key={project.id} type="button" aria-label={name}
                   aria-pressed={i === index} onClick={() => choose(i)}>

@@ -1,4 +1,18 @@
 {
+  "featured": [
+    {
+      "repo": "scummweb",
+      "name": "ScummWEB",
+      "label": "JavaScript · WebAssembly",
+      "summary": "I built a ScummVM frontend that runs classic adventures in your browser. Pick a game or drop in your own ZIP.",
+      "action": "Play now",
+      "image": "/showcase/scummweb.webp",
+      "video": "/showcase/scummweb.mp4",
+      "alt": "Beneath a Steel Sky in the ScummWEB launcher",
+      "layout": "arena",
+      "accent": "#99e070"
+    }
+  ],
   "pinned": [
     "aigrounds",
     "agentbridge",

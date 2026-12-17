@@ -138,6 +138,23 @@
 .open:focus-visible { clip-path: none; }
 .open:hover { background: #9dfbf8; }
 .open span { font-size: 19px; line-height: 1; }
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 1.8cqw;
+}
+.actions .open { margin: 0; }
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #ccdaea;
+}
+.source:hover, .source:focus-visible { color: var(--ice); }
+.source span { font-size: 17px; }
 .zoom, .preview {
   display: grid;
   place-items: center;
@@ -253,7 +270,7 @@
   .summary { grid-area: 2 / 1 / -1 / 2; padding: 38px 19px 21px; }
   .summary h3 { margin: 8px 0; }
   .summary p { margin-bottom: 15px; }
-  .open { margin-top: auto; }
+  .open, .actions { margin-top: auto; }
   .zoom { inset: 8px 8px auto auto; }
   .preview { inset: auto 8px 8px auto; }
 }

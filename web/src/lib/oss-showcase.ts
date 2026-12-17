@@ -1,6 +1,7 @@
 import settings from "../../../data/oss-showcase.json";
 import githubRepos from "../data/github-data.json";
 import type { GitHubRepo } from "../types/cv";
+import { normalizeHttpUrl } from "./url-utils";
 
 export type RepositoryOrder = "curated" | "recent" | "stars";
 
@@ -29,3 +30,18 @@ export const publicGithubRepos = orderRepositories(
 export const relatedSites = publicGithubRepos.filter(repo =>
   repo.homepageUrl?.endsWith(".tsilva.eu") && repo.homepageUrl !== "https://www.tsilva.eu"
 );
+
+export function featuredRepositories(repos: readonly GitHubRepo[], features = settings.featured) {
+  const byName = new Map(repos.map(repo => [repo.name, repo]));
+  return features.flatMap(feature => {
+    const repo = byName.get(feature.repo);
+    if (!repo) return [];
+    return [{
+      ...feature,
+      id: repo.id,
+      start: repo.createdAt.slice(0, 4),
+      homepage: normalizeHttpUrl(repo.homepageUrl),
+      source: repo.url,
+    }];
+  });
+}

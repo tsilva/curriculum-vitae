@@ -62,6 +62,10 @@ changing delivery configuration. Routine releases verify every object in storage
 
 ## Open source
 
+The `featured` array in [oss-showcase.json](../data/oss-showcase.json) controls the OSS banner. Copy the ScummWEB entry for another feature, set `repo` to the exact repository name, and replace the copy and media. Use files in `web/public/showcase/` as described above. The banner gets the year, GitHub link and homepage from the public repository list. The `action` label opens the homepage. Without a homepage, the banner links directly to GitHub.
+
+The banner skips missing repositories. One visible feature hides slideshow navigation, multiple features rotate in list order, and an empty list hides the banner. Sorting and filtering the grid leave the banner unchanged.
+
 Edit [oss-showcase.json](../data/oss-showcase.json) to change the open source section independently of the hero and library. List GitHub repository names in `pinned` in display order. The first page holds 12 cards. Missing pins are skipped. All other public entries follow by latest update. The **Recently updated** and **Most starred** views ignore pins. Language filters preserve the selected order.
 
 Use `homepageOverrides` for public demo URLs when GitHub lists an outdated homepage. These overrides apply to the cards, details, related sites and `/cv.json` across GitHub data refreshes. Remove an override when the upstream homepage is corrected.

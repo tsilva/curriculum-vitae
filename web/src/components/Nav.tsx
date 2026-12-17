@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const sections = [
   { id: "hero", label: "TOP" },
@@ -14,18 +14,16 @@ export function Nav() {
   const [active, setActive] = useState("hero");
   const cancelNavigationRef = useRef<(() => void) | null>(null);
 
-  useEffect(() => () => cancelNavigationRef.current?.(), []);
-
-  const scrollToSection = (id: string) => {
+  const scrollToSection = useCallback((id: string, initial = false) => {
     cancelNavigationRef.current?.();
-    window.history.replaceState(null, "", `#${id}`);
+    if (!initial) window.history.replaceState(null, "", `#${id}`);
 
     let frame = 0;
     let startedAt: number | null = null;
     let stableSince: number | null = null;
     let lastDestination: number | null = null;
     let deadline: number | null = null;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = initial || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const interruptEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
     const cancel = () => {
@@ -75,7 +73,13 @@ export function Nav() {
     };
 
     frame = window.requestAnimationFrame(alignSection);
-  };
+  }, []);
+
+  useEffect(() => {
+    // The browser can resolve the fragment before the lazy OSS section mounts.
+    if (window.location.hash === "#opensource") scrollToSection("opensource", true);
+    return () => cancelNavigationRef.current?.();
+  }, [scrollToSection]);
 
   useEffect(() => {
     let frame = 0;
