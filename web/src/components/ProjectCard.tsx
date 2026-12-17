@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
 import type { Project } from "@/types/cv";
 import { overrides } from "@/lib/project-showcase";
+import { ProjectDate } from "./ProjectDate";
 
 interface ProjectCardProps {
   project: Project;
@@ -61,14 +62,10 @@ export function ProjectCard({ project, onClick }: ProjectCardProps) {
           </>
         )}
       </div>
-      <div className="flex items-baseline justify-between gap-3 mb-3">
-        <h3 className="font-[family-name:var(--font-display)] text-[17px] font-semibold text-cool-white group-hover:text-cyan [overflow-wrap:anywhere]">
-          {info?.card?.name ?? info?.name ?? project.title}
-        </h3>
-        <time className="shrink-0 font-[family-name:var(--font-mono)] text-xs text-steel-dim">
-          {project.start}
-        </time>
-      </div>
+      <div className="mb-2"><ProjectDate year={project.start} /></div>
+      <h3 className="mb-3 font-[family-name:var(--font-display)] text-[17px] font-semibold text-cool-white group-hover:text-cyan [overflow-wrap:anywhere]">
+        {info?.card?.name ?? info?.name ?? project.title}
+      </h3>
       <p className="text-[15px] leading-[1.52] text-[#bdcfe1] font-sans text-balance mb-4">
         {summary}
       </p>

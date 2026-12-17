@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
 import { overrides } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
+import { ProjectEraBadge } from "./ProjectDate";
 import styles from "./ProjectShowcase.module.css";
 
 function PlaybackIcon({ playing }: { playing: boolean }) {
@@ -31,7 +32,7 @@ function Preview({ src, playing, onChange }: {
       video.pause();
       return;
     }
-    // Keep the poster visible if the browser blocks muted playback.
+    // Restore the cover if the browser blocks muted playback.
     let active = true;
     video.play().catch(() => {
       if (active) onChange(false);
@@ -43,7 +44,7 @@ function Preview({ src, playing, onChange }: {
   return (
     <>
       <video ref={ref} src={playing || ready ? src : undefined} muted playsInline loop preload="none" aria-hidden="true"
-        data-ready={ready} onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
+        data-starting={playing && !ready} data-ready={ready} onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
       <button type="button" className={styles.preview} aria-label={playing ? "Pause preview" : "Play preview"}
         onClick={() => onChange(!playing)}>
         <PlaybackIcon playing={playing} />
@@ -167,8 +168,11 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
                     <Preview src={versionedAssetPath(info.video)} playing={previewPlaying} onChange={setPreviewPlaying} />
                   )}
                 </Cover>
+                <div className={styles.era}><ProjectEraBadge year={project.start} /></div>
                 <div className={styles.summary}>
-                  <div className={styles.label}>{info?.label ?? project.client}</div>
+                  <div className={styles.label}>
+                    <span>{info?.label ?? project.client}{" ·\u00a0"}<time dateTime={project.start}>{project.start}</time></span>
+                  </div>
                   <h3 data-long={title.length >= 18}>{title}</h3>
                   {info?.summary ? <p>{info.summary}</p> : <p dangerouslySetInnerHTML={{ __html: project.tldr }} />}
                   <button type="button" className={styles.open} onClick={() => {

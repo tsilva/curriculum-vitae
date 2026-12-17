@@ -20,7 +20,7 @@ An ID can appear in both lists. A project always remains in the library, even wh
 
 ## Optional presentation settings
 
-Library cards show the project’s start year and a single Details button. The dialog contains the project links. Use `card.name` for a shorter title and `card.summary` for a short plain-text description that fits two lines on desktop. Both apply only to the library. Omit them to reuse the featured text or the project’s title and TLDR.
+Featured slides, library cards and project details show the project’s start year and era. Projects started from 2026 onward display **Post-Agentic Age**. Earlier projects display **Pre-Agentic Age**. Library cards have a single Details button, and the dialog contains the project links. Use `card.name` for a shorter title and `card.summary` for a short plain-text description that fits two lines on desktop. Both apply only to the library. Omit them to reuse the featured text or the project’s title and TLDR.
 
 Library cards use a shared placeholder until their project has a `card` entry in `overrides`. Store decorative banners in `web/public/project-cards/` at the same aspect ratio as the 476 × 188 Crystal Clash artwork. The featured slide and gallery keep their own media.
 
@@ -34,7 +34,7 @@ Library cards use a shared placeholder until their project has a `card` entry in
 Omit `video` for a still banner. Short silent clips play once on mouse entry or keyboard focus, then return to the image. Touch users can use the play button. Reduced motion and data saver suppress automatic playback.
 
 - `overrides` supplies short names, summaries, labels, accent colors and media. A new slide uses its project title, client, summary and first gallery image by default, falling back to a video thumbnail or the project emoji. To customize an image, put the full-resolution cover in `web/public/showcase/` and set `image` to `/showcase/filename.webp` with descriptive `alt` text. Omit `layout` for standard cover cropping.
-- For a moving preview, add `"video": "/showcase/filename.mp4"` beside `image`. Use a short silent H.264 clip that shows the interaction within the eight-second slide. The cover stays visible until playback starts. Only the visible, active slide loads a clip. Reduced motion and browser data saver disable automatic video playback. The button on the media controls the preview independently of slide rotation. Remove `video` to return to a still.
+- For a moving preview, add `"video": "/showcase/filename.mp4"` beside `image`. Use a short silent H.264 clip that shows the interaction within the eight-second slide. The media panel shows its background while playback starts and uses the cover when autoplay is disabled or the clip fails to load. Only the visible, active slide loads a clip. Reduced motion and browser data saver disable automatic video playback. The button on the media controls the preview independently of slide rotation. Remove `video` to return to a still.
 - `topics` groups project IDs for the shortcut buttons. A project may belong to multiple topics. Browse all opens the full technology filter.
 - `webProjects` holds site-only entries such as ScummBench. These leave generated CV content and employer history unchanged.
 

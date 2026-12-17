@@ -3,6 +3,7 @@
 import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Project } from "@/types/cv";
+import { ProjectDate } from "./ProjectDate";
 import { TechBadge } from "./TechBadge";
 import { useModal } from "@/hooks/useModal";
 
@@ -104,9 +105,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
             <div className="font-[family-name:var(--font-mono)] text-sm text-steel space-y-2 pl-4 border-l-2 border-cyan/20">
               {project.start && (
-                <div className="flex gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-steel-dim w-20 flex-shrink-0">year:</span>
-                  <span className="text-kiroshi-yellow">{project.start}</span>
+                  <ProjectDate year={project.start} />
                 </div>
               )}
               {project.client && (

@@ -1,0 +1,31 @@
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.year {
+  flex-shrink: 0;
+  color: #b6cadd;
+  font: 500 12px/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border: 1px solid #536a81;
+  border-radius: 2px;
+  background: #192536;
+  color: #c8d8e8;
+  font: 500 11px/1.2 var(--font-mono);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge[data-agentic="true"] {
+  border-color: #3c9e9a;
+  background: #103335;
+  color: #73f5ee;
+}

@@ -57,6 +57,8 @@
   background: radial-gradient(ellipse at center, #244255, var(--panel));
 }
 .cover :is(img, video) { object-fit: cover; }
+/* A curated still can be from later in the clip. Hide it while playback starts. */
+.cover:has(video[data-starting="true"]) > :is(img, span) { visibility: hidden; }
 .cover video {
   position: absolute;
   inset: 0;
@@ -103,6 +105,11 @@
   padding: 1.8cqw 2.5cqw;
   overflow-wrap: anywhere;
 }
+.era {
+  grid-area: 1 / 2 / 2 / 3;
+  place-self: start end;
+  margin: 12px 14px 0;
+}
 .label {
   display: flex;
   align-items: center;
@@ -112,7 +119,7 @@
   letter-spacing: .08em;
   color: var(--accent);
 }
-.label::before { content: ""; width: 20px; height: 2px; background: currentColor; }
+.label::before { content: ""; flex: 0 0 20px; height: 2px; background: currentColor; }
 .summary h3 { font: 700 clamp(24px, 3.6cqw, 40px)/1.2 var(--font-display); margin: 1cqw 0; }
 .summary h3[data-long="true"] { font-size: clamp(21px, 2.95cqw, 33px); }
 .summary p { font: 400 clamp(15px, 1.75cqw, 19px)/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #ccdaea; text-wrap: pretty; }
@@ -147,7 +154,7 @@
 .zoom:hover, .preview:hover { color: var(--ice); border-color: var(--ice); }
 .showcase[data-expanded="true"] .slides { grid-template-rows: auto; }
 .showcase[data-expanded="true"] .slide { display: block; }
-.showcase[data-expanded="true"] .summary, .showcase[data-expanded="true"] .cover::after { display: none; }
+.showcase[data-expanded="true"] :is(.summary, .era), .showcase[data-expanded="true"] .cover::after { display: none; }
 .showcase[data-expanded="true"] .cover { height: auto; aspect-ratio: 16 / 9; background: #0c1622; }
 .showcase[data-expanded="true"] .cover :is(img, video) { padding: 0; object-fit: contain; object-position: center; transform: none; clip-path: none; }
 
@@ -242,7 +249,8 @@
   .cover::after { background: linear-gradient(0deg, var(--panel), transparent 25%); }
   .cover[data-layout="match"] img { transform: none; }
   .cover[data-layout="chat"] img { transform: translateY(8%); }
-  .summary { grid-area: 2 / 1 / -1 / 2; padding: 15px 19px 21px; }
+  .era { grid-area: 2 / 1 / 3 / 2; margin: 10px 12px 0; }
+  .summary { grid-area: 2 / 1 / -1 / 2; padding: 38px 19px 21px; }
   .summary h3 { margin: 8px 0; }
   .summary p { margin-bottom: 15px; }
   .open { margin-top: auto; }
