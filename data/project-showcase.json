@@ -38,7 +38,8 @@
     "randid",
     "take-the-bill",
     "energi-coach",
-    "win-atlas"
+    "win-atlas",
+    "schoooools"
   ],
   "libraryOrder": [
     "crystal-clash",
@@ -680,6 +681,13 @@
       }
     },
     "schoooools": {
+      "label": "Hive Solutions · Education",
+      "summary": "I built classroom management tools, learning analytics and a cross-platform mobile app connecting students, teachers and parents.",
+      "image": "/showcase/schoooools.webp",
+      "video": "/showcase/schoooools.mp4",
+      "alt": "A reconstructed Schoooools walkthrough shows a student publishing a story and an illustration of it pinned to the class wall.",
+      "layout": "arena",
+      "accent": "#74d8fc",
       "card": {
         "summary": "Students, parents and teachers could share schoolwork in one place.",
         "image": "/project-cards/schoooools.webp",
