@@ -252,6 +252,18 @@
       "alt": "ModelViz shows DistilGPT2’s 1,593 operators. Selecting an inferred attention block isolates 18 operators, including Softmax, which produces the attention weights.",
       "layout": "arena",
       "accent": "#64eee0"
+    },
+    {
+      "repo": "nesvibes",
+      "name": "NESVibes",
+      "label": "JavaScript · Emulation",
+      "summary": "I built the NES emulator core in 999 lines of JavaScript. Pause a game and step through the code.",
+      "action": "Play NESVibes",
+      "image": "/showcase/nesvibes.webp",
+      "video": "/showcase/nesvibes.mp4",
+      "alt": "NESVibes runs ZorchenRunner by zorchenhimer. The game pauses mid-jump while an overlay shows 20 steps from the emulator’s 6502 debugger, then resumes.",
+      "layout": "arena",
+      "accent": "#c9f96b"
     }
   ],
   "pinned": [
