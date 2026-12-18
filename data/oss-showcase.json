@@ -180,6 +180,18 @@
       "alt": "Syzygy’s eclipse on Apple Silicon, Amiga 1200 and Game Boy, followed by all nine versions playing side by side. The eight retro ports run in emulators.",
       "layout": "arena",
       "accent": "#ffc775"
+    },
+    {
+      "repo": "runvault",
+      "name": "Runvault",
+      "label": "Rust · AI agent security",
+      "summary": "I built a Rust proxy that lets AI agents check a job’s status without giving them the API key or permission to stop it.",
+      "action": "View project",
+      "image": "/showcase/runvault.webp",
+      "video": "/showcase/runvault.mp4",
+      "alt": "Animated replay of a local Runvault test. A status check succeeds, a stop request is denied, and a second status check is blocked after the session is revoked.",
+      "layout": "arena",
+      "accent": "#58f6cd"
     }
   ],
   "pinned": [
