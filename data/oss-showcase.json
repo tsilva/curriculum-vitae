@@ -168,6 +168,18 @@
       "alt": "Cérebro processes two test photos of oranges and a training photo of an airplane. The masks and edges lead to three correct predictions.",
       "layout": "arena",
       "accent": "#ffb545"
+    },
+    {
+      "repo": "demolab",
+      "name": "DemoLab",
+      "label": "AI · Demoscene",
+      "summary": "What can AI fit in 64 KB? I built DemoLab to compare demos, source code and costs across models and platforms.",
+      "action": "Explore demos",
+      "image": "/showcase/demolab.webp",
+      "video": "/showcase/demolab.mp4",
+      "alt": "Syzygy’s eclipse on Apple Silicon, Amiga 1200 and Game Boy, followed by all nine versions playing side by side. The eight retro ports run in emulators.",
+      "layout": "arena",
+      "accent": "#ffc775"
     }
   ],
   "pinned": [
@@ -185,6 +197,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "demolab": "https://demolab.tsilva.eu",
     "riftburn": "https://riftburn.tsilva.eu",
     "modelviz": "https://modelviz.tsilva.eu",
     "embeddingviz": "https://embeddingviz.tsilva.eu"
