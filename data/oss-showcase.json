@@ -119,6 +119,18 @@
       "alt": "Excerpts from an AI simulation of Saul Goodman, Dr. Phil and Rick Sanchez debating shade trees in public parks.",
       "layout": "arena",
       "accent": "#ffac66"
+    },
+    {
+      "repo": "agentbox",
+      "name": "Agentbox",
+      "label": "Docker · Agent sandbox",
+      "summary": "I built a Docker sandbox for Codex and Claude Code. You control file writes and network access.",
+      "action": "View project",
+      "image": "/showcase/agentbox.webp",
+      "video": "/showcase/agentbox.mp4",
+      "alt": "Agentbox previews Codex permissions for editing, read-only review, and offline review with no network or credentials.",
+      "layout": "arena",
+      "accent": "#75e9ef"
     }
   ],
   "pinned": [
