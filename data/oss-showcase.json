@@ -83,6 +83,30 @@
       "alt": "A draft answer about token IDs, followed by Waxon’s feedback on an earlier question about classification accuracy.",
       "layout": "arena",
       "accent": "#f4ce90"
+    },
+    {
+      "repo": "runbox",
+      "name": "Runbox",
+      "label": "Python · Developer tools",
+      "summary": "I built a CLI that lets AI agents run approved commands without seeing your API keys.",
+      "action": "Visit site",
+      "image": "/showcase/runbox.webp",
+      "video": "/showcase/runbox.mp4",
+      "alt": "Runbox verifies a local policy, then runs a read-only GitHub check that returns 106 repositories.",
+      "layout": "arena",
+      "accent": "#89fad0"
+    },
+    {
+      "repo": "modelarchviz",
+      "name": "ModelArchViz",
+      "label": "PyTorch · JAX",
+      "summary": "I built a tool that lets you click a neural network layer and see its code in PyTorch or JAX.",
+      "action": "Explore models",
+      "image": "/showcase/modelarchviz.webp",
+      "video": "/showcase/modelarchviz.mp4",
+      "alt": "Selecting attention and feed-forward layers in a Transformer highlights their code, then the view switches from PyTorch to JAX.",
+      "layout": "arena",
+      "accent": "#c4acff"
     }
   ],
   "pinned": [
