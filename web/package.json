@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "GIT_COMMIT_HASH=$(git rev-parse --short HEAD) node ../scripts/dev-server.mjs next dev",
-    "build": "export GIT_COMMIT_HASH=$([ -n \"$VERCEL_GIT_COMMIT_SHA\" ] && echo \"${VERCEL_GIT_COMMIT_SHA:0:7}\" || git rev-parse --short HEAD) && pnpm run assemble && pnpm run generate:cv && next build",
+    "build": "export GIT_COMMIT_HASH=$([ -n \"$VERCEL_GIT_COMMIT_SHA\" ] && echo \"${VERCEL_GIT_COMMIT_SHA:0:7}\" || git rev-parse --short HEAD) && pnpm run assemble && pnpm run generate:cv && next build && node scripts/inline-critical-css.mjs",
     "build:local": "GALLERY_MODE=local pnpm run build",
     "sync": "pnpm run fetch:github && pnpm run assemble && pnpm run generate:cv",
     "start": "node ../scripts/dev-server.mjs next start",

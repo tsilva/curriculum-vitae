@@ -20,6 +20,8 @@ An ID can appear in both lists. A project always remains in the library, even wh
 
 ## Loading behavior
 
+`pnpm --dir web run build` includes the initial layout styles in the exported homepage. The full stylesheets load in the background and supply the CDN fonts and remaining utilities. Browsers without JavaScript load the original stylesheets directly. Use the build script when testing first paint so the export step runs.
+
 The homepage loads the project, open source and education sections together when visitors approach the projects section or follow a link to one of them. Use `/#projects`, `/#opensource` or `/#education` to test a cold visit directly to that section. Dialogs load on first use.
 
 Both slideshows keep all summaries in the layout so longer text does not move the controls. Each mounts only the current cover and, during visible playback with data saving off, the next cover. Keep this limit when adding slides. Overlapping slides can trigger image downloads even when hidden.

@@ -73,6 +73,27 @@ function trackBrowserIssues(page: Page) {
   };
 }
 
+test("the mobile hero renders before the external stylesheets arrive", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/*.css*", async route => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto("/", { waitUntil: "commit" });
+    const hero = page.locator("#hero");
+    await expect(hero.getByRole("heading", { name: /tiago silva/i })).toBeInViewport();
+    await expect(hero).toHaveCSS("align-items", "center");
+    await expect(page.locator("body")).toHaveCSS("margin-top", "0px");
+  } finally {
+    release();
+  }
+  await page.waitForLoadState("load");
+  await expect(page.locator('link[rel="stylesheet"][media="all"]').first()).toBeAttached();
+});
+
 test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
