@@ -58,7 +58,7 @@ Keep old keys for existing links. Check HTTP 206 and seeking for new videos.
 Pin the contract and release together. Retain the approved homepage refresh pin. Authorize the exact refresh
 revision and publisher before switching. Preserve the previous release manifest,
 publisher revision and purge authorization for rollback. Use a full handoff after
-changing delivery configuration. Routine releases verify every object in storage and download the manifest and changed assets from the CDN. Missing release evidence forces a full check. The push watcher handles independent verification for the exact release attempt.
+changing delivery configuration. Routine releases verify every object in storage and download the manifest and changed assets from the CDN. Missing release evidence forces a full check. The hosted publisher verifies the exact attempt and checks video ranges. A local watcher can only report status.
 
 ## Open source
 
