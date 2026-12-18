@@ -144,6 +144,7 @@ export const RepositoryShowcase = memo(function RepositoryShowcase({ repositorie
 
 function Showcase({ projects, label, suspended }: { projects: Slide[]; label: string; suspended: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const segments = useRef<HTMLDivElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -180,9 +181,25 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
     };
   }, [multiple]);
 
+  useEffect(() => {
+    const strip = segments.current;
+    const button = strip?.children[index];
+    if (!strip || !button) return;
+    // Scroll only the strip. Autoplay must never move the page.
+    const { left, right } = strip.getBoundingClientRect();
+    const target = button.getBoundingClientRect();
+    if (target.left < left) strip.scrollLeft += target.left - left;
+    else if (target.right > right) strip.scrollLeft += target.right - right;
+  }, [index]);
+
   function choose(next: number) {
+    const selected = (next + projects.length) % projects.length;
     setPlaying(false);
-    setIndex((next + projects.length) % projects.length);
+    setIndex(selected);
+    if (segments.current?.contains(document.activeElement)) {
+      const button = segments.current.children[selected];
+      if (button instanceof HTMLButtonElement) button.focus({ preventScroll: true });
+    }
   }
 
   function toggleExpanded() {
@@ -204,6 +221,10 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
       style={{ "--accent": current.media.accent ?? "#45f5ee" } as CSSProperties}
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) toggleExpanded();
+        if (segments.current?.contains(event.target as Node) && (event.key === "Home" || event.key === "End")) {
+          event.preventDefault();
+          choose(event.key === "Home" ? 0 : projects.length - 1);
+        }
         if (multiple && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
           event.preventDefault();
           choose(index + (event.key === "ArrowLeft" ? -1 : 1));
@@ -265,12 +286,13 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
           <div className={styles.counter}>
             <span>{String(index + 1).padStart(2, "0")}</span> / {String(projects.length).padStart(2, "0")}
           </div>
-          <div className={styles.segments} role="group" aria-label="Jump to project">
+          <div ref={segments} className={styles.segments} role="group" aria-label="Jump to project"
+            onFocus={() => setPlaying(false)}>
             {projects.map((project, i) => {
               const name = project.name;
               return (
                 <button key={project.id} type="button" aria-label={name}
-                  aria-pressed={i === index} onClick={() => choose(i)}>
+                  tabIndex={i === index ? 0 : -1} aria-pressed={i === index} onClick={() => choose(i)}>
                   <span className={styles.track}>
                     {i === index && playing && (
                       <span className={styles.progress} onAnimationEnd={() => setIndex((i + 1) % projects.length)} />

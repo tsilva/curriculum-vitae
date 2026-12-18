@@ -42,7 +42,7 @@ export function FilterBar({
                 active={selected.length === 0}
                 onClick={() => onSelect(null)}
               />
-              <span className="text-steel/30 flex-shrink-0">|</span>
+              <span aria-hidden="true" className="text-steel/30 flex-shrink-0">|</span>
               {topTechs.map((tech) => (
                 <TechBadge
                   key={tech.name}
@@ -69,7 +69,7 @@ export function FilterBar({
       {/* Current Filter Display */}
       {selected.length > 0 && (
         <div className="mt-3 flex items-center gap-2 flex-wrap">
-          <span className="font-[family-name:var(--font-mono)] text-[10px] text-steel/50">
+          <span className="font-[family-name:var(--font-mono)] text-[10px] text-steel-dim">
             Active filters:
           </span>
           {selected.map((tech) => (
@@ -82,7 +82,7 @@ export function FilterBar({
                 type="button"
                 aria-label={`Remove ${tech} filter`}
                 onClick={() => onSelect(tech)}
-                className="text-neon-green/70 hover:text-neon-green ml-1 cursor-pointer"
+                className="text-neon-green hover:text-white grid place-items-center size-7 ml-1 cursor-pointer"
               >
                 ×
               </button>
@@ -90,7 +90,7 @@ export function FilterBar({
           ))}
           <button
             onClick={() => onSelect(null)}
-            className="font-[family-name:var(--font-mono)] text-[10px] text-magenta hover:text-magenta/80 transition-colors cursor-pointer"
+            className="font-[family-name:var(--font-mono)] text-[10px] min-h-7 text-magenta hover:text-white transition-colors cursor-pointer"
           >
             [CLEAR ALL]
           </button>

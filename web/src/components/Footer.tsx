@@ -8,7 +8,7 @@ export function Footer() {
           <SocialLinks className="flex flex-wrap justify-center gap-2" />
 
           {/* Decorative element */}
-          <div className="flex items-center gap-2">
+          <div aria-hidden="true" className="flex items-center gap-2">
             <span className="text-cyan/40 text-xs">&#x250C;&#x2500;&#x2500;&#x2500;</span>
             <div className="w-12 h-px bg-cyan/30" />
             <span className="text-kiroshi-red text-xs">&#x25C6;</span>
@@ -28,11 +28,11 @@ export function Footer() {
             <span className="w-2 h-2 rounded-full bg-kiroshi-red/50 animate-pulse" />
           </div>
           
-          <div className="text-cyan/20 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.3em] mt-2">
+          <div className="text-cyan/70 font-[family-name:var(--font-mono)] text-[10px] tracking-[0.3em] mt-2">
             KIROSHI_OPTICS_DISCONNECT
           </div>
 
-          <div className="font-[family-name:var(--font-mono)] text-[10px] text-steel-dim/60 mt-1">
+          <div className="font-[family-name:var(--font-mono)] text-[10px] text-steel-dim mt-1">
             build: {process.env.GIT_COMMIT_HASH || 'unknown'}
           </div>
         </div>

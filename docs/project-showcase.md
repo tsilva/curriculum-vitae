@@ -5,7 +5,7 @@ Edit the two lists at the top of [project-showcase.json](../data/project-showcas
 - **`featured`** controls the slides from left to right. The first entry opens by default. A single ID shows a static feature. An empty list hides the slideshow.
 - **`libraryOrder`** pins projects to the front of the Curated view in the order listed. Include as many or as few as you like. Unlisted projects follow in descending year order, with ties sorted by title. The Newest view ignores these pins.
 
-With multiple featured projects, the counter and clickable segments follow the order of `featured`. Hover over a segment or focus it with the keyboard to see the project's short name or title. Choosing a segment pauses slide rotation.
+With multiple featured projects, the counter and clickable segments follow the order of `featured`. Hover over a segment or focus it with the keyboard to see the project's short name or title. The strip scrolls horizontally to keep each target large enough to tap. Tab into the strip to pause rotation, then use Left and Right to select a slide or Home and End to jump to the first and last slides.
 
 For example, to open with Help Agent and make Lynker the only pinned card, replace just those two fields and keep the rest of the file intact.
 

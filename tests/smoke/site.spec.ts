@@ -135,6 +135,11 @@ test("the project slideshow and curated library follow independent lists", async
   const segments = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
   const total = String(showcase.featured.length).padStart(2, "0");
   await expect(segments).toHaveCount(showcase.featured.length);
+  expect(await segments.evaluateAll(buttons => buttons.every(button => {
+    const { width, height } = button.getBoundingClientRect();
+    return width >= 24 && height >= 24;
+  }))).toBe(true);
+  await expect(reel.locator('[role="group"] button[tabindex="0"]')).toHaveCount(1);
   await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
   await expect(reel.getByText(`01 / ${total}`, { exact: true })).toBeVisible();
   const firstOverride = showcase.overrides[showcase.featured[0] as keyof typeof showcase.overrides];
@@ -157,6 +162,11 @@ test("the project slideshow and curated library follow independent lists", async
   await expect(reel.getByText(`${total} / ${total}`, { exact: true })).toBeVisible();
   await segments.last().press("ArrowRight");
   await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
+  await expect(segments.first()).toBeFocused();
+  await segments.first().press("End");
+  await expect(segments.last()).toBeFocused();
+  await segments.last().press("Home");
+  await expect(segments.first()).toBeFocused();
   await reel.getByRole("button", { name: "Previous project" }).click();
   await expect(segments.last()).toHaveAttribute("aria-pressed", "true");
   await reel.getByRole("button", { name: "Next project" }).click();
@@ -368,7 +378,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await routeHostedTelemetry(page);
     await routeGalleryRequests(page);
     await page.goto("/#projects");
-    const trigger = page.getByRole("button", { name: /open projects gallery with/i });
+    const trigger = page.getByRole("button", { name: /open gallery with/i });
     await trigger.click();
     const gallery = page.getByRole("dialog", { name: "All Project Galleries", exact: true });
     const tile = gallery.getByRole("button", { name: "Open gallery item 1 from Block IDE - Arcade Maker", exact: true });

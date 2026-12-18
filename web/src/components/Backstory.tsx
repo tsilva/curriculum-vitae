@@ -52,7 +52,7 @@ export function Backstory({ tldr }: BackstoryProps) {
                 <span className="hidden group-open:inline">&times;</span>
               </span>
               <div className="flex flex-col items-start">
-                <span className="font-[family-name:var(--font-mono)] text-xs text-kiroshi-red/60 tracking-[0.2em] uppercase">
+                <span className="font-[family-name:var(--font-mono)] text-xs text-[#ff708e] tracking-[0.2em] uppercase">
                   Optional Side Quest
                 </span>
                 <span className="font-[family-name:var(--font-display)] text-sm tracking-[0.15em] uppercase text-steel group-open:text-cool-white group-hover:text-cool-white transition-colors duration-300">
@@ -61,7 +61,7 @@ export function Backstory({ tldr }: BackstoryProps) {
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-[family-name:var(--font-mono)] text-xs tracking-wider text-steel/60 group-open:text-kiroshi-yellow transition-colors duration-300">
+              <span className="font-[family-name:var(--font-mono)] text-xs tracking-wider text-steel-dim group-open:text-kiroshi-yellow transition-colors duration-300">
                 <span className="group-open:hidden">[ LOCKED ]</span>
                 <span className="hidden group-open:inline">[ ACCESSING... ]</span>
               </span>
@@ -72,7 +72,7 @@ export function Backstory({ tldr }: BackstoryProps) {
           <div className="mt-4 relative p-8 md:p-12 border-l-2 border-kiroshi-red/40 bg-surface/30 backdrop-blur-sm backstory-content">
             <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-kiroshi-red/60" />
             <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-kiroshi-red/60" />
-            <div className="absolute -top-4 -left-2 text-6xl text-kiroshi-red/20 font-[family-name:var(--font-display)] leading-none">
+            <div aria-hidden="true" className="absolute -top-4 -left-2 text-6xl text-kiroshi-red/20 font-[family-name:var(--font-display)] leading-none">
               &ldquo;
             </div>
 
@@ -81,7 +81,7 @@ export function Backstory({ tldr }: BackstoryProps) {
               dangerouslySetInnerHTML={{ __html: backstoryContent }}
             />
 
-            <div className="absolute -bottom-8 -right-2 text-6xl text-kiroshi-red/20 font-[family-name:var(--font-display)] leading-none rotate-180">
+            <div aria-hidden="true" className="absolute -bottom-8 -right-2 text-6xl text-kiroshi-red/20 font-[family-name:var(--font-display)] leading-none rotate-180">
               &rdquo;
             </div>
 
@@ -91,7 +91,7 @@ export function Backstory({ tldr }: BackstoryProps) {
               </span>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-kiroshi-red/60 animate-pulse" />
-                <span className="font-[family-name:var(--font-mono)] text-xs text-kiroshi-red/60">
+                <span className="font-[family-name:var(--font-mono)] text-xs text-[#ff708e]">
                   AUTHENTICATED
                 </span>
               </div>

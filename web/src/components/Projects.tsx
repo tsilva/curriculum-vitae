@@ -127,7 +127,8 @@ export function Projects() {
               })
             }
             className="flex min-h-11 items-center gap-2 border border-[#9a355f] bg-[#261326] px-3 sm:px-4 font-[family-name:var(--font-mono)] text-xs tracking-wide uppercase text-[#ff86b3] cursor-pointer hover:border-magenta hover:bg-magenta/20"
-            aria-label={`Open projects gallery with ${galleryItemCount} project screenshots`}
+            aria-haspopup="dialog"
+            aria-label={`Open gallery with ${galleryItemCount} project images and videos`}
           >
             <span
               className="flex text-cyan"

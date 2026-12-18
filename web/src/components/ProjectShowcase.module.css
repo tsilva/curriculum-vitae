@@ -183,6 +183,7 @@
 
 .bar, .segments, .transport { display: flex; }
 .bar {
+  position: relative;
   align-items: center;
   border-top: 1px solid #294454;
   background: #0c1421;
@@ -196,13 +197,20 @@
   font-variant-numeric: tabular-nums;
 }
 .counter span { color: var(--ice); }
-.segments { flex: 1; position: relative; }
-.segments button {
-  position: relative;
-  display: grid;
-  place-items: center;
+/* Let the strip scroll without clipping the tooltip positioned on .bar. */
+.segments {
   flex: 1;
   min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #506d83 transparent;
+}
+.segments button {
+  display: grid;
+  place-items: center;
+  flex: 1 0 32px;
+  min-width: 32px;
   min-height: 56px;
   outline-offset: -3px;
 }
@@ -221,7 +229,7 @@
   display: none;
   position: absolute;
   z-index: 4;
-  bottom: calc(50% + 13px);
+  bottom: calc(100% - 4px);
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
@@ -260,7 +268,7 @@
   .bar { flex-wrap: wrap; justify-content: space-between; gap: 0; padding: 0 6px 4px; }
   .counter { padding-left: 10px; }
   .segments { order: -1; flex-basis: 100%; }
-  .segments button { min-height: 36px; position: static; }
+  .segments button { min-height: 44px; flex-basis: 44px; }
   .tooltip { bottom: 100%; }
 }
 @container (max-width: 760px) {
