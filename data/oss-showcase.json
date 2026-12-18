@@ -143,6 +143,18 @@
       "alt": "Portugal’s age pyramid changes from 2026 to 2100, followed by low, medium and high population projections of 6.50M, 9.04M and 10.57M.",
       "layout": "arena",
       "accent": "#40e5b3"
+    },
+    {
+      "repo": "riftburn",
+      "name": "Riftburn",
+      "label": "JavaScript · WebSockets",
+      "summary": "I built a retro shooter that runs in your browser. Fight bots solo or join up to 31 other players online.",
+      "action": "Play now",
+      "image": "/showcase/riftburn.webp",
+      "video": "/showcase/riftburn.mp4",
+      "alt": "Scripted solo gameplay in Riftburn’s three arenas, with a charged railgun shot, an aerial duel, a rocket jump and a four-frag streak.",
+      "layout": "hud",
+      "accent": "#ffac5c"
     }
   ],
   "pinned": [
@@ -160,6 +172,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "riftburn": "https://riftburn.tsilva.eu",
     "modelviz": "https://modelviz.tsilva.eu",
     "embeddingviz": "https://embeddingviz.tsilva.eu"
   }

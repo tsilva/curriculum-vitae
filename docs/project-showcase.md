@@ -20,6 +20,8 @@ An ID can appear in both lists. A project always remains in the library, even wh
 
 ## Optional presentation settings
 
+For games with a status bar along the bottom, set `"layout": "hud"` on the featured entry or project override. Desktop playback controls sit above the status bar. Narrow screens keep the controls beside the video.
+
 Featured slides, library cards and project details show the project’s start year and era. Projects started from 2026 onward display **Post-Agentic Age**. Earlier projects display **Pre-Agentic Age**. Library cards have a single Details button, and the dialog contains the project links. Use `card.name` for a shorter title and `card.summary` for a short plain-text description that fits two lines on desktop. Both apply only to the library. Omit them to reuse the featured text or the project’s title and TLDR.
 
 Library cards use a shared placeholder until their project has a `card` entry in `overrides`. Store decorative banners in `web/public/project-cards/` at the same aspect ratio as the 476 × 188 Crystal Clash artwork. The featured slide and gallery keep their own media.
