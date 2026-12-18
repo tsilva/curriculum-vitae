@@ -228,6 +228,18 @@
       "alt": "GraDOOM gameplay cuts to four consecutive 84×84 grayscale observations. A steady-state PPO benchmark across 4,096 environments reached 149,601 steps per second on one RTX 4090.",
       "layout": "arena",
       "accent": "#ffac44"
+    },
+    {
+      "repo": "yomiru",
+      "name": "Yomiru",
+      "label": "Chrome extension",
+      "summary": "I made Japanese subtitles on Netflix interactive. Look up a word, then translate the whole line.",
+      "action": "View project",
+      "image": "/showcase/yomiru.webp",
+      "video": "/showcase/yomiru.mp4",
+      "alt": "In Yomiru’s sample scene, clicking 山 reveals its meaning, mountain. The player then marks “Clouds cover the mountains” as the correct translation of 山は曇り.",
+      "layout": "arena",
+      "accent": "#c5a5ff"
     }
   ],
   "pinned": [
@@ -245,6 +257,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "yomiru": "https://yomiru.tsilva.eu",
     "demolab": "https://demolab.tsilva.eu",
     "riftburn": "https://riftburn.tsilva.eu",
     "modelviz": "https://modelviz.tsilva.eu",
