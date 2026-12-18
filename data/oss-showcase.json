@@ -131,6 +131,18 @@
       "alt": "Agentbox previews Codex permissions for editing, read-only review, and offline review with no network or credentials.",
       "layout": "arena",
       "accent": "#75e9ef"
+    },
+    {
+      "repo": "demosim",
+      "name": "DemoSim",
+      "label": "TypeScript · Demographics",
+      "summary": "I modeled Portugal’s population through 2100. Change migration or fertility and watch the age pyramid shift.",
+      "action": "Run simulation",
+      "image": "/showcase/demosim.webp",
+      "video": "/showcase/demosim.mp4",
+      "alt": "Portugal’s age pyramid changes from 2026 to 2100, followed by low, medium and high population projections of 6.50M, 9.04M and 10.57M.",
+      "layout": "arena",
+      "accent": "#40e5b3"
     }
   ],
   "pinned": [
