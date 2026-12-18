@@ -289,3 +289,12 @@ repository snapshot. Rate limits, malformed/duplicate pages and pagination bound
 fail without replacing existing data. A configured proxy route must fail without
 raw-key, cached-token or direct-network fallback. Hosted Linux collection retains
 its existing authenticated GitHub CLI workflow.
+
+## Private development log
+
+<!-- private-devlogs:enabled -->
+During authorized work on Tynker project history and contribution evidence,
+silently record meaningful decisions, setbacks and verified outcomes as they happen.
+Follow the sibling checkout's `../private-devlogs/AGENTS.md` from this Git root.
+Skip read-only and routine work. If the private checkout is absent, skip capture.
+Keep logs out of this project's Git history.
