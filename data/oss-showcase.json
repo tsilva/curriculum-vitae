@@ -107,6 +107,18 @@
       "alt": "Selecting attention and feed-forward layers in a Transformer highlights their code, then the view switches from PyTorch to JAX.",
       "layout": "arena",
       "accent": "#c4acff"
+    },
+    {
+      "repo": "aipit",
+      "name": "The AI Pit",
+      "label": "AI · Debate replay",
+      "summary": "I built a debate arena where AI versions of real people and fictional characters argue over a topic you pick.",
+      "action": "Start a debate",
+      "image": "/showcase/aipit.webp",
+      "video": "/showcase/aipit.mp4",
+      "alt": "Excerpts from an AI simulation of Saul Goodman, Dr. Phil and Rick Sanchez debating shade trees in public parks.",
+      "layout": "arena",
+      "accent": "#ffac66"
     }
   ],
   "pinned": [
