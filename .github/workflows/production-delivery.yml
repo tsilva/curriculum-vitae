@@ -37,7 +37,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/cache-contract.yml@5401ad6fb90b7ce4a2a1867b334c278a2636ac95
+    uses: tsilva/.github/.github/workflows/cache-contract.yml@c4722f5e48de8b4434807410919096158648ab5c
     with:
       audit: ${{ (github.event_name == 'schedule' || inputs.cache_audit == true) }}
 
@@ -66,7 +66,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/cv-next.yml@5401ad6fb90b7ce4a2a1867b334c278a2636ac95
+    uses: tsilva/.github/.github/workflows/cv-next.yml@c4722f5e48de8b4434807410919096158648ab5c
     with:
       cache-contract: true
       full-handoff: ${{ needs.eligibility.outputs.incremental != 'true' }}
