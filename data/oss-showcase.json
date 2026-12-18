@@ -155,6 +155,19 @@
       "alt": "Scripted solo gameplay in Riftburn’s three arenas, with a charged railgun shot, an aerial duel, a rocket jump and a four-frag streak.",
       "layout": "hud",
       "accent": "#ffac5c"
+    },
+    {
+      "repo": "college-cerebro",
+      "name": "Cérebro",
+      "start": "2005",
+      "label": "C++ · College project",
+      "summary": "In 2005, João Taborda and I coded my first neural net from scratch in C++. I reconstructed it 21 years later.",
+      "action": "View project",
+      "image": "/showcase/college-cerebro.webp",
+      "video": "/showcase/college-cerebro.mp4",
+      "alt": "Cérebro processes two test photos of oranges and a training photo of an airplane. The masks and edges lead to three correct predictions.",
+      "layout": "arena",
+      "accent": "#ffb545"
     }
   ],
   "pinned": [

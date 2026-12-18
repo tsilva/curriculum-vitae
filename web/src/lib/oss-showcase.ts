@@ -39,7 +39,7 @@ export function featuredRepositories(repos: readonly GitHubRepo[], features = se
     return [{
       ...feature,
       id: repo.id,
-      start: repo.createdAt.slice(0, 4),
+      start: feature.start ?? repo.createdAt.slice(0, 4),
       homepage: normalizeHttpUrl(repo.homepageUrl),
       source: repo.url,
     }];

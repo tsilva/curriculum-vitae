@@ -31,6 +31,14 @@ test("visible pins lead the catalog and related sites use the same public demo l
   }
 });
 
+test("the banner can use a project's original year without changing repository metadata", () => {
+  const project = repo("recovered", 2026, 0);
+  const feature = { ...settings.featured[0], repo: project.name, start: "2005" };
+  const [slide] = featuredRepositories([project], [feature]);
+  assert.equal(slide.start, "2005");
+  assert.equal(project.createdAt, "2020-01-01T00:00:00Z");
+});
+
 test("the banner follows feature order, skips missing repositories and uses public links", () => {
   const first = repo("one", 2024, 3);
   const second = { ...repo("two", 2025, 1), homepageUrl: "https://two.tsilva.eu/" };

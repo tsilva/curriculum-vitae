@@ -64,6 +64,8 @@ changing delivery configuration. Routine releases verify every object in storage
 
 ## Open source
 
+For a project that predates its GitHub repository, set `"start": "2005"` on the featured entry to display the original year and era. This only affects the banner.
+
 The `featured` array in [oss-showcase.json](../data/oss-showcase.json) controls the OSS banner. Copy the ScummWEB entry for another feature, set `repo` to the exact repository name, and replace the copy and media. Use files in `web/public/showcase/` as described above. The banner gets the year, GitHub link and homepage from the public repository list. The `action` label opens the homepage. Without a homepage, the banner links directly to GitHub.
 
 The banner skips missing repositories. One visible feature hides slideshow navigation, multiple features rotate in list order, and an empty list hides the banner. Sorting and filtering the grid leave the banner unchanged.
