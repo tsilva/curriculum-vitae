@@ -192,6 +192,18 @@
       "alt": "Animated replay of a local Runvault test. A status check succeeds, a stop request is denied, and a second status check is blocked after the session is revoked.",
       "layout": "arena",
       "accent": "#58f6cd"
+    },
+    {
+      "repo": "runbook",
+      "name": "Runbook",
+      "label": "Python · GPU compute",
+      "summary": "I built a CLI that runs Jupyter notebooks on remote GPUs and streams each cell’s output back to your laptop.",
+      "action": "View project",
+      "image": "/showcase/runbook.webp",
+      "video": "/showcase/runbook.mp4",
+      "alt": "Replay of a Runbook notebook on a Modal Tesla T4. Llama 3.1 8B trains for 60 steps, then turns a meeting request into a structured calendar record. All 15 cells finish.",
+      "layout": "arena",
+      "accent": "#ffb465"
     }
   ],
   "pinned": [
