@@ -204,6 +204,18 @@
       "alt": "Replay of a Runbook notebook on a Modal Tesla T4. Llama 3.1 8B trains for 60 steps, then turns a meeting request into a structured calendar record. All 15 cells finish.",
       "layout": "arena",
       "accent": "#ffb465"
+    },
+    {
+      "repo": "mbox-extractor",
+      "name": "mbox-extractor",
+      "label": "Python · Email archives",
+      "summary": "I built a CLI that recovers attachments from mailbox exports and keeps different files with the same name.",
+      "action": "View on PyPI",
+      "image": "/showcase/mbox-extractor.webp",
+      "video": "/showcase/mbox-extractor.mp4",
+      "alt": "Two sample emails each contain a different image named demo.jpg. The extractor saves both in mail/inbox with distinct eight-character hashes in their filenames.",
+      "layout": "arena",
+      "accent": "#c7a2ff"
     }
   ],
   "pinned": [
