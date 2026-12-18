@@ -216,6 +216,18 @@
       "alt": "Two sample emails each contain a different image named demo.jpg. The extractor saves both in mail/inbox with distinct eight-character hashes in their filenames.",
       "layout": "arena",
       "accent": "#c7a2ff"
+    },
+    {
+      "repo": "env-GraDOOM-turbo-torch",
+      "name": "GraDOOM",
+      "label": "PyTorch · Game AI",
+      "summary": "I built a Doom simulator in PyTorch that runs 4,096 games in parallel on a single GPU.",
+      "action": "View project",
+      "image": "/showcase/gradoom.webp",
+      "video": "/showcase/gradoom.mp4",
+      "alt": "GraDOOM gameplay cuts to four consecutive 84×84 grayscale observations. A steady-state PPO benchmark across 4,096 environments reached 149,601 steps per second on one RTX 4090.",
+      "layout": "arena",
+      "accent": "#ffac44"
     }
   ],
   "pinned": [
