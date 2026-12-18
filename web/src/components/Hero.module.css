@@ -166,6 +166,7 @@
 }
 
 .scanner {
+  container-type: size;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -177,6 +178,7 @@
   content: "";
   position: absolute;
   inset-inline: 0;
+  top: 3%;
   height: 1px;
   background: #ffbcd657;
   box-shadow: 0 0 7px 2px #f5114966;
@@ -189,9 +191,9 @@
 }
 
 @keyframes scan {
-  0%, 100% { top: 3%; opacity: 0; }
+  0%, 100% { transform: translateY(0); opacity: 0; }
   15%, 85% { opacity: 1; }
-  50% { top: 96%; }
+  50% { transform: translateY(93cqh); }
 }
 
 .hero:has(.portrait:hover) .optics { color: #ffeb36; }

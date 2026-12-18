@@ -131,6 +131,7 @@ test("the project slideshow and curated library follow independent lists", async
   await expect(reel).toHaveCount(showcase.featured.length ? 1 : 0);
   if (showcase.featured.length < 2) return;
   await expect(reel.getByRole("button", { name: "Play slideshow" })).toBeVisible();
+  await expect(reel.locator('article[aria-hidden="true"] img')).toHaveCount(0);
   const segments = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
   const total = String(showcase.featured.length).padStart(2, "0");
   await expect(segments).toHaveCount(showcase.featured.length);
@@ -211,6 +212,8 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
   await expect(hero.getByText("Based in Portugal")).toHaveCount(showHiringCTA ? 1 : 0);
   await expect(hero.getByText("Open to remote US roles")).toHaveCount(showHiringCTA ? 1 : 0);
   await expect(work).toHaveAttribute("href", "#projects");
+  await expect(page.locator("#projects")).toHaveAttribute("aria-busy", "true");
+  await expect(page.locator('img[src*="/showcase/"], img[src*="/project-cards/"]')).toHaveCount(0);
   await work.click();
   await expect(page.locator("section#projects")).toBeInViewport();
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
@@ -281,7 +284,7 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
     });
   });
 
-  await page.goto("/");
+  await page.goto("/#projects");
 
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
@@ -301,6 +304,17 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
   await expect(videoTile.locator("video")).toBeVisible();
 
   assertNoBrowserIssues();
+});
+
+test("a cold OSS fragment mounts the portfolio and lands on the repository library", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#opensource");
+  const section = page.locator("#opensource");
+  await expect(section).toBeInViewport();
+  await expect(section.getByRole("combobox", { name: "Sort open source repositories" })).toBeVisible();
+  await expect.poll(() => section.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
+  await expect(page.locator("#projects").getByRole("status")).toContainText("Displaying 12 of");
 });
 
 test("mobile navigation reaches education from a fresh homepage", async ({ browser }) => {
@@ -353,7 +367,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });
     await routeHostedTelemetry(page);
     await routeGalleryRequests(page);
-    await page.goto("/");
+    await page.goto("/#projects");
     const trigger = page.getByRole("button", { name: /open projects gallery with/i });
     await trigger.click();
     const gallery = page.getByRole("dialog", { name: "All Project Galleries", exact: true });
@@ -383,7 +397,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 
 test("technology search trims spaces and filter controls expose state and matching totals", async ({ page }) => {
   await routeHostedTelemetry(page);
-  await page.goto("/");
+  await page.goto("/#projects");
   const projects = page.locator("#projects");
   const pythonProjects = Array.from(projectsById.values()).filter(p => p.technologies.includes("Python")).length;
   await projects.getByRole("button", { name: /browse all/i }).click();

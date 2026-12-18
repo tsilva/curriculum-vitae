@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function ScrollRevealProvider({ children }: { children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -16,21 +18,9 @@ export function ScrollRevealProvider({ children }: { children: React.ReactNode }
       { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
 
-    const observePending = () => {
-      document.querySelectorAll(".reveal:not(.visible)").forEach((element) => {
-        observer.observe(element);
-      });
-    };
-
-    const mutationObserver = new MutationObserver(observePending);
-    observePending();
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      mutationObserver.disconnect();
-      observer.disconnect();
-    };
+    root.current!.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+    return () => observer.disconnect();
   }, []);
 
-  return children;
+  return <div ref={root} className="contents">{children}</div>;
 }

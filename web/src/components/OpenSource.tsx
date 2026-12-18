@@ -124,10 +124,12 @@ export function OpenSource() {
         </div>
       )}
 
-      <RepoModal
-        repo={modalRepo}
-        onClose={() => setModalRepo(null)}
-      />
+      {modalRepo && (
+        <RepoModal
+          repo={modalRepo}
+          onClose={() => setModalRepo(null)}
+        />
+      )}
     </section>
   );
 }

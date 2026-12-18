@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
 import type { featuredRepositories } from "@/lib/oss-showcase";
 import { overrides, type Presentation } from "@/lib/project-showcase";
@@ -91,7 +91,7 @@ interface ShowcaseProps {
   suspended: boolean;
 }
 
-export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) {
+export const ProjectShowcase = memo(function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) {
   const slides: Slide[] = projects.map(project => {
     const info = overrides[project.id] ?? {};
     return {
@@ -112,9 +112,9 @@ export function ProjectShowcase({ projects, onOpen, suspended }: ShowcaseProps) 
     };
   });
   return <Showcase projects={slides} label="Featured projects" suspended={suspended} />;
-}
+});
 
-export function RepositoryShowcase({ repositories, suspended }: {
+export const RepositoryShowcase = memo(function RepositoryShowcase({ repositories, suspended }: {
   repositories: ReturnType<typeof featuredRepositories>;
   suspended: boolean;
 }) {
@@ -140,7 +140,7 @@ export function RepositoryShowcase({ repositories, suspended }: {
     ),
   }));
   return <Showcase projects={slides} label="Featured open source projects" suspended={suspended} />;
-}
+});
 
 function Showcase({ projects, label, suspended }: { projects: Slide[]; label: string; suspended: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -148,6 +148,7 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [previewPlaying, setPreviewPlaying] = useState(false);
+  const [saveData, setSaveData] = useState(false);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const multiple = projects.length > 1;
@@ -158,6 +159,7 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const updatePreference = () => {
+      setSaveData(!!connection?.saveData);
       setPlaying(multiple && !motion.matches);
       setPreviewPlaying(!motion.matches && !connection?.saveData);
     };
@@ -189,6 +191,8 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
   }
 
   if (!current) return null;
+  const running = visible && !suspended && playing;
+  const upcoming = running && !saveData ? (index + 1) % projects.length : -1;
   return (
     <section
       className={styles.showcase}
@@ -196,7 +200,7 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
       aria-label={label}
       aria-roledescription={multiple ? "carousel" : undefined}
       data-expanded={expanded}
-      data-running={visible && !suspended && playing}
+      data-running={running}
       style={{ "--accent": current.media.accent ?? "#45f5ee" } as CSSProperties}
       onKeyDown={event => {
         if (event.key === "Escape" && expanded) toggleExpanded();
@@ -227,11 +231,15 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
             const title = project.name;
             return (
               <article key={project.id} className={styles.slide} inert={i !== index} aria-hidden={i !== index}>
-                <Cover project={project}>
-                  {info.video && i === index && visible && !suspended && (
-                    <Preview src={versionedAssetPath(info.video)} playing={previewPlaying} onChange={setPreviewPlaying} />
-                  )}
-                </Cover>
+                {/* Keep all summaries in the shared grid for stable sizing. Overlapping
+                    hidden slides would otherwise fetch every cover together. */}
+                {(i === index || i === upcoming) && (
+                  <Cover project={project}>
+                    {info.video && i === index && visible && !suspended && (
+                      <Preview src={versionedAssetPath(info.video)} playing={previewPlaying} onChange={setPreviewPlaying} />
+                    )}
+                  </Cover>
+                )}
                 <div className={styles.era}><ProjectEraBadge year={project.start} /></div>
                 <div className={styles.summary}>
                   <div className={styles.label}>

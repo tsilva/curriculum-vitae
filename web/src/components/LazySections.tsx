@@ -1,37 +1,43 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Nav } from "./Nav";
 
-const Projects = dynamic(
-  () => import("@/components/Projects").then((mod) => ({ default: mod.Projects })),
-  {
-    ssr: false,
-    loading: () => <div id="projects" aria-busy="true" className="h-32 animate-pulse bg-surface/50" />,
-  }
-);
+function Placeholder() {
+  return <div id="projects" aria-busy="true" className="min-h-screen animate-pulse bg-surface/50" />;
+}
 
-const Education = dynamic(
-  () => import("@/components/Education").then((mod) => ({ default: mod.Education })),
-  {
-    ssr: false,
-    loading: () => <div className="h-32 animate-pulse bg-surface/50" />,
-  }
-);
+// Mount the three sections together so an earlier section can't shift a later
+// fragment target while its code is still downloading.
+const Portfolio = dynamic(() => import("./Portfolio"), {
+  ssr: false,
+  loading: Placeholder,
+});
 
-const OpenSource = dynamic(
-  () => import("@/components/OpenSource").then((mod) => ({ default: mod.OpenSource })),
-  {
-    ssr: false,
-    loading: () => <div className="h-32 animate-pulse bg-surface/50" />,
-  }
-);
+export function LazySections({ children }: { children: ReactNode }) {
+  const [requested, setRequested] = useState(false);
+  const boundary = useRef<HTMLDivElement>(null);
+  const request = useCallback(() => setRequested(true), []);
 
-export function LazySections() {
+  useEffect(() => {
+    if (requested) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) request();
+    }, { rootMargin: "1200px 0px" });
+    observer.observe(boundary.current!);
+    return () => observer.disconnect();
+  }, [requested, request]);
+
   return (
     <>
-      <Projects />
-      <OpenSource />
-      <Education />
+      <Nav onRequestPortfolio={request} />
+      <main>
+        {children}
+        <div ref={boundary}>
+          {requested ? <Portfolio /> : <Placeholder />}
+        </div>
+      </main>
     </>
   );
 }

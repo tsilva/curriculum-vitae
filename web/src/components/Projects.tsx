@@ -31,42 +31,41 @@ const GalleryModal = dynamic(
 
 const library = projectShowcase(cvData.projects_db);
 
+const galleryItemCount = cvData.projects_db.reduce((count, project) => count + (project.gallery?.length ?? 0), 0);
+
+function combinedGallery(): Project {
+  const gallery = cvData.projects_db.flatMap((project) =>
+    (project.gallery ?? []).map((media) => ({
+      ...media,
+      projectId: project.id,
+      projectTitle: project.title,
+      projectYear: project.start,
+      projectEmoji: project.emoji,
+    }))
+  );
+
+  return {
+    id: "all-galleries",
+    emoji: "[]",
+    title: "All Project Galleries",
+    tldr: "Combined project gallery stream",
+    start: "",
+    client: "",
+    technologies: [],
+    narrative: "",
+    links: [],
+    gallery,
+  };
+}
+
 export function Projects() {
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
-  const [isTechBrowserOpen, setIsTechBrowserOpen] = useState(false);
+  // Keep the search query between visits, but fetch the browser only on first open.
+  const [isTechBrowserOpen, setIsTechBrowserOpen] = useState<boolean | null>(null);
   const [modalProject, setModalProject] = useState<Project | null>(null);
   const [galleryModalState, setGalleryModalState] = useState<GalleryOpenDetail | null>(null);
   const [order, setOrder] = useState<LibraryOrder>("curated");
   const [topic, setTopic] = useState<string | null>(null);
-
-  const fullGalleryProject = useMemo<Project | null>(() => {
-    const gallery = cvData.projects_db.flatMap((project) =>
-      (project.gallery ?? []).map((media) => ({
-        ...media,
-        projectId: project.id,
-        projectTitle: project.title,
-        projectYear: project.start,
-        projectEmoji: project.emoji,
-      }))
-    );
-
-    if (gallery.length === 0) return null;
-
-    return {
-      id: "all-galleries",
-      emoji: "[]",
-      title: "All Project Galleries",
-      tldr: "Combined project gallery stream",
-      start: "",
-      client: "",
-      technologies: [],
-      narrative: "",
-      links: [],
-      gallery,
-    };
-  }, []);
-
-  const galleryItemCount = fullGalleryProject?.gallery?.length ?? 0;
 
   const technologies = useMemo(() => {
     const techMap: Record<string, number> = {};
@@ -118,12 +117,12 @@ export function Projects() {
           <span className="text-magenta">&gt;</span> PROJECTS_DB
         </h2>
 
-        {fullGalleryProject && (
+        {galleryItemCount > 0 && (
           <button
             type="button"
             onClick={(event) =>
               setGalleryModalState({
-                project: fullGalleryProject,
+                project: combinedGallery(),
                 returnFocusTo: event.currentTarget,
               })
             }
@@ -156,10 +155,9 @@ export function Projects() {
       </div>
 
       <ProjectShowcase
-        key={library.featured.map(project => project.id).join(",")}
         projects={library.featured}
         onOpen={setModalProject}
-        suspended={!!modalProject || !!galleryModalState || isTechBrowserOpen}
+        suspended={!!modalProject || !!galleryModalState || !!isTechBrowserOpen}
       />
 
       <FilterBar
@@ -240,30 +238,36 @@ export function Projects() {
         </div>
       )}
 
-      <TechBrowser
-        technologies={technologies}
-        selected={selectedTechs}
-        onToggle={(tech) => handleTechSelect(tech)}
-        onClear={() => setSelectedTechs([])}
-        onClose={() => setIsTechBrowserOpen(false)}
-        isOpen={isTechBrowserOpen}
-      />
+      {isTechBrowserOpen !== null && (
+        <TechBrowser
+          technologies={technologies}
+          selected={selectedTechs}
+          onToggle={(tech) => handleTechSelect(tech)}
+          onClear={() => setSelectedTechs([])}
+          onClose={() => setIsTechBrowserOpen(false)}
+          isOpen={isTechBrowserOpen}
+        />
+      )}
 
-      <ProjectModal
-        project={modalProject}
-        onClose={() => setModalProject(null)}
-      />
+      {modalProject && (
+        <ProjectModal
+          project={modalProject}
+          onClose={() => setModalProject(null)}
+        />
+      )}
 
-      <GalleryModal
-        project={galleryModalState?.project ?? null}
-        onClose={() => {
-          const target = galleryModalState?.returnFocusTo;
-          setGalleryModalState(null);
-          window.requestAnimationFrame(() => {
-            target?.focus();
-          });
-        }}
-      />
+      {galleryModalState && (
+        <GalleryModal
+          project={galleryModalState.project}
+          onClose={() => {
+            const target = galleryModalState.returnFocusTo;
+            setGalleryModalState(null);
+            window.requestAnimationFrame(() => {
+              target?.focus();
+            });
+          }}
+        />
+      )}
     </section>
   );
 }

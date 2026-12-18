@@ -27,7 +27,9 @@ export function useInfiniteScroll<T>(items: T[], deps: unknown[] = []) {
           setVisibleCount((prev) => Math.min(prev + ITEMS_PER_PAGE, items.length));
         }
       },
-      { rootMargin: "200px" }
+      // Prefetch below the viewport only. A link to the next section puts
+      // this sentinel exactly at the top edge, which also counts as intersecting.
+      { rootMargin: "-1px 0px 200px" }
     );
 
     observer.observe(loadMoreRef.current);

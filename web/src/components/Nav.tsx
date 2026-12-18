@@ -10,14 +10,16 @@ const sections = [
   { id: "education", label: "TRAINING", mobileLabel: "EDU" },
 ];
 
-export function Nav() {
+export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) {
   const [active, setActive] = useState("hero");
   const cancelNavigationRef = useRef<(() => void) | null>(null);
 
   const scrollToSection = useCallback((id: string, initial = false) => {
     cancelNavigationRef.current?.();
+    if (id === "projects" || id === "opensource" || id === "education") onRequestPortfolio();
     if (!initial) window.history.replaceState(null, "", `#${id}`);
 
+    let pending: MutationObserver | undefined;
     let frame = 0;
     let startedAt: number | null = null;
     let stableSince: number | null = null;
@@ -27,6 +29,7 @@ export function Nav() {
     const interruptEvents = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
 
     const cancel = () => {
+      pending?.disconnect();
       window.cancelAnimationFrame(frame);
       interruptEvents.forEach((event) => window.removeEventListener(event, cancel));
       cancelNavigationRef.current = null;
@@ -72,14 +75,34 @@ export function Nav() {
       frame = window.requestAnimationFrame(alignSection);
     };
 
-    frame = window.requestAnimationFrame(alignSection);
-  }, []);
+    // A cold deep link may need to wait for the portfolio chunk. Start the
+    // alignment window only once the destination exists.
+    const start = () => {
+      if (!document.getElementById(id)) return;
+      pending?.disconnect();
+      frame = window.requestAnimationFrame(alignSection);
+    };
+    if (!document.getElementById(id)) {
+      pending = new MutationObserver(start);
+      pending.observe(document.querySelector("main")!, { childList: true, subtree: true });
+    }
+    start();
+  }, [onRequestPortfolio]);
 
   useEffect(() => {
-    // The browser can resolve the fragment before the lazy OSS section mounts.
-    if (window.location.hash === "#opensource") scrollToSection("opensource", true);
-    return () => cancelNavigationRef.current?.();
-  }, [scrollToSection]);
+    const followFragment = () => {
+      const id = window.location.hash.slice(1);
+      if (id === "opensource" || id === "education") scrollToSection(id, true);
+      // The hero link can use native scrolling to the stable projects anchor.
+      else if (id === "projects") onRequestPortfolio();
+    };
+    followFragment();
+    window.addEventListener("hashchange", followFragment);
+    return () => {
+      window.removeEventListener("hashchange", followFragment);
+      cancelNavigationRef.current?.();
+    };
+  }, [scrollToSection, onRequestPortfolio]);
 
   useEffect(() => {
     let frame = 0;
@@ -110,16 +133,8 @@ export function Nav() {
     };
 
     const main = document.querySelector("main");
-    const observer = new MutationObserver(() => {
-      scheduleUpdate();
-      if (sections.every(({ id }) => document.getElementById(id))) {
-        observer.disconnect();
-      }
-    });
-
-    if (main && !sections.every(({ id }) => document.getElementById(id))) {
-      observer.observe(main, { childList: true, subtree: true });
-    }
+    const observer = new ResizeObserver(scheduleUpdate);
+    if (main) observer.observe(main);
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);

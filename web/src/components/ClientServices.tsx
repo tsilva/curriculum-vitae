@@ -18,7 +18,7 @@ interface ClientServicesProps {
 export function ClientServices({ enableSpeedInsights }: ClientServicesProps) {
   return (
     <>
-      <GoogleAnalytics />
+      {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && <GoogleAnalytics />}
       {enableSpeedInsights ? <SpeedInsights /> : null}
     </>
   );

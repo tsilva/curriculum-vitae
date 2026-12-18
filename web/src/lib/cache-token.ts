@@ -8,8 +8,10 @@ export const assetCacheToken =
 
 const showcase: Record<string, string> = JSON.parse(process.env.SHOWCASE_HASHES || "{}");
 
+const hasShowcaseHashes = Object.keys(showcase).length > 0;
+
 export function versionedAssetPath(path: string): string {
-  if (path.startsWith("/showcase/") && Object.keys(showcase).length) {
+  if (hasShowcaseHashes && path.startsWith("/showcase/")) {
     const digest = showcase[path];
     if (!digest) throw new Error("Unpublished showcase file " + path);
     return `https://curriculum-vitae-r2.tsilva.eu/site-assets/${digest}${path}?v=${digest}`;

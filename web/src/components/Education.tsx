@@ -85,10 +85,12 @@ export function Education() {
         ))}
       </div>
 
-      <EducationModal
-        education={modalEducation}
-        onClose={() => setModalEducation(null)}
-      />
+      {modalEducation && (
+        <EducationModal
+          education={modalEducation}
+          onClose={() => setModalEducation(null)}
+        />
+      )}
     </section>
   );
 }
