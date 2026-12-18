@@ -39,6 +39,10 @@
           "value": "public, max-age=0, must-revalidate"
         },
         {
+          "key": "Link",
+          "value": "<https://curriculum-vitae-r2.tsilva.eu>; rel=preconnect"
+        },
+        {
           "key": "Cloudflare-CDN-Cache-Control",
           "value": "public, max-age=86400"
         }
