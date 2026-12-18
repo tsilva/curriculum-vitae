@@ -240,6 +240,18 @@
       "alt": "In Yomiru’s sample scene, clicking 山 reveals its meaning, mountain. The player then marks “Clouds cover the mountains” as the correct translation of 山は曇り.",
       "layout": "arena",
       "accent": "#c5a5ff"
+    },
+    {
+      "repo": "modelviz",
+      "name": "ModelViz",
+      "label": "ONNX · Model inspection",
+      "summary": "I built a browser tool that traces neural network blocks back to the ONNX operators behind them.",
+      "action": "Try ModelViz",
+      "image": "/showcase/modelviz.webp",
+      "video": "/showcase/modelviz.mp4",
+      "alt": "ModelViz shows DistilGPT2’s 1,593 operators. Selecting an inferred attention block isolates 18 operators, including Softmax, which produces the attention weights.",
+      "layout": "arena",
+      "accent": "#64eee0"
     }
   ],
   "pinned": [
