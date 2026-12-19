@@ -448,6 +448,18 @@
       "alt": "A pixel-art drive at sunset plays beside the waveform of the stereo MP3 extracted with riptube’s audio option.",
       "layout": "arena",
       "accent": "#ffcc57"
+    },
+    {
+      "repo": "capture",
+      "name": "Capture",
+      "label": "Python · Productivity",
+      "summary": "I built an Alfred workflow that sends ideas to my Gmail inbox or saves them as Markdown notes in the right project.",
+      "action": "View on GitHub",
+      "image": "/showcase/capture.webp",
+      "video": "/showcase/capture.mp4",
+      "alt": "An animated Alfred demo routes a quick idea to a sample Gmail inbox and saves a separate note to git-riptube.md.",
+      "layout": "arena",
+      "accent": "#80ffcd"
     }
   ],
   "pinned": [
