@@ -264,6 +264,18 @@
       "alt": "NESVibes runs ZorchenRunner by zorchenhimer. The game pauses mid-jump while an overlay shows 20 steps from the emulator’s 6502 debugger, then resumes.",
       "layout": "arena",
       "accent": "#c9f96b"
+    },
+    {
+      "repo": "minariviz",
+      "name": "MinariViz",
+      "label": "Offline RL · Datasets",
+      "summary": "I built a browser tool for replaying what an AI agent saw, one frame at a time.",
+      "action": "Try MinariViz",
+      "image": "/showcase/minariviz.webp",
+      "video": "/showcase/minariviz.mp4",
+      "alt": "MinariViz replays Episode 4 of the Breakout expert dataset. A video overlay tracks the agent’s reward rising from 57 to 232 in 100 steps.",
+      "layout": "arena",
+      "accent": "#43ebd6"
     }
   ],
   "pinned": [
