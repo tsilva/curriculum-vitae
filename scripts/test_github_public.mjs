@@ -27,10 +27,12 @@ test("REST mapping preserves the original output fields, filters and ordering", 
   assert.equal(QUERY.per_page, "100");
 });
 
-test("the shared .github repository stays out of the CV on refresh", () => {
-  const shared = { ...rows[0], name: ".github", html_url: "https://github.com/tsilva/.github" };
-  const result = processRepos(normalizePublicRepositories([shared, rows[0]]));
-  assert.deepEqual(result.map(repo => repo.name), ["alpha"]);
+test("refresh excludes .github and dlab without hiding gradlab", () => {
+  const repos = [".github", "dlab", "gradlab"].map(name => ({
+    ...rows[0], name, html_url: `https://github.com/tsilva/${name}`,
+  }));
+  const result = processRepos(normalizePublicRepositories(repos));
+  assert.deepEqual(result.map(repo => repo.name), ["gradlab"]);
 });
 
 test("private, unrelated or malformed repository data fails closed", () => {

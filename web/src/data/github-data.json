@@ -312,19 +312,6 @@
     "commits": 0
   },
   {
-    "id": "dlab",
-    "name": "dlab",
-    "description": "🧪 Run reproducible deep learning experiments locally and in cloud 🧪",
-    "stars": 0,
-    "forks": 0,
-    "language": "Python",
-    "updatedAt": "2026-11-11T11:09:11Z",
-    "createdAt": "2026-05-13T10:33:28Z",
-    "url": "https://github.com/tsilva/dlab",
-    "homepageUrl": null,
-    "commits": 0
-  },
-  {
     "id": "gymemu",
     "name": "gymemu",
     "description": "🎮 Train on recordings, play the predictions 🧠",

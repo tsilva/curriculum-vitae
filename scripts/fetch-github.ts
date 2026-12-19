@@ -63,7 +63,7 @@ export function processRepos(repos: GitHubRepoRaw[]): GitHubRepo[] {
     if (repo.visibility !== "PUBLIC") return false;
     if (repo.isFork) return false;
     if (repo.isArchived) return false;
-    if (repo.name.toLowerCase() === ".github") return false;
+    if ([".github", "dlab"].includes(repo.name.toLowerCase())) return false;
     if (repo.name === "curriculum-vitae") return false;
     if (repo.name === "tsilva") return false;
     return true;
