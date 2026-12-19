@@ -484,6 +484,18 @@
       "alt": "A curl request sends a test result to PopDesk. A simulated Windows notification shows that all 14 tests passed.",
       "layout": "arena",
       "accent": "#72dcff"
+    },
+    {
+      "repo": "papertrail",
+      "name": "Papertrail",
+      "label": "Python · Document automation",
+      "summary": "I built Papertrail to turn scans into searchable files. It reads an invoice’s QR code, saves the details in JSON and renames both files together.",
+      "action": "View on GitHub",
+      "image": "/showcase/papertrail.webp",
+      "video": "/showcase/papertrail.mp4",
+      "alt": "Papertrail reads a sample invoice’s QR code and renames the PDF and matching JSON file using the date, document type, issuer and total.",
+      "layout": "arena",
+      "accent": "#64d5ff"
     }
   ],
   "pinned": [
