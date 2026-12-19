@@ -111,7 +111,7 @@ Developed internal tool for database PII anonymization to allow data transfer ac
 - **Role:** Software Developer
 - **Location:** Remote 🌍
 
-During college, I gained valuable experience working on freelance projects for clients around the world through the Rent-a-Coder platform, where I operated under the name "Chronosync Developments" and was fortunate to rank in the top 1% for customer ratings. This was my first foray into managing end-to-end client relationships, where I was tasked with projects and paid for delivering them. It helped me develop key skills in understanding client needs, managing expectations, and delivering on time.
+During university, I freelanced under the name Chronosync Developments, delivering software projects for international clients through Rent-a-Coder. I ranked in the top 1% for customer ratings.
 
 - <a href="https://web.archive.org/web/20041112020320/http://www.rentacoder.com/RentACoder/SoftwareCoders/showBioInfo.asp?lngAuthorId=860960" target="_blank">Profile</a> (old snapshot of profile, unfortunately most of the work reviews from later years were not crawled by the Wayback Machine)
 

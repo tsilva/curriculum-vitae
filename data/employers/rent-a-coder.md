@@ -12,4 +12,4 @@ links:
     suffix: (old snapshot of profile, unfortunately most of the work reviews from later years were not crawled by the Wayback Machine)
 ---
 
-During college, I gained valuable experience working on freelance projects for clients around the world through the Rent-a-Coder platform, where I operated under the name "Chronosync Developments" and was fortunate to rank in the top 1% for customer ratings. This was my first foray into managing end-to-end client relationships, where I was tasked with projects and paid for delivering them. It helped me develop key skills in understanding client needs, managing expectations, and delivering on time.
+During university, I freelanced under the name Chronosync Developments, delivering software projects for international clients through Rent-a-Coder. I ranked in the top 1% for customer ratings.
