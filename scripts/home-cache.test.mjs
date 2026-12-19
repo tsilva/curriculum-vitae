@@ -16,6 +16,8 @@ test("the homepage revalidates in browsers and caches only at Cloudflare for one
 
 test("only successful production delivery can trigger the pinned homepage refresh", async () => {
   const source = await load(".github/workflows/production-delivery.yml");
+  assert.match(source, /uses: tsilva\/\.github\/\.github\/workflows\/broker-cv\.yml@[a-f0-9]{40}\s/);
+  assert.doesNotMatch(source, /VERCEL_TOKEN|secrets:\s*inherit/);
   const refresh = source.split("\n  refresh:\n")[1];
   assert.match(refresh, /needs: production\n/);
   assert.match(refresh, /if: needs\.production\.result == 'success' && !inputs\.stage_prebuilt\n/);
