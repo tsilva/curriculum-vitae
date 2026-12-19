@@ -276,6 +276,18 @@
       "alt": "MinariViz replays Episode 4 of the Breakout expert dataset. A video overlay tracks the agent’s reward rising from 57 to 232 in 100 steps.",
       "layout": "arena",
       "accent": "#43ebd6"
+    },
+    {
+      "repo": "dedrive",
+      "name": "dedrive",
+      "label": "Google Drive · Privacy",
+      "summary": "I built a duplicate finder that compares file checksums in your browser. You choose what stays.",
+      "action": "Try dedrive",
+      "image": "/showcase/dedrive.webp",
+      "video": "/showcase/dedrive.mp4",
+      "alt": "Four sample files have different names but identical photos. Selecting Coast.png to keep leaves three copies totaling 9.1 MB in the preview of moves to the private _dupes folder.",
+      "layout": "arena",
+      "accent": "#77a6ff"
     }
   ],
   "pinned": [
