@@ -580,6 +580,18 @@
       "alt": "A grid shows which of 550 OpenRouter catalog entries support vision, image generation or embeddings, with example model IDs for each filter.",
       "layout": "arena",
       "accent": "#ffdc78"
+    },
+    {
+      "repo": "youtube2datasets",
+      "name": "youtube2datasets",
+      "label": "Python · Computer vision",
+      "summary": "I built a CLI that turns YouTube links and local videos into Hugging Face image datasets with a timestamp for every frame.",
+      "action": "View on GitHub",
+      "image": "/showcase/youtube2datasets.webp",
+      "video": "/showcase/youtube2datasets.mp4",
+      "alt": "A red convertible drives through traffic in GTA VI as youtube2datasets extracts 12 frames at 0.6-second intervals and records their timestamps.",
+      "layout": "arena",
+      "accent": "#ff686e"
     }
   ],
   "pinned": [
