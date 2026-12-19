@@ -436,6 +436,18 @@
       "alt": "An animated replay of unarch finding three archives in two subfolders and extracting PDF posters of Tokyo, Paris and Lisbon.",
       "layout": "arena",
       "accent": "#ffd050"
+    },
+    {
+      "repo": "riptube",
+      "name": "riptube",
+      "label": "Python · Media tools",
+      "summary": "I built a CLI for downloading YouTube videos and playlists. Here I used its audio mode to extract a 192 kbps MP3 from my own clip.",
+      "action": "View on PyPI",
+      "image": "/showcase/riptube.webp",
+      "video": "/showcase/riptube.mp4",
+      "alt": "A pixel-art drive at sunset plays beside the waveform of the stereo MP3 extracted with riptube’s audio option.",
+      "layout": "arena",
+      "accent": "#ffcc57"
     }
   ],
   "pinned": [
