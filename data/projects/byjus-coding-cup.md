@@ -23,10 +23,10 @@ links:
     url: https://www.tynker.com/codingcup/competitions/65a637807dbf0021445757ac/leaderboards/countries
 ---
 
-The BYJU's Coding Cup was developed as a flagship product to highlight BYJU'S sponsorship of the FIFA World Cup Qatar 2022™. Aimed at children aged 7–18, this soccer-themed coding competition introduced key programming concepts like conditional logic and debugging in an interactive, fun format. Participants coded virtual soccer teams to compete globally, enhancing their coding skills through an engaging experience.
+BYJU's Coding Cup was a global coding competition for children aged 7–18, developed as part of BYJU's sponsorship of the 2022 FIFA World Cup. Participants programmed virtual soccer teams to compete against one another.
 
-The project, completed in six months, leveraged parts of the [Crystal Clash](#-crystal-clash) game engine to streamline development. The soccer matches were simulated in a discrete, grid-based environment, with fluid game flow achieved through clever interpolation of discrete states. Game mechanics, like skill levels influencing probabilistic events (e.g., ball steals), added strategic depth.
+I designed the game and its architecture, reusing parts of the [Crystal Clash](#-crystal-clash) engine. Matches were simulated on a discrete grid, with interpolation between simulation states producing fluid movement. Player attributes influenced the probability of events such as stealing the ball.
 
-In my role, I ideated the game, architected the solution, and developed the backend engine, APIs, and most of the frontend (excluding match and character avatar rendering). I coordinated with another developer who handled match rendering to ensure smooth integration. I also optimized the game for performance on lower-end mobile devices.
+I implemented the simulation engine, backend APIs and most of the frontend, working alongside another developer responsible for match rendering. I also optimized performance for lower-end mobile devices.
 
-Launched in time for the World Cup, the game was accessible via the web and integrated into Tynker Apps for iOS and Android through web views. It quickly gained popularity, with millions of matches played, and over $20,000 USD awarded in prizes during the first four rounds.
+Developed in six months, the game launched in time for the World Cup on the web and through WebViews in Tynker's iOS and Android apps. Millions of matches were played, with over $20,000 in prizes awarded during the first four rounds.

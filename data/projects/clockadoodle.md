@@ -2,7 +2,7 @@
 emoji: ⏰
 title: Clockadoodle
 headingUrl: https://photos.app.goo.gl/EaASm71wXHKvfNY47
-tldr: iOS Alarm Clock with Youtube Video Alarms
+tldr: iOS Alarm Clock with YouTube Video Alarms
 start: '2013'
 client: Rocksauce Studios (through Toptal)
 location: Austin, Texas · Remote 🌍
@@ -18,6 +18,6 @@ links:
     url: https://www.facebook.com/clockadoodleapp
 ---
 
-Clockadoodle was an iOS alarm clock app featuring advanced options, such as YouTube video alarms.
+Clockadoodle was an iOS alarm clock app that allowed users to wake up to YouTube videos of their choice.
 
-I developed most of the application, but it remained incomplete as I was reassigned to a higher-priority project.
+I developed most of the application in Objective-C before moving on to another project.

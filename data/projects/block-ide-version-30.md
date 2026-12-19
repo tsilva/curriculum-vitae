@@ -37,8 +37,10 @@ links:
     url: https://www.tynker.com/ide/v3?type=course&slug=activity:barbie-pet-vet&chapter=0&lesson=0
 ---
 
-In six months, I rearchitected a significant portion of Tynker's Block Editor, the core of its educational platform, to address critical scalability and maintenance issues caused by years of rushed development under tight deadlines, which had left the legacy codebase cluttered with hardcoded elements and quick-fix hacks, making it difficult to scale and maintain.
+In six months, I rearchitected much of Tynker's Block Editor, the core of its educational platform. Years of accumulated technical debt had left the codebase tightly coupled, making it increasingly difficult to maintain and extend.
 
-I implemented a new architecture based on a custom-built extension framework, Redux for state management, and Redux Saga for handling side effects. This solution improved scalability and future-proofed the platform. The extension framework modularized functionality, enforced separation of concerns, and introduced a clear lifecycle with declarative dependency management, significantly reducing maintenance overhead and simplifying feature additions. Redux decoupled UI state from the UI, and alongside the extension framework and Redux Saga, it streamlined scaling and enabled new features to be introduced with minimal changes across modules.
+I built a custom extension framework that enforced architectural boundaries between features through explicit dependency declarations, dependency injection and a well-defined extension lifecycle (load, reload, enable, disable). Redux managed application state and Redux Saga handled side effects.
 
-Looking back, a stack using PHP (for legacy reasons) + React (particularly with the release of React 16.8) + EmotionJS + the Extension Framework would have been more efficient. React could have replaced AngularJS, simplifying state management and eliminating the need for Redux. While Redux Saga was powerful, its steep learning curve for new developers would have made simpler alternatives preferable.
+Packaging features as independent extensions improved performance by enabling lazy loading, previously impossible with the monolithic architecture. Over the following years, we added numerous features without reintroducing the original codebase's tight coupling.
+
+In hindsight, I would have kept the extension framework but replaced AngularJS with React and EmotionJS. React Hooks, introduced in version 16.8, could have simplified state management and potentially eliminated the need for Redux and Redux Saga, particularly given the latter's steep learning curve.

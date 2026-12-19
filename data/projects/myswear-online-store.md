@@ -2,7 +2,7 @@
 emoji: 👟
 title: MYSWEAR - Online Store
 headingUrl: https://photos.app.goo.gl/8gPa9phk2cwfVtH87
-tldr: Online Fashion Store with Shoe Customizer
+tldr: Custom footwear e-commerce platform for SWEAR
 start: '2015'
 client: RIPE Productions (through Hive Solutions)
 location: Porto, Portugal · Remote 🌍
@@ -22,6 +22,6 @@ links:
     url: https://photos.app.goo.gl/8gPa9phk2cwfVtH87
 ---
 
-MYSWEAR is an online store where customers can design and purchase custom shoes from the SWEAR fashion brand.
+MYSWEAR was an e-commerce platform that allowed customers to design and purchase personalized footwear from the SWEAR fashion brand.
 
-The website was developed based on pre-existing design specifications. I developed core features and coordinated the work of other developers, including task assignment, reviewing pull requests, and refactoring code prior to merging.
+I implemented core features based on existing design specifications and coordinated the development team, assigning tasks, reviewing pull requests and refactoring code before integration.

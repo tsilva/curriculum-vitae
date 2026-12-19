@@ -7,9 +7,8 @@
 This CV is detailed and comprehensive—it's more suited for running through your favorite LLM and asking questions than reading it all the way through. For a concise summary, here's the **TL;DR**:
 
 
->👋 As a **Software Engineer** with over **20+ years of experience** and **60+ projects shipped**, my passion for technology began in childhood. My earliest memories are of playing on a <a href="https://www.youtube.com/watch?v=V0EfycbDhiw" target="_blank">Sinclair ZX Spectrum 48k</a> (`LOAD "" [ENTER]` anyone? 🎮) and later learning English by trial and error while navigating graphical adventure games like <a href="https://www.youtube.com/watch?v=RBeYlClQRgQ" target="_blank">The Secret of Monkey Island</a> on the <a href="https://en.wikipedia.org/wiki/Amiga_500" target="_blank">Commodore Amiga 500</a>. My home became the go-to spot for neighborhood friends to binge on video games for hours 🎮🕹, and when we got stuck, I would trace where game variables were stored in RAM to patch them for infinite lives (`0x00057A34 = 03 -> FF` 💻🔧😈). At age 8, I received a <a href="https://en.wikipedia.org/wiki/Casio_FX-850P" target="_blank">Casio FX-850P calculator</a>—my first portable computer—and began coding text adventures on it to share with friends. By age 12, I had submitted <a href="https://photos.app.goo.gl/uMKFMcYurDnpCged8" target="_blank">my first game</a> to <a href="https://en.wikipedia.org/wiki/Amiga_Format" target="_blank">Amiga Format magazine</a>, and the <a href="https://photos.app.goo.gl/usD9rmawFdXKwFcH8" target="_blank">positive feedback</a> from the reviewer was encouraging enough to kickstart my journey into pursuing Software Engineering.<br>
-><br>🚀 Over the past two decades, I’ve fully committed to three major roles—starting at <a href="#-microsoft">Microsoft</a>, co-founding <a href="#-hive-solutions">Hive Solutions</a> 🐝, and leading software development at <a href="#-tynker">Tynker</a> 💡. At Tynker, I was instrumental in developing several core products used by over **100 million students across 150,000+ schools** 🏫, playing a key role in the company’s <a href="https://techcrunch.com/2021/09/16/byjus-acquires-coding-platform-tynker-for-200-million-in-us-expansion-push/" target="_blank">$200 million acquisition by BYJU's in 2021</a> 💰. I stayed on for two more years, ultimately riding that rollercoaster down 🎢⬇️ as <a href="https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/" target="_blank">BYJU's spiraled downward 💸</a>, taking everyone with it 🛟. This plot twist turned out to be the perfect opportunity for me to dive into Deep Learning 🌊—<a href="#-neuralj">a longtime passion ❤️</a>—just as it was going mainstream with <a href="https://openai.com/index/chatgpt/" target="_blank">the rise of Large Language Models</a> 🚀📈🤖.<br>
-><br>💡 My journey in tech has been driven by a passion to know how everything works 📚. Rather than sticking to one niche, I’ve embraced the full spectrum 🌐—from frontend to backend, mobile to infrastructure, and now <a href="https://github.com/tsilva/aiml-notebooks/tree/main" target="_blank">diving into Deep Learning 🤖</a>. Each project is a new chance to level up, tackle challenges, and solve real-world problems with fresh insights 💡🔧.<br>
+>👋 As a **Software Engineer with 20+ years of experience and 60+ projects shipped**, my passion for technology began in childhood. My earliest memories are of playing on a <a href="https://www.youtube.com/watch?v=V0EfycbDhiw" target="_blank">Sinclair ZX Spectrum 48k</a> (`LOAD "" [ENTER]` anyone? 🎮) and later learning English by trial and error while navigating graphical adventure games like <a href="https://www.youtube.com/watch?v=RBeYlClQRgQ" target="_blank">The Secret of Monkey Island</a> on the <a href="https://en.wikipedia.org/wiki/Amiga_500" target="_blank">Commodore Amiga 500</a>. My home became the go-to spot for neighborhood friends to binge on video games for hours 🎮🕹, and when we got stuck, I would trace where game variables were stored in RAM to patch them for infinite lives (`0x00057A34 = 03 -> FF` 💻🔧😈). At age 8, I received a <a href="https://en.wikipedia.org/wiki/Casio_FX-850P" target="_blank">Casio FX-850P calculator</a>, my first portable computer, and began coding text adventures on it to share with friends. By age 12, I had submitted <a href="https://photos.app.goo.gl/uMKFMcYurDnpCged8" target="_blank">my first game</a> to <a href="https://en.wikipedia.org/wiki/Amiga_Format" target="_blank">Amiga Format magazine</a>, and the <a href="https://photos.app.goo.gl/usD9rmawFdXKwFcH8" target="_blank">positive feedback</a> from the reviewer encouraged me to pursue Software Engineering.<br>
+><br>🚀 Over the past two decades, I’ve worked at <a href="#-microsoft">Microsoft</a>, co-founded <a href="#-hive-solutions">Hive Solutions</a> 🐝, and spent nearly eight years as a Lead Software Engineer at <a href="#-tynker">Tynker</a> 💡. There, I developed several core products for a platform that reached over **100 million students across 150,000+ schools** 🏫. After the <a href="https://techcrunch.com/2021/09/16/byjus-acquires-coding-platform-tynker-for-200-million-in-us-expansion-push/" target="_blank">$200 million acquisition by BYJU's in 2021</a> 💰, I stayed on for two more years, riding that rollercoaster down 🎢⬇️ as <a href="https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/" target="_blank">BYJU's went through its very public downfall</a> 💸. This plot twist turned out to be the perfect opportunity for me to dive into <a href="https://github.com/tsilva/aiml-notebooks/tree/main" target="_blank">Deep Learning</a> 🌊, <a href="#-neuralj">a longtime passion ❤️</a>, just as <a href="https://openai.com/index/chatgpt/" target="_blank">Large Language Models</a> were going mainstream 🚀📈🤖.<br>
 
 # 🧑‍💻 Experience
 
@@ -19,7 +18,7 @@ This CV is detailed and comprehensive—it's more suited for running through you
 - **Role:** AI Research Engineer (Full-time)
 - **Location:** Porto, Portugal · Onsite 🏢
 
-I pursue a deliberately broad portfolio of AI initiatives—spanning deep-reinforcement-learning research, agentic and large-language-model applications, and the requisite supporting infrastructure—while systematically cultivating a rigorous, first-principles understanding of deep-learning systems and translating my insights into exploratory proof-of-concepts.
+I build AI agents, LLM-powered applications and machine learning infrastructure, and conduct research in deep learning and reinforcement learning.
 
 ## 🏫 <a href="https://www.tynker.com/" target="_blank">Tynker</a>
 
@@ -27,22 +26,20 @@ I pursue a deliberately broad portfolio of AI initiatives—spanning deep-reinfo
 - **Role:** Lead Software Engineer (Full-time)
 - **Location:** Mountain View, California · Remote 🌍
 
-Tynker is a kid-friendly platform used by over 100 million students and in more than 150,000 schools, offering coding education through games and projects from basics to advanced programming languages.
+Tynker is a coding education platform used by over 100 million students across more than 150,000 schools.
 
-As a Lead Software Engineer, I was the main contributor to many of its core products, namely:
+As Lead Software Engineer, I was responsible for the end-to-end development of several core products. I worked directly with stakeholders to define requirements, evaluated technical approaches, and handled implementation, deployment and ongoing maintenance.
 
-- **[Help Agent](#-help-agent) 🤖💬**: a chatbot designed to assist users with inquiries related to Tynker, leveraging Large Language Models (LLM) and the Retrieval-Augmented Generation (RAG) architecture.
-- **[BYJU's Coding Cup](#-byjus-coding-cup)** ⚽👾: a soccer-themed coding competition for kids, branded as a <a href="https://www.prnewswire.com/ae/news-releases/byjus-unveils-the-byjus-coding-cup-enabling-kids-to-use-code-and-ai-to-field-virtual-soccer-teams-in-unison-with-the-fifa-world-cup-qatar-2022-301654538.html" target="_blank">FIFA 2022 World Cup sponsor</a>, with cash prizes, aimed at fostering coding skills and competitive spirit among young learners.
-- **[Crystal Clash](#-crystal-clash)** ⚔️🤖: an asynchronous multiplayer turn-based battlebots game that allows players to program their bots using Tynker's block-based programming language, played millions of times across numerous seasons.
-- **[Lynker](#-lynker)** 🛠💬 and the **[Collaborative Learning System](#-collaborative-learning-system)** 👥💻: enabled project sharing features in the [Block IDE](#-block-ide---version-30), real-time messaging and project editing, having been granted a <a href="https://patents.google.com/patent/US11699357B2" target="_blank">U.S. patent</a>.
-- **[Quizzer](#-quizzer)** 🧠❓: a modular quiz platform allowing easy integration of different question types and engines, such as allowing integration with the [Block IDE](#-block-ide---version-30) and its course content.
-- **[Block IDE - Arcade Maker](#-block-ide---arcade-maker)** 🎮👾: a simplified game development platform for kids, where they could develop and publish games without having to code.
-- **[Live Classes](#-live-classes)**: a platform that enabled educators to conduct interactive coding classes with students, by integrating videoconferencing with Tynker tools such as the [Block IDE](#-block-ide---version-30) and course content.
-- **[Coaching System](#-coaching-system)** 👩‍🏫📊: a system that allowed teachers to monitor student progress, provide feedback, schedule lessons, etc.
-- **[Block IDE - Version 3.0](#-block-ide---version-30)** 🧩🔧: a major rewrite and rearchitecture of Tynker's Block Editor, at that time, the core of Tynker's educational platform.
-- **[Minecraft Editor](#-minecraft-editor)** 🛠🎮: a web 3D editor for Minecraft Bedrock Edition, enabling creation of Skins, Blocks, Items, and Mobs; as well as a block-based coding interface for Mob behaviors.
-
-❗ In all these projects, I was responsible for gathering requirements from stakeholders, researching and testing various solutions, and implementing the solution end-to-end, including deployment and post-deployment management.
+- **[Help Agent](#-help-agent) 🤖💬**: an AI sales assistant that used large language models (LLMs) and retrieval-augmented generation (RAG) to answer questions from parents and educators about Tynker.
+- **[BYJU's Coding Cup](#-byjus-coding-cup)** ⚽👾: a global coding competition developed as part of <a href="https://www.prnewswire.com/ae/news-releases/byjus-unveils-the-byjus-coding-cup-enabling-kids-to-use-code-and-ai-to-field-virtual-soccer-teams-in-unison-with-the-fifa-world-cup-qatar-2022-301654538.html" target="_blank">BYJU's sponsorship of the 2022 FIFA World Cup</a>. Participants programmed virtual soccer teams that competed in millions of simulated matches.
+- **[Crystal Clash](#-crystal-clash)** ⚔️🤖: an asynchronous multiplayer game where players programmed battlebots using Tynker's block-based language. I developed the server-side virtual machine that executed player-written code across millions of matches.
+- **[Lynker](#-lynker)** 🛠💬 and the **[Collaborative Learning System](#-collaborative-learning-system)** 👥💻: I developed Lynker, the real-time messaging server behind Tynker's <a href="https://patents.google.com/patent/US11699357B2" target="_blank">patented</a> Collaborative Learning System. It enabled students and teachers to share projects, edit code collaboratively and comment on individual code blocks within the [Block IDE](#-block-ide---version-30).
+- **[Quizzer](#-quizzer)** 🧠❓: a modular assessment platform built with MDX and React, allowing content creators to combine traditional quiz questions with interactive coding exercises directly within Tynker's [Block IDE](#-block-ide---version-30).
+- **[Block IDE - Arcade Maker](#-block-ide---arcade-maker)** 🎮👾: a Block IDE extension that allowed children to customize and publish games without writing code. I designed the configuration system that enabled game designers to create reusable, customizable game templates.
+- **[Live Classes](#-live-classes)**: I built a virtual classroom that integrated WebRTC video conferencing with Tynker’s [Block IDE](#-block-ide---version-30) and course content. Teachers could switch between live instruction and hands-on coding exercises without leaving the call.
+- **[Coaching System](#-coaching-system)** 👩‍🏫📊: I integrated the [Collaborative Learning System](#-collaborative-learning-system) with [Live Classes](#-live-classes) to give teachers a single platform for scheduling lessons, tracking student progress and providing feedback on coding projects.
+- **[Block IDE - Version 3.0](#-block-ide---version-30)** 🧩🔧: I redesigned the architecture of Tynker's Block Editor around a custom extension framework that enforced clear boundaries between features, simplified development and improved performance through lazy loading.
+- **[Minecraft Editor](#-minecraft-editor)** 🛠🎮: I developed a web-based 3D editor for Minecraft Bedrock Edition that allowed users to customize skins, blocks, items and mobs, and program mob behaviors using visual blocks. Users created millions of Minecraft assets with the editor.
 
 ## 🛍 <a href="https://www.platforme.com/" target="_blank">RIPE Productions</a>
 
@@ -50,11 +47,11 @@ As a Lead Software Engineer, I was the main contributor to many of its core prod
 - **Role:** Lead Software Engineer (Full-time)
 - **Location:** Porto, Portugal · Remote 🌍
 
-RIPE Productions was a company that developed e-commerce solutions for the fashion industry (this company is now called <a href="https://www.platforme.com/" target="_blank">PlatformE</a>).
+RIPE Productions, now <a href="https://www.platforme.com/" target="_blank">PlatformE</a>, developed e-commerce and product customization technology for the fashion industry.
 
-Developed some core features for the RIPE Core infrastructure, while simultaneously coordinating a development team (defining, prioritizing and assigning tasks, reviewing and merging pull requests, etc.), through the development of the [Karl Kustomize](#-karl-kustomize) project for <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a>.
+I contributed to the RIPE Core infrastructure and led the development team behind [Karl Kustomize](#-karl-kustomize), an online sneaker customization platform for <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a>. My responsibilities included feature development, task prioritization, work allocation and code reviews.
 
-In a lesser role also contributed as a software developer to the [MYSWEAR online store](#-myswear---online-store), featuring an advanced shoe customization rendering platform, related [iOS demo](#-myswear---ios-demo) and the adaptation of the customizer to be used in a [holographic pyramid at Harrods](#-myswear---harrods-holographic-pyramid), a luxury department store in London.
+I also contributed to the [MYSWEAR online store](#-myswear---online-store), developed a native iOS prototype and adapted the shoe customizer for a [holographic display at Harrods](#-myswear---harrods-holographic-pyramid) in London.
 
 ## 📱 Rocksauce Studios
 
@@ -62,7 +59,7 @@ In a lesser role also contributed as a software developer to the [MYSWEAR online
 - **Role:** Senior iOS Developer (Full-time)
 - **Location:** Austin, Texas · Remote 🌍
 
-Rocksauce Studios was a mobile app development company that specialized in creating custom apps for businesses and startups. While working at Hive Solutions, I was contracted by them to work on more than a dozen projects for different clients, always as an iOS developer.
+Through Toptal, I worked on 18 client projects for Rocksauce Studios, an Austin-based mobile app development company. My work ranged from bug fixing and feature development to building complete iOS applications and their backends, including integrations with payment systems and wearable devices.
 
 ## 🌍 <a href="https://www.toptal.com/" target="_blank">Toptal</a>
 
@@ -70,7 +67,7 @@ Rocksauce Studios was a mobile app development company that specialized in creat
 - **Role:** Senior Software Engineer
 - **Location:** Remote 🌍
 
-Toptal is a platform connecting top developers with leading companies. It employs a rigorous screening process, assessing both advanced technical abilities and strong English proficiency. Through Toptal, I have collaborated with several companies on medium to long-term projects, consistently receiving outstanding feedback from clients.
+Through Toptal, I worked on 23 projects spanning full-stack web development, iOS and Apple Watch apps, and embedded software for wearables. My responsibilities ranged from bug fixing to leading development teams and owning entire projects from design through deployment.
 
 - <a href="https://www.toptal.com/" target="_blank">Website</a>
 
@@ -80,9 +77,11 @@ Toptal is a platform connecting top developers with leading companies. It employ
 - **Role:** Co-founder (Full-time)
 - **Location:** Porto, Portugal · Onsite 🏢
 
-As a co-founder of Hive Solutions, I took on a variety of roles, as is common for startup founders. While my primary role was Lead Software Engineer, I also handled tasks related to sales, marketing and recruitment when needed.
+I co-founded Hive Solutions in 2008 and served as Lead Software Engineer for over eight years, alongside responsibilities in sales, marketing and recruitment.
 
-We initially set out to build a SaaS Retail POS system called *[Frontdoor](#-frontdoor)*, which we developed entirely from scratch, using a tech stack fully built in-house. Although it was a technical success, it didn't achieve commercial success. We eventually pivoted to software consulting, where we shipped a diverse range of projects for numerous clients.
+Our first product was *[Frontdoor](#-frontdoor)*, a SaaS retail point-of-sale system built on a technology stack we developed in-house, including our own application framework, [Colony](#-colony-framework).
+
+When Frontdoor failed to gain commercial traction, we pivoted to software consulting, delivering projects for clients including Microsoft, PARFOIS and RIPE Productions.
 
 - <a href="https://www.hive.pt/" target="_blank">Website</a>
 - <a href="https://github.com/hivesolutions" target="_blank">Github</a>
@@ -93,14 +92,14 @@ We initially set out to build a SaaS Retail POS system called *[Frontdoor](#-fro
 - **Role:** Software Development Engineer in Test (Full-time)
 - **Location:** Copenhagen, Denmark
 
-Worked in the Global Development Localization team, in a Tester role, for <a href="https://dynamics.microsoft.com/en-us/ax/" target="_blank">Microsoft Dynamics AX</a> (an enterprise resource planning software package for finance and operations). Regular work involved performing manual tests, coding and fixing test automation, designing new tests, searching for and investigating application bugs.
+I worked as a Software Development Engineer in Test on the Global Development Localization team for <a href="https://dynamics.microsoft.com/en-us/ax/" target="_blank">Microsoft Dynamics AX</a>, designing and executing manual and automated tests and investigating application defects.
 
-Improved internal testing tools to allow scanning for test code coverage across multipler layers, as opposed to just the root of the application's layered customization stack.
+I extended internal testing tools to measure code coverage across multiple layers of the application's customization stack, previously limited to the root layer.
 
-Developed internal tool for database PII anonymization to allow data transfer across internal groups spread around different regions.
+I also developed an internal tool for anonymizing personally identifiable information (PII) in databases, enabling data sharing between teams across different geographic regions.
 
 - <a href="https://dynamics.microsoft.com/en-us/ax/" target="_blank">Microsoft Dynamics AX</a>
-- TV news coverage about being hired by Microsoft straight out of college (oh the cringe! 😬) :
+- Portuguese television coverage of my recruitment by Microsoft after graduation
   - <a href="https://photos.app.goo.gl/jo7DskprCoxt2jB77" target="_blank">RTP 1</a>
   - <a href="https://photos.app.goo.gl/PY6t4TEXYK4fXmt98" target="_blank">SIC</a>
   - <a href="https://photos.app.goo.gl/W3wTceGahoE2p36U7" target="_blank">TVI</a>
@@ -117,33 +116,31 @@ During university, I freelanced under the name Chronosync Developments, deliveri
 
 # 🎓 Education
 
-## 📚 <a href="https://www.uni.lodz.pl/en/" target="_blank">University of Lodz</a>
+## 📚 <a href="https://www.uni.lodz.pl/en/" target="_blank">University of Łódź</a>
 
-- **Duration:** 2006 - 2007 (one semester)
-- **Degree:** Licenciate, Computer Engineering
-- **Grade:** 18 (out of 20)
-- **Location:** Lodz, Poland
+- **Duration:** 2006–2007 (one semester)
+- **Degree:** Erasmus Exchange in Computer Engineering
+- **Grade:** 18/20
+- **Location:** Łódź, Poland
 
-During my <a href="https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/studying-abroad" target="_blank">Erasmus</a> exchange, which took place in the final year of my Computer Engineering studies at <a href="https://sigarra.up.pt/feup/pt/web_page.inicial" target="_blank">FEUP</a>, I took courses in Genetic Algorithms, Cryptography, Neural Networks, Network Services Programming, and intensive Polish. I completed the semester with an average grade of 18 out of 20.
+During my final year at <a href="https://sigarra.up.pt/feup/pt/web_page.inicial" target="_blank">FEUP</a>, I spent a semester at the University of Łódź through <a href="https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/studying-abroad" target="_blank">Erasmus</a>.
 
-The exchange was valuable beyond the coursework. I lived and studied with students from across Europe, and had the chance to travel throughout Poland and neighboring countries. It broadened my perspective in a way that a regular semester at home would not have.
-
-Living in a country where I did not speak the local language, and where English was not always widely used in day-to-day settings, also made everyday communication more challenging. That experience helped me become more independent and adaptable.
+I studied genetic algorithms, cryptography, neural networks and network services programming, and took an intensive Polish course.
 
 - <a href="https://www.uni.lodz.pl/en/" target="_blank">Website</a>
 
 ## 🎓 <a href="https://sigarra.up.pt/feup/en/" target="_blank">Faculdade de Engenharia da Universidade do Porto</a>
 
-- **Duration:** 2002 - 2007 (5 year course)
-- **Degree:** Licenciate, Computer Engineering
-- **Grade:** 16 (out of 20)
-- **Location:** Porto, Portugal · Onsite 🏢
+- **Duration:** 2002–2007 (5 years)
+- **Degree:** Licenciatura in Computer Engineering
+- **Grade:** 16/20
+- **Location:** Porto, Portugal
 
-I studied Computer Engineering in a competitive program with high entry requirements. Although I started with a weaker background in Mathematics, I worked hard to improve, performed very well in the entry exams, and earned the second-highest grade in my high school.
+My coursework ranged from developing 3D games to implementing neural networks.
 
-The course was demanding, and the assignments became more challenging each semester. In the final years, I often spent 80-100 hours a week on coursework, largely because I enjoyed the work. Projects ranged from 3D video games to neural networks, and the challenges were intense but rewarding.
+I participated in ACM programming contests and placed second in the 2006 <a href="https://www.flickr.com/photos/tiagoafpereira/albums/72057594128921562/" target="_blank">National Logic and Functional Programming Contest</a>.
 
-I also took part in ACM programming contests, placed second in the 2006 edition of the <a href="https://www.flickr.com/photos/tiagoafpereira/albums/72057594128921562/" target="_blank">National Logic and Functional Programming Contest</a>, and contributed to the <a href="https://www.esa.int/Education/ESMO_mission" target="_blank">European Space Agency's ESMO project</a>.
+I also coordinated the software subteam responsible for onboard data handling in the European Space Agency's <a href="https://www.esa.int/Education/ESMO_mission" target="_blank">European Student Moon Orbiter project</a>.
 
 - <a href="https://sigarra.up.pt/feup/en/" target="_blank">Website</a>
 
@@ -160,11 +157,11 @@ I also took part in ACM programming contests, placed second in the 2006 edition 
 - **Platforms:** Web
 - **Technologies:** React, Redux, Redux Saga, PHP, JavaScript
 
-Arcade Maker was an extension to the Block IDE, designed to offer a simpler entry point into game development, allowing kids to create and publish games without needing to code.
+Arcade Maker was an extension to Tynker's Block IDE that allowed children to customize and publish games without writing code.
 
-This extension enabled developers to declaratively specify configuration variables, bind them to game code, and define controls in the user interface for modifying these variables. With these features and additional upgrades, developers could create new game templates that users could remix without touching any code.
+I designed a declarative configuration system that allowed developers to expose game variables, bind them to game logic and define the corresponding UI controls. This enabled game designers to create reusable templates that children could customize through a visual interface.
 
-My role involved architecting the solution, developing core features, and coordinating with a Software Developer and the Game Design team responsible for creating the game templates.
+I designed the architecture, implemented core features and coordinated development with another software engineer and a game designer.
 
 - <a href="https://photos.app.goo.gl/ZKss72chsSgrfSMfA" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/block-ide?type=arcade&p=63f90df1218b2c5338740c8d" target="_blank">Fashion Designer</a>
@@ -184,15 +181,13 @@ My role involved architecting the solution, developing core features, and coordi
 - **Team:** Just me
 - **Technologies:** React, Python, Flask, MongoDB, OpenAI, Pinecone
 
-Help Agent was a chatbot developed to assist users with Tynker-related inquiries, utilizing Large Language Models (LLMs) and the Retrieval-Augmented Generation (RAG) architecture.
+I designed, developed and operated Help Agent, an AI-powered sales assistant deployed on Tynker's parent and school pages in 2023, using large language models (LLMs) and retrieval-augmented generation (RAG).
 
-The project involved challenges like content scraping, data augmentation, embedding, indexing, querying, reranking, model selection, and prompt engineering. Extensive experimentation was required to ensure fast, accurate, and reliable responses while balancing safety and cost-effectiveness (less of an issue now, as LLMs have become cheaper and more reliable).
+I built the retrieval pipeline, covering content scraping, data augmentation, embedding generation, indexing, querying and reranking. I experimented with different models and prompting strategies to balance response quality, latency, safety and inference costs.
 
-A backoffice system supported the chatbot by handling data scraping, updates, and user-authored content generation with LLM assistance. It also included tools for managing chat logs, user tickets, and testing updates.
+I also developed an administrative interface for managing knowledge base updates, AI-assisted content authoring, conversation logs, support tickets and testing.
 
-My role was to gather requirements, research solutions, and implement, deploy, and manage the system end-to-end.
-
-Post-deployment on Tynker's parent and school pages, the chatbot significantly boosted user engagement, with higher conversion rates from users who interacted with it, indicating strong potential for further development.
+Following deployment, users who interacted with the assistant showed higher conversion rates than those who didn't.
 
 - <a href="https://photos.app.goo.gl/3Y9DxahzZRpCHYpy6" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/parents/" target="_blank">Help Agent in Parents page</a> (chat button in bottom right corner)
@@ -210,13 +205,13 @@ Post-deployment on Tynker's parent and school pages, the chatbot significantly b
 - **Platforms:** Web, Android (WebView), iOS (WebView)
 - **Technologies:** React, PHP
 
-The BYJU's Coding Cup was developed as a flagship product to highlight BYJU'S sponsorship of the FIFA World Cup Qatar 2022™. Aimed at children aged 7–18, this soccer-themed coding competition introduced key programming concepts like conditional logic and debugging in an interactive, fun format. Participants coded virtual soccer teams to compete globally, enhancing their coding skills through an engaging experience.
+BYJU's Coding Cup was a global coding competition for children aged 7–18, developed as part of BYJU's sponsorship of the 2022 FIFA World Cup. Participants programmed virtual soccer teams to compete against one another.
 
-The project, completed in six months, leveraged parts of the [Crystal Clash](#-crystal-clash) game engine to streamline development. The soccer matches were simulated in a discrete, grid-based environment, with fluid game flow achieved through clever interpolation of discrete states. Game mechanics, like skill levels influencing probabilistic events (e.g., ball steals), added strategic depth.
+I designed the game and its architecture, reusing parts of the [Crystal Clash](#-crystal-clash) engine. Matches were simulated on a discrete grid, with interpolation between simulation states producing fluid movement. Player attributes influenced the probability of events such as stealing the ball.
 
-In my role, I ideated the game, architected the solution, and developed the backend engine, APIs, and most of the frontend (excluding match and character avatar rendering). I coordinated with another developer who handled match rendering to ensure smooth integration. I also optimized the game for performance on lower-end mobile devices.
+I implemented the simulation engine, backend APIs and most of the frontend, working alongside another developer responsible for match rendering. I also optimized performance for lower-end mobile devices.
 
-Launched in time for the World Cup, the game was accessible via the web and integrated into Tynker Apps for iOS and Android through web views. It quickly gained popularity, with millions of matches played, and over $20,000 USD awarded in prizes during the first four rounds.
+Developed in six months, the game launched in time for the World Cup on the web and through WebViews in Tynker's iOS and Android apps. Millions of matches were played, with over $20,000 in prizes awarded during the first four rounds.
 
 - <a href="https://photos.app.goo.gl/hJ5rUAbWMr21xNuJ8" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/codingcup/" target="_blank">Landing Page</a>
@@ -236,13 +231,11 @@ Launched in time for the World Cup, the game was accessible via the web and inte
 - **Platforms:** Web
 - **Technologies:** React, PHP, WebRTC, Dyte
 
-The Live Class platform enabled educators to conduct interactive coding lessons, seamlessly integrating with Tynker's Block IDE and course content, allowing teachers to switch smoothly between live instruction and coding exercises.
+Live Classes integrated video conferencing with Tynker's Block IDE and course content, allowing teachers to alternate between live instruction and hands-on coding exercises within the same environment.
 
-The platform was created to support a new product offering that bundled small course packages with scheduled lessons, where students could receive real-time help from a teacher.
+The platform supported a new offering that bundled course packages with scheduled lessons, giving students access to real-time guidance from teachers.
 
-My role involved quickly defining the requirements, architecting the solution, and implementing both the backend and frontend in a short time frame.
-
-The platform was deployed on schedule with only minor issues, mostly related to the video conferencing integration and a few cases of user error, rather than system bugs.
+I defined the requirements, designed the architecture and implemented both the frontend and backend, delivering the platform on a tight schedule.
 
 - <a href="https://photos.app.goo.gl/dATH9AZGA5G8Zb2K6" target="_blank">Gallery</a>
 
@@ -250,7 +243,7 @@ The platform was deployed on schedule with only minor issues, mostly related to 
 
 ## ❓ <a href="https://photos.app.goo.gl/tWYftTXKxePWfJ2G6" target="_blank">Quizzer</a>
 
-- **TLDR:** Modular quiz platform
+- **TLDR:** MDX-based assessment platform with interactive coding exercises
 - **Start:** 2021
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
@@ -259,15 +252,13 @@ The platform was deployed on schedule with only minor issues, mostly related to 
 - **Platforms:** Web
 - **Technologies:** React, MDX, Node.js, React Native, PHP
 
-The Quizzer platform is a versatile tool designed to build assessments that interleave multiple interactive quiz types, using a unified content authoring format powered by MDX.
+I designed and developed Quizzer, a modular assessment platform that allowed Tynker's content team to combine different question types and interactive coding exercises within a single quiz.
 
-The need for this system arose from the demand for more engaging and interactive quizzes that could be easily created and maintained. Initially, these quizzes were integrated into Tynker's content progression system as placement tests to onboard users at the right skill level, later evolving into assessment tests to ensure users were ready to progress to the next level.
+I used MDX as a unified authoring format, allowing content creators to embed interactive React components directly within assessment content.
 
-MDX was used for modularity, allowing Quizzer to seamlessly integrate with various educational components, including interactive coding exercises.
+Initially deployed for placement tests to determine students' starting levels, Quizzer was later extended to assess their readiness to progress through courses.
 
-My role was to architect and implement the full-stack solution, covering both frontend and backend development. I also developed a cross-platform native mobile prototype for Android and iOS using React Native, though this mobile version was shelved due to shifting priorities.
-
-The solution was deployed on schedule and required minimal post-deployment maintenance, with only minor issues related to content authoring and user experience.
+I implemented both the frontend and backend and developed a React Native prototype for iOS and Android, which was ultimately shelved due to shifting priorities.
 
 - <a href="https://photos.app.goo.gl/tWYftTXKxePWfJ2G6" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/quizzer/?type=placement:block" target="_blank">Block Coding Placement Test</a>
@@ -277,7 +268,7 @@ The solution was deployed on schedule and required minimal post-deployment maint
 
 ## 👩‍🏫 <a href="https://photos.app.goo.gl/rGGaisXY8zYbEPZK6" target="_blank">Coaching System</a>
 
-- **TLDR:** Integrated coaching management system
+- **TLDR:** Lesson scheduling, student progress tracking and feedback tools for teachers
 - **Start:** 2020
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
@@ -285,7 +276,7 @@ The solution was deployed on schedule and required minimal post-deployment maint
 - **Team:** Me + Design Team
 - **Technologies:** React, PHP, JavaScript
 
-Combining the [Collaborative Learning System](#-collaborative-learning-system) features with the [Live Classes](#-live-classes) platform, developed an integrated coaching management system that allowed teachers to monitor student progress, provide feedback, schedule lessons, etc.
+I developed Tynker's Coaching System, integrating the [Collaborative Learning System](#-collaborative-learning-system) with [Live Classes](#-live-classes) to give teachers a single platform for scheduling lessons, tracking student progress and providing feedback on coding projects.
 
 - <a href="https://photos.app.goo.gl/rGGaisXY8zYbEPZK6" target="_blank">Gallery</a>
 
@@ -299,7 +290,9 @@ Combining the [Collaborative Learning System](#-collaborative-learning-system) f
 - **Role:** Lead Software Engineer
 - **Technologies:** React, Redux, Redux Saga, Socket.IO, JavaScript, PHP
 
-Using the Lynker messaging server I previously developed, I enhanced the Block IDE with collaborative learning features, including the ability to share projects, chat about them, comment on code, and monitor changes in real-time. This application was awarded a U.S. patent.
+I extended Tynker's Block IDE with real-time collaboration features built on top of [Lynker](#-lynker), the messaging server I had previously developed. Students and teachers could share projects, exchange messages, comment on individual blocks of code and follow changes as they happened.
+
+The collaborative learning system was granted U.S. patent <a href="https://patents.google.com/patent/US11699357B2" target="_blank">US11699357B2</a>.
 
 - <a href="https://photos.app.goo.gl/RMAy9e66DvJSBp8T8" target="_blank">Gallery</a>
 - <a href="https://patents.google.com/patent/US11699357B2" target="_blank">Patent - Collaborative Learning System (US11699357B2)</a>
@@ -316,11 +309,11 @@ Using the Lynker messaging server I previously developed, I enhanced the Block I
 - **Team:** Just me
 - **Technologies:** Node.js, Express, Socket.IO, Redis, NGINX
 
-Lynker was a custom-built real-time messaging server for Tynker, designed to support a wide range of features, from live dashboard notifications to project collaboration and multiplayer game development. It was engineered for scalability, reliability, security, and low-latency performance.
+I designed, developed and operated Lynker, a real-time messaging server built with Node.js, Socket.IO and Redis to support communication across Tynker's platform.
 
-I was responsible for the full stack development, overseeing everything from architecture to deployment and post-launch maintenance. Lynker was successfully integrated into the Tynker platform, powering key features like the [Collaborative Learning System](#-collaborative-learning-system) and the [Live Classes](#-live-classes) platform, as well as other real-time communication needs.
+Lynker powered live dashboard notifications, collaborative code editing and messaging across the [Collaborative Learning System](#-collaborative-learning-system) and [Live Classes](#-live-classes).
 
-In hindsight, it was over-engineered, as it was built to handle a higher throughput than was ultimately needed, with features like multiplayer game development eventually backlogged due to shifting priorities.
+In hindsight, I over-engineered the system to accommodate the throughput requirements of planned features such as multiplayer games. When those features were deprioritized, much of that capacity went unused.
 
 ---
 
@@ -335,11 +328,13 @@ In hindsight, it was over-engineered, as it was built to handle a higher through
 - **Platforms:** Web
 - **Technologies:** Redux, Redux Saga, AngularJS, JavaScript, CSS, PHP
 
-In six months, I rearchitected a significant portion of Tynker's Block Editor, the core of its educational platform, to address critical scalability and maintenance issues caused by years of rushed development under tight deadlines, which had left the legacy codebase cluttered with hardcoded elements and quick-fix hacks, making it difficult to scale and maintain.
+In six months, I rearchitected much of Tynker's Block Editor, the core of its educational platform. Years of accumulated technical debt had left the codebase tightly coupled, making it increasingly difficult to maintain and extend.
 
-I implemented a new architecture based on a custom-built extension framework, Redux for state management, and Redux Saga for handling side effects. This solution improved scalability and future-proofed the platform. The extension framework modularized functionality, enforced separation of concerns, and introduced a clear lifecycle with declarative dependency management, significantly reducing maintenance overhead and simplifying feature additions. Redux decoupled UI state from the UI, and alongside the extension framework and Redux Saga, it streamlined scaling and enabled new features to be introduced with minimal changes across modules.
+I built a custom extension framework that enforced architectural boundaries between features through explicit dependency declarations, dependency injection and a well-defined extension lifecycle (load, reload, enable, disable). Redux managed application state and Redux Saga handled side effects.
 
-Looking back, a stack using PHP (for legacy reasons) + React (particularly with the release of React 16.8) + EmotionJS + the Extension Framework would have been more efficient. React could have replaced AngularJS, simplifying state management and eliminating the need for Redux. While Redux Saga was powerful, its steep learning curve for new developers would have made simpler alternatives preferable.
+Packaging features as independent extensions improved performance by enabling lazy loading, previously impossible with the monolithic architecture. Over the following years, we added numerous features without reintroducing the original codebase's tight coupling.
+
+In hindsight, I would have kept the extension framework but replaced AngularJS with React and EmotionJS. React Hooks, introduced in version 16.8, could have simplified state management and potentially eliminated the need for Redux and Redux Saga, particularly given the latter's steep learning curve.
 
 - <a href="https://photos.app.goo.gl/rLjp8tBGs6WNStA18" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/ide/v3" target="_blank">Block IDE</a>
@@ -355,20 +350,20 @@ Looking back, a stack using PHP (for legacy reasons) + React (particularly with 
 
 ## 🤖 <a href="https://photos.app.goo.gl/h8BPE44JqYkjCFnT9" target="_blank">Crystal Clash</a>
 
-- **TLDR:** Multiplayer turn-based battlebots game
+- **TLDR:** Asynchronous multiplayer game with programmable battlebots
 - **Start:** 2018
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Platforms:** Web / iOS (WebView)
 
-Crystal Clash is a multiplayer, turn-based battlebots game where players program their bots using Tynker's block-based programming language to compete in asynchronous matches. The game features monthly seasons, leaderboards, quests, and a shop where players can purchase new bot parts.
+Crystal Clash was an asynchronous multiplayer game where players programmed autonomous battlebots using Tynker's block-based programming language.
 
-The core gameplay is similar to chess, taking place on an 8x8 grid arena where bots move, attack, and use special abilities. Matches are deterministic and the arena shrinks over time, with the objective of being the last bot standing. Players' bots follow scripts they code, which dictate their actions each turn.
+Matches took place on a shrinking 8×8 grid, with player-written scripts determining movement, attacks and special abilities each turn. The simulation was deterministic, with the last surviving bot winning the match.
 
-To support the asynchronous gameplay and integrate Tynker's block-based programming language—originally designed for browser environments—I developed a server-side virtual machine that mirrors a subset of Tynker's features. This VM processes players' scripts to compute the game's next state.
+Since Tynker's programming language was originally designed to run in the browser, I developed a server-side virtual machine implementing a subset of its functionality to execute player scripts and compute match outcomes asynchronously.
 
-Since its release, millions of matches have been played across numerous seasons.
+The game featured monthly seasons, leaderboards, quests and customizable bots, with millions of matches played across multiple seasons.
 
 - <a href="https://photos.app.goo.gl/h8BPE44JqYkjCFnT9" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/dashboard/student/#/battles/crystalclash" target="_blank">Dashboard</a>
@@ -377,14 +372,14 @@ Since its release, millions of matches have been played across numerous seasons.
 
 ## 🧱 <a href="https://education.minecraft.net/" target="_blank">Minecraft Education Edition Integration</a>
 
-- **TLDR:** Integration of Tynker's Minecraft Editor into Minecraft Education Edition app
+- **TLDR:** In-game block programming for Minecraft Education Edition
 - **Start:** 2018
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Platforms:** Windows 10
 
-Integrated Tynker's Block Editor into the Minecraft Education Edition app, enabling users to create and deploy custom mobs in real-time. This was achieved by adding a side panel with the Tynker Editor, allowing seamless access to coding tools during gameplay.
+I integrated Tynker's Block Editor into Minecraft Education Edition for Windows 10, allowing students to program and deploy custom mobs directly within the game through an embedded coding panel.
 
 - <a href="https://education.minecraft.net/" target="_blank">Minecraft Education Edition</a>
 
@@ -392,7 +387,7 @@ Integrated Tynker's Block Editor into the Minecraft Education Edition app, enabl
 
 ## 🧱 <a href="https://photos.app.goo.gl/4mYja1dfdWLECgAs8" target="_blank">Mythicraft</a>
 
-- **TLDR:** Integration of Minecraft Editor into a new Tynker course.
+- **TLDR:** Minecraft modding course with an embedded 3D editor
 - **Start:** 2017
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
@@ -400,9 +395,11 @@ Integrated Tynker's Block Editor into the Minecraft Education Edition app, enabl
 - **Team:** Me (Minecraft Editor) + Course Development Team (Mythicraft Course Content)
 - **Platforms:** Web / iOS (WebView)
 
-Tynker's Mythicraft is a creative educational course designed to teach users how to mod their Minecraft world with a focus on mythological themes. It guides learners through the creation of custom skins, magical items, blocks, and mythical creatures.
+Mythicraft was Tynker's first course to integrate the Minecraft Editor directly into its lesson structure. Students learned to modify Minecraft by creating custom skins, blocks, magical items and mythical creatures.
 
-This course marked the first integration of the Minecraft Editor tool into a standard Tynker course structure, blending traditional introductory lessons with those requiring the Minecraft Editor. To achieve this, I integrated the tool into the course workflows, enabling it to be declared in the course data structures, launched at the appropriate times, and embedded within the course frame. I also implemented lesson completion detection to trigger progression to the next lesson. Additionally, I optimized the editor's performance to enhance its functionality on native mobile apps, as the course was available on those platforms as well.
+I extended the course framework to support declarative integration of the editor within individual lessons, automatically launching it when required and detecting exercise completion to advance students through the course.
+
+I also optimized the editor's performance for mobile devices running the course through embedded WebViews.
 
 - <a href="https://photos.app.goo.gl/4mYja1dfdWLECgAs8" target="_blank">Gallery</a>
 
@@ -410,16 +407,16 @@ This course marked the first integration of the Minecraft Editor tool into a sta
 
 ## 💥 <a href="https://photos.app.goo.gl/RZVr2KQYVZ7K8jDG8" target="_blank">Kaboom!</a>
 
-- **TLDR:** Fast-paced revival of the classic "Lights Out" game for iPhone, iPad, Apple TV and Apple Watch
+- **TLDR:** Timed puzzle game for iOS, tvOS and watchOS
 - **Start:** 2016
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Role:** Lead Software Engineer
 - **Technologies:** Swift, iOS, tvOS, watchOS
 
-Kaboom! is a fast-paced revival of the classic "Lights Out" game, available on iPhone, iPad, Apple TV, and Apple Watch.
+Kaboom! was a timed puzzle game inspired by Lights Out, where tapping a tile flipped both the tile and its neighbors. It was developed in Swift for iPhone, iPad, Apple TV and Apple Watch.
 
-I coordinated the design and development of the application, contributing to core aspects of the development while also reviewing and refactoring incoming pull requests. In this project, I simultaneously served as a developer, project manager, and stakeholder, overseeing the entire process from concept to completion.
+I led the project from concept to release, coordinating design and development, implementing core features and reviewing and refactoring code contributed by other developers.
 
 - <a href="https://photos.app.goo.gl/RZVr2KQYVZ7K8jDG8" target="_blank">Gallery</a>
 
@@ -427,16 +424,16 @@ I coordinated the design and development of the application, contributing to cor
 
 ## 👟 <a href="https://photos.app.goo.gl/wVCsT1Y5EKjcLgeU9" target="_blank">Karl Kustomize</a>
 
-- **TLDR:** Online Shoe Customization Store
+- **TLDR:** Custom sneaker e-commerce platform for Karl Lagerfeld
 - **Start:** 2016
 - **Client:** RIPE Productions
 - **Location:** Porto, Portugal · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Technologies:** Python, MongoDB, Appier, HTML, CSS, JavaScript, jQuery, UXF, Budy
 
-Karl Kustomize is an online store where consumers can design and purchase custom sneakers from the fashion brand <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a>.
+Karl Kustomize was an e-commerce platform that allowed customers to design and purchase personalized <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a> sneakers.
 
-I was responsible for developing core features, managing the project timeline, assigning tasks, and reviewing and refactoring pull requests from other developers to ensure a smooth and efficient development process.
+I led development, implemented core features, managed the project timeline, assigned tasks and reviewed and refactored code submitted by other developers.
 
 - <a href="https://photos.app.goo.gl/wVCsT1Y5EKjcLgeU9" target="_blank">Gallery</a>
 
@@ -444,16 +441,16 @@ I was responsible for developing core features, managing the project timeline, a
 
 ## 💍 <a href="https://photos.app.goo.gl/J8zziNJajw6ZwRnm9" target="_blank">Lugar da Jóia</a>
 
-- **TLDR:** Online Jewellery Store
+- **TLDR:** First e-commerce platform for a Portuguese jewelry chain
 - **Start:** 2016
 - **Client:** Lugar da Jóia (through Hive Solutions)
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Role:** Lead Software Engineer
 - **Technologies:** Python, Appier, MongoDB, Budy, HTML, CSS, JavaScript, jQuery, UXF
 
-Lugar da Jóia is a chain of jewelry stores, and this project marked their first venture into online sales.
+I led the development of the first online store for Lugar da Jóia, a Portuguese jewelry retail chain.
 
-I served as both a full-stack developer and coordinator, overseeing another developer and a designer. I developed a wide range of features for the site, working on both the frontend and backend, with the latter utilizing Hive Solutions' Budy e-commerce engine to integrate with the existing infrastructure.
+I coordinated a team consisting of another developer and a designer, implemented frontend and backend features, and integrated the store with the company's existing infrastructure using Hive Solutions' Budy e-commerce engine.
 
 - <a href="https://photos.app.goo.gl/J8zziNJajw6ZwRnm9" target="_blank">Gallery</a>
 - <a href="https://www.lugardajoia.com/index" target="_blank">Landing Page</a>
@@ -468,13 +465,15 @@ I served as both a full-stack developer and coordinator, overseeing another deve
 - **Location:** Mountain View, California · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Team:** Me + Game Design Team (testing)
-- **Technologies:** React, Python, Flask, MongoDB, OpenAI, Pinecone
+- **Technologies:** AngularJS, Three.js, React
 
-Developed a web-based 3D editor for Minecraft Bedrock Edition, allowing users to customize Skins, Blocks, Items, and Mobs. The editor included texture editing capabilities and a block-based coding interface for Mob behaviors, inspired by Tynker's visual programming language, which translated user inputs into Minecraft's declarative configuration files.
+I developed a web-based 3D editor for Minecraft Bedrock Edition that allowed users to customize skins, blocks, items and mobs. It included texture editing tools and a block-based programming interface for defining mob behaviors, translating visual code into Minecraft's declarative configuration files.
 
-A key challenge was optimizing performance on older iPad Mini models, where low frame rates and sluggish interactions were prevalent. To address this, I made sure I bypassed GPU compositing operations as much as possible, and implemented strict memory management strategies to mitigate the effects of unpredictable garbage collection. These optimizations ensured the editor ran smoothly within memory limits, achieving optimal frame rates.
+The editor’s interface moved from AngularJS to React, while Three.js handled 3D rendering in both versions.
 
-The tool was integrated into both the Tynker App and the Mod Creator App (which <a href="https://photos.app.goo.gl/KDZMd8qAxy5TeSHx8">reached top 3 in different App Store categories</a>), providing a powerful platform for Minecraft customizations. As of this writing, users have created several million assets using the editor.
+Supporting older iPad Mini models required minimizing GPU compositing operations and carefully managing memory to reduce the impact of unpredictable garbage collection, improving frame rates and responsiveness within tight hardware constraints.
+
+The editor was integrated into Tynker and Mod Creator, both of which <a href="https://photos.app.goo.gl/KDZMd8qAxy5TeSHx8" target="_blank">reached the top three in their respective App Store categories</a>. Users have created several million Minecraft assets with the editor.
 
 - <a href="https://photos.app.goo.gl/7PtgswT8BT2jcXnR9" target="_blank">Gallery</a>
 - <a href="https://www.tynker.com/minecraft/editor/skin/steve/" target="_blank">Skins - Steve</a>
@@ -494,11 +493,11 @@ The tool was integrated into both the Tynker App and the Mod Creator App (which 
 - **Role:** Full-stack Developer
 - **Technologies:** Python, Appier, HTML, CSS, JavaScript, jQuery, UXF, iOS, Objective-C
 
-MYSWEAR set up a stand at Harrods, one of the world's most renowned department stores in London, where customers could personalize and order custom shoes while viewing their design in real-time on a four-sided holographic pyramid display.
+At Harrods in London, MYSWEAR customers could design and order custom shoes while previewing their designs in real time on a four-sided holographic pyramid.
 
-Developed a new mode for the existing MYSWEAR online customizer, enabling customer browser instances to remotely control the holographic viewer browser instances through real-time communication using WebSockets. Additionally, also developed a Python-based orchestrator that monitored the communication channels and coordinated the holographic display, ensuring the display's browsers operated correctly at any given time.
+I extended MYSWEAR's web-based shoe customizer to remotely control the holographic display through WebSockets. I also developed a Python orchestrator that monitored communication channels and coordinated the browser instances responsible for rendering each side of the pyramid.
 
-Also single-handedly developed a proof-of-concept native iOS application that replicated the shoe customization experience from the MYSWEAR website. This native app was created in record time and successfully used for demo purposes.
+I built a native iOS prototype that replicated the web customization experience for demonstrations.
 
 - <a href="https://photos.app.goo.gl/TCP2sVwqjGtvvhx28" target="_blank">Gallery</a>
 
@@ -506,18 +505,18 @@ Also single-handedly developed a proof-of-concept native iOS application that re
 
 ## 🖥 Tynker - PHP MongoDB ODM
 
-- **TLDR:** Custom MongoDB ODM for a legacy, unstructured PHP codebase
+- **TLDR:** Custom MongoDB object-document mapper for PHP
 - **Start:** 2016
 - **Client:** Tynker
 - **Location:** Mountain View, California · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Technologies:** PHP, MongoDB
 
-I developed a web-based 3D editor for Minecraft Bedrock Edition, enabling users to customize Skins, Blocks, Items, and Mobs. The editor featured texture editing and a block-based coding interface for Mob behaviors, inspired by Tynker's visual programming language, translating user inputs into Minecraft's declarative configuration files.
+I developed a custom object-document mapper (ODM) for Tynker's legacy PHP codebase to standardize how MongoDB documents were mapped to application objects. The existing implementation relied on inconsistent mapping conventions and database-specific workarounds, resulting in considerable code duplication.
 
-One significant challenge was optimizing performance on older iPad Mini models, where low frame rates and sluggish interactions were common. To address this, I minimized GPU compositing operations and implemented strict memory management strategies to mitigate the effects of unpredictable garbage collection. These optimizations ensured smooth performance and maintained optimal frame rates within the device's memory constraints.
+The ODM took a few days to implement and remained in production for years with minimal maintenance. It reduced code duplication and made it easier to share data and business logic across the application.
 
-This tool was integrated into both the Tynker App and Mod Creator App, offering a robust platform for Minecraft customizations. To date, users have created several million assets using the editor.
+In hindsight, the abstraction also made it easier to live with deficiencies in the underlying data model, reducing the incentive to address them directly.
 
 ---
 
@@ -530,9 +529,11 @@ This tool was integrated into both the Tynker App and Mod Creator App, offering 
 - **Role:** Lead Software Engineer
 - **Technologies:** C#, CoreCLR, ASP.NET, Docker, Frontdoor
 
-App Middleware Partners is a section of Microsoft's Windows Dev Center that serves as a directory for Microsoft partners to showcase their middleware solutions.
+App Middleware Partners was a directory within Microsoft's Windows Dev Center where partners could showcase their middleware solutions.
 
-In this project, I managed stakeholder communication, coordinated the design and development, and contributed to core development tasks. The biggest challenge was navigating Microsoft's complex organizational structure to gather the necessary information for integration and deployment. This required overcoming significant bureaucratic obstacles, including extensive outreach through messaging and cold-calling across multiple levels of the organization. Despite these challenges, the project was successfully delivered on time and within budget.
+I coordinated design and development, contributed to the core implementation and managed stakeholder communication. Integration and deployment required working across multiple Microsoft teams to identify technical dependencies and coordinate delivery.
+
+The project was delivered on time and within budget.
 
 - <a href="https://photos.app.goo.gl/T13vtSmmCndfCmUZ7" target="_blank">Gallery</a>
 - <a href="https://web.archive.org/web/20160401014628/https://devcenterpartners.windows.com/" target="_blank">Website</a>
@@ -549,9 +550,9 @@ In this project, I managed stakeholder communication, coordinated the design and
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C, Parse, Bluetooth
 
-Details PAL is an iOS application that connects with a Bluetooth activity tracker placed on a dog's collar, allowing users to monitor their pet's activity over days, weeks, and months. The app also includes nutrition tracking features to help manage the pet's food intake.
+Details PAL was an iOS app that connected to a Bluetooth activity tracker attached to a dog's collar, allowing owners to monitor their pet's physical activity and nutrition.
 
-I developed the application from the ground up, playing a key role in managing communication with the manufacturers of the Bluetooth collars in China. I worked extensively on developing for and testing various prototype versions of the collars, providing feedback on necessary improvements throughout the process.
+I developed the application from scratch and worked directly with the hardware manufacturers in China, integrating and testing successive collar prototypes and providing feedback on hardware improvements.
 
 - <a href="https://photos.app.goo.gl/u9VWTn8S3DpYZgMJ7" target="_blank">Gallery</a>
 - <a href="https://www.kickstarter.com/projects/1792953608/details-pal-a-pet-activity-link-for-every-dog" target="_blank">Kickstarter</a>
@@ -568,9 +569,9 @@ I developed the application from the ground up, playing a key role in managing c
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-"Don't Mess with Texas" is an app that allows users to report litterers to the Texas Department of Transportation's Report a Litterer Program. Users can either manually enter the details or answer questions using voice input on their mobile phone.
+Don't Mess with Texas is an iOS app that allows users to report littering to the Texas Department of Transportation through manual entry or voice input.
 
-I fixed numerous bugs across the app and implemented new features. The project was challenging due to the messy and disorganized existing codebase.
+I fixed bugs and developed new features for the existing application.
 
 - <a href="https://photos.app.goo.gl/DoLcczf7SZpYcroK9" target="_blank">Gallery</a>
 - <a href="https://www.dontmesswithtexas.org/" target="_blank">Website</a>
@@ -579,7 +580,7 @@ I fixed numerous bugs across the app and implemented new features. The project w
 
 ## ⚡ <a href="https://photos.app.goo.gl/nxxb3rzMBLug6Fg27" target="_blank">Energi Coach</a>
 
-- **TLDR:** iOS Work-Life Balance App
+- **TLDR:** Work-life balance app for iPhone and Apple Watch
 - **Start:** 2015
 - **Client:** Rocksauce Studios (through Toptal)
 - **Location:** Austin, Texas · Remote 🌍
@@ -587,9 +588,9 @@ I fixed numerous bugs across the app and implemented new features. The project w
 - **Platforms:** iOS (iPhone + Apple Watch)
 - **Technologies:** iOS, Objective-C, WatchKit
 
-Energi is an app designed to help improve work-life balance by suggesting and scheduling various types of breaks on the user's calendar.
+Energi Coach was an iOS and Apple Watch app that suggested and scheduled breaks throughout the user's workday.
 
-I focused on fixing complex bugs in the existing codebase for both the iPhone and Apple Watch versions of the app.
+I resolved bugs across both applications, working with Objective-C and WatchKit.
 
 - <a href="https://photos.app.goo.gl/nxxb3rzMBLug6Fg27" target="_blank">Gallery</a>
 
@@ -597,16 +598,16 @@ I focused on fixing complex bugs in the existing codebase for both the iPhone an
 
 ## 👟 <a href="https://photos.app.goo.gl/8gPa9phk2cwfVtH87" target="_blank">MYSWEAR - Online Store</a>
 
-- **TLDR:** Online Fashion Store with Shoe Customizer
+- **TLDR:** Custom footwear e-commerce platform for SWEAR
 - **Start:** 2015
 - **Client:** RIPE Productions (through Hive Solutions)
 - **Location:** Porto, Portugal · Remote 🌍
 - **Role:** Lead Software Engineer
 - **Technologies:** Python, MongoDB, Appier, HTML, CSS, JavaScript, jQuery, UXF, Farfetch API
 
-MYSWEAR is an online store where customers can design and purchase custom shoes from the SWEAR fashion brand.
+MYSWEAR was an e-commerce platform that allowed customers to design and purchase personalized footwear from the SWEAR fashion brand.
 
-The website was developed based on pre-existing design specifications. I developed core features and coordinated the work of other developers, including task assignment, reviewing pull requests, and refactoring code prior to merging.
+I implemented core features based on existing design specifications and coordinated the development team, assigning tasks, reviewing pull requests and refactoring code before integration.
 
 - <a href="https://photos.app.goo.gl/8gPa9phk2cwfVtH87" target="_blank">Gallery</a>
 
@@ -621,9 +622,9 @@ The website was developed based on pre-existing design specifications. I develop
 - **Role:** Bug fixing
 - **Technologies:** iOS, Objective-C
 
-SpeakWrite is an application that allows users to record audio and have it transcribed into text by human transcribers within a short period.
+SpeakWrite is an iOS app that allows users to record audio and submit it for transcription by professional human transcribers.
 
-I resolved numerous critical bugs across various parts of the app, which was particularly challenging due to the messy and disorganized existing codebase.
+I resolved critical bugs across multiple components of the application.
 
 - <a href="https://photos.app.goo.gl/53FXNdxeBmqoqXzs7" target="_blank">Gallery</a>
 
@@ -631,7 +632,7 @@ I resolved numerous critical bugs across various parts of the app, which was par
 
 ## 🗣 <a href="https://photos.app.goo.gl/VJkCBsdmQzt4ihMS7" target="_blank">TALKiT</a>
 
-- **TLDR:** iOS Social Network for Sharing Experiences
+- **TLDR:** iOS social network for sharing voice messages
 - **Start:** 2015
 - **Client:** Rocksauce Studios (through Toptal)
 - **Location:** Austin, Texas · Remote 🌍
@@ -639,7 +640,9 @@ I resolved numerous critical bugs across various parts of the app, which was par
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-TALKiT is a social media platform that offers an alternative to texting, allowing users to share their experiences by recording and sharing their voice instead of typing.
+TALKiT was an iOS social networking app that allowed users to record and share voice messages with groups of friends.
+
+I fixed bugs in the existing Objective-C application.
 
 - <a href="https://photos.app.goo.gl/VJkCBsdmQzt4ihMS7" target="_blank">Gallery</a>
 - <a href="https://web.archive.org/web/20180326180938/http://www.gettalkit.com/" target="_blank">Website</a>
@@ -648,7 +651,7 @@ TALKiT is a social media platform that offers an alternative to texting, allowin
 
 ## 🥃 <a href="https://photos.app.goo.gl/vE4CAiCtnQHrp1PX6" target="_blank">TopShelf</a>
 
-- **TLDR:** iOS Alcohol Delivery App
+- **TLDR:** On-demand alcohol delivery app with payment and fleet management integration
 - **Start:** 2015
 - **Client:** Rocksauce Studios (through Toptal)
 - **Location:** Austin, Texas · Remote 🌍
@@ -656,9 +659,9 @@ TALKiT is a social media platform that offers an alternative to texting, allowin
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C, Parse, JavaScript, Stripe, Apple Pay
 
-TopShelf is an app that allows users to order alcoholic beverages directly from their phone and have them delivered to their doorstep.
+TopShelf was an on-demand alcohol delivery service in Austin, Texas, allowing customers to place orders through an iPhone app.
 
-I developed the iOS application and backend logic from the ground up, including integration with a third-party fleet management service to coordinate deliveries efficiently.
+I developed the iOS application and backend from scratch, integrating Stripe and Apple Pay for payments and a third-party fleet management service for delivery coordination.
 
 - <a href="https://photos.app.goo.gl/vE4CAiCtnQHrp1PX6" target="_blank">Gallery</a>
 
@@ -674,9 +677,9 @@ I developed the iOS application and backend logic from the ground up, including 
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-Us Likey is a social network where users can share their favorite products, places, brands, foods, and more.
+US Likey is an iOS social networking app where users can share their favorite products, places, brands and foods.
 
-I fixed numerous bugs and implemented new features across the app. The project was particularly challenging due to the disorganized and messy existing codebase.
+I fixed bugs and implemented new features across the application.
 
 - <a href="https://photos.app.goo.gl/349FvG9KzJAxKMGC9" target="_blank">Gallery</a>
 - <a href="https://web.archive.org/web/20160527230029/http://www.uslikey.com/" target="_blank">Website</a>
@@ -694,9 +697,9 @@ I fixed numerous bugs and implemented new features across the app. The project w
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-WIN Atlas is a career guidance app that helps users explore career options by taking various quizzes and providing detailed information about different jobs.
+WIN Atlas was an iOS career guidance app that used quizzes to help users identify careers matching their interests and explore different occupations.
 
-I developed the client-side of the app and integrated it with the server-side, which was implemented by in-house developers.
+I developed the native iOS application in Objective-C and integrated it with the backend built by the client's in-house development team.
 
 - <a href="https://photos.app.goo.gl/BYUjLrayGR9cRUdDA" target="_blank">Gallery</a>
 
@@ -711,9 +714,9 @@ I developed the client-side of the app and integrated it with the server-side, w
 - **Role:** Mobile Developer
 - **Technologies:** iOS, Objective-C, MapMyFitness SDK
 
-LIVE FIT is a sports tracking app for the Academy Sports + Outdoors retail chain. It integrates with the MapMyFitness (MMF) SDK to store and retrieve activity data from the MMF service.
+LIVE FIT is an iOS sports tracking app for Academy Sports + Outdoors, integrated with the MapMyFitness SDK to store and retrieve activity data.
 
-During development, I encountered numerous bugs within the MMF SDK that blocked progress. With MMF's permission, I fully refactored sections of the SDK to meet the project's deadlines. MMF appreciated the quality and speed of my work, later inviting me to contribute to feature development in the official MapMyFitness app.
+During development, I encountered several blocking issues in the SDK. With MapMyFitness's permission, I refactored the affected components to meet the project's deadlines. This led to an invitation to develop features for the official MapMyFitness app.
 
 - <a href="https://photos.app.goo.gl/AMMpRdPWMU98D7mW7" target="_blank">Gallery</a>
 
@@ -729,9 +732,9 @@ During development, I encountered numerous bugs within the MMF SDK that blocked 
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-Active Heroes is a charity that supports Veterans, Active Duty Military, and their families. The Active Heroes app allows users to track workouts and share them to help raise funds for the foundation's initiatives.
+Active Heroes is a charity supporting veterans, active-duty military personnel and their families. Its iOS app allowed users to track and share workouts to raise funds for the organization's initiatives.
 
-I fixed numerous critical and non-critical bugs in the existing app. The project was challenging due to the messy and disorganized codebase.
+I was brought in to resolve critical bugs and improve the stability of the existing application.
 
 - <a href="https://photos.app.goo.gl/JkBgK1bbqhm2b1nb6" target="_blank">Gallery</a>
 - <a href="http://activeheroes.org" target="_blank">Website</a>
@@ -748,9 +751,9 @@ I fixed numerous critical and non-critical bugs in the existing app. The project
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C, Parse
 
-Furtile is a social network designed for pet owners and breeders to connect and help pets find their ideal mates.
+Furtile was a social network connecting pet owners and breeders to find suitable breeding partners for their pets.
 
-I developed the entire application, both the iOS app and the backend, from the ground up. The project was completed in record time and successfully released on the App Store.
+I developed both the native iOS application and its backend from scratch, taking the product through to its App Store release.
 
 - <a href="https://photos.app.goo.gl/Ebwb13vPBHovrK1X9" target="_blank">Gallery</a>
 
@@ -758,15 +761,15 @@ I developed the entire application, both the iOS app and the backend, from the g
 
 ## 📚 <a href="https://photos.app.goo.gl/XB4Ret1XBSLiWAoe6" target="_blank">Knod</a>
 
-- **TLDR:** iOS Media Reviews Social Network - Books, Movies, Games, etc.
+- **TLDR:** iOS Social Network for Media Discovery and Recommendations
 - **Start:** 2014
 - **Client:** Rocksauce Studios (through Toptal)
 - **Location:** Austin, Texas · Remote 🌍
 - **Technologies:** Objective-C
 
-Knod is a media discovery social network where users can rate movies, books, songs, games, and more, receiving personalized recommendations based on their ratings and social connections.
+Knod was a social network that recommended movies, books, music and games based on users’ ratings and social connections.
 
-I contributed to the initial development of the project, creating core features for the iOS app. After being reassigned to a more urgent project, I later returned to assist with additional feature development and bug fixes.
+I built core features of the original iOS app in Objective-C and later returned to add features and fix bugs.
 
 - <a href="https://photos.app.goo.gl/XB4Ret1XBSLiWAoe6" target="_blank">Gallery</a>
 
@@ -781,9 +784,9 @@ I contributed to the initial development of the project, creating core features 
 - **Role:** Mobile Developer
 - **Technologies:** iOS, Objective-C
 
-MapMyFitness, one of the first activity tracking applications, was later acquired by Under Armour.
+MapMyFitness was an early fitness tracking platform acquired by Under Armour.
 
-I implemented the Challenges feature, as well as the Weight and Sleep sections of the 24/7 tracking feature for the widely popular MapMyFitness app. Due to the app's enormous codebase, it was challenging to navigate and work efficiently, but the features were fully implemented and delivered on schedule.
+Following my work on the MapMyFitness SDK for Academy Sports, I was invited to contribute to the official iOS app, where I implemented the Challenges feature and the Weight and Sleep sections of its 24/7 activity tracking system.
 
 - <a href="https://photos.app.goo.gl/yV5rQH6QvrL3yQh69" target="_blank">Gallery</a>
 
@@ -798,9 +801,9 @@ I implemented the Challenges feature, as well as the Weight and Sleep sections o
 - **Role:** Bug fixing
 - **Technologies:** iOS, Objective-C
 
-Project Capture is an app that allows users to report UFO sightings.
+Project Capture was an iOS app for reporting and mapping UFO sightings, including the direction and elevation of observed lights.
 
-Although the app was originally developed by someone else, I contributed by fixing numerous bugs throughout the app.
+I fixed bugs across the existing Objective-C codebase.
 
 - <a href="https://photos.app.goo.gl/zdBc2yVP85U8dVNUA" target="_blank">Gallery</a>
 
@@ -816,9 +819,9 @@ Although the app was originally developed by someone else, I contributed by fixi
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C, Parse
 
-Randid is a social networking app for iOS where users send a picture and receive a random one in return from other users.
+Randid was an iOS photo-sharing app where users sent a photo and received a random one from another user in return.
 
-I was brought into the project to help steer it back on track, ultimately developing part of the client-side and most of the server-side for the app's first version.
+I developed most of the backend using Parse and part of the native iOS app in Objective-C for the initial release.
 
 - <a href="https://photos.app.goo.gl/33wt6ewUqtBV1mwB7" target="_blank">Gallery</a>
 
@@ -833,9 +836,9 @@ I was brought into the project to help steer it back on track, ultimately develo
 - **Role:** Bug fixing
 - **Technologies:** iOS, Objective-C
 
-ValetTab is an app that streamlines the valet parking experience at participating locations. It allows users to check in, notify the valet when they are ready to check out, and pay for parking directly from their phone. The companion app, ValetStand, helps valet staff manage parked cars, checkout requests, and payments.
+ValetTab is an iOS app that allows customers to check in, request their vehicle and pay for valet parking from their phone. Its companion app, ValetStand, allows staff to manage parked vehicles, retrieval requests and payments.
 
-I fixed numerous bugs and implemented new features, primarily related to the payment process. The project was particularly challenging due to the disorganized and messy existing codebase.
+I fixed bugs and developed new features, primarily related to payment processing.
 
 - <a href="https://photos.app.goo.gl/mf692orHUWtw1RHp7" target="_blank">Gallery</a>
 
@@ -853,7 +856,7 @@ I fixed numerous bugs and implemented new features, primarily related to the pay
 
 WeGo is a fitness tracking app designed to interface with multiple low-budget hardware activity trackers.
 
-I developed the iOS application from start to finish in record time, overcoming numerous unexpected challenges. The project required integrating five different wearable devices from various manufacturers via Bluetooth and Audio Jack. The implementation was fully successful, with any remaining limitations attributed to third-party dependencies beyond our control.
+I developed the iOS application and integrated five wearable devices from different manufacturers using Bluetooth and the audio jack.
 
 - <a href="https://photos.app.goo.gl/S4mAy24CX2pggMEj8" target="_blank">Gallery</a>
 
@@ -868,9 +871,9 @@ I developed the iOS application from start to finish in record time, overcoming 
 - **Role:** Full-stack Developer
 - **Technologies:** Python, Flask, Quorum, MongoDB, HTML, CSS, JavaScript, jQuery, UXF
 
-China Pro Tools is a market analytics solution that provides decision-support statistics related to exports to China.
+China Pro Tools was a market analytics platform that helped businesses evaluate export opportunities in China.
 
-I developed the entire application based on pre-existing specifications and delivered it precisely on schedule.
+I developed the entire application from the client's specifications, using Python, Flask and MongoDB for the backend and JavaScript for the frontend.
 
 - <a href="https://photos.app.goo.gl/16xmzjMpPP9pP7Z88" target="_blank">Gallery</a>
 
@@ -878,7 +881,7 @@ I developed the entire application based on pre-existing specifications and deli
 
 ## ⏰ <a href="https://photos.app.goo.gl/EaASm71wXHKvfNY47" target="_blank">Clockadoodle</a>
 
-- **TLDR:** iOS Alarm Clock with Youtube Video Alarms
+- **TLDR:** iOS Alarm Clock with YouTube Video Alarms
 - **Start:** 2013
 - **Client:** Rocksauce Studios (through Toptal)
 - **Location:** Austin, Texas · Remote 🌍
@@ -886,9 +889,9 @@ I developed the entire application based on pre-existing specifications and deli
 - **Platforms:** iPhone (iOS)
 - **Technologies:** iOS, Objective-C
 
-Clockadoodle was an iOS alarm clock app featuring advanced options, such as YouTube video alarms.
+Clockadoodle was an iOS alarm clock app that allowed users to wake up to YouTube videos of their choice.
 
-I developed most of the application, but it remained incomplete as I was reassigned to a higher-priority project.
+I developed most of the application in Objective-C before moving on to another project.
 
 - <a href="https://photos.app.goo.gl/EaASm71wXHKvfNY47" target="_blank">Gallery</a>
 - <a href="https://www.facebook.com/clockadoodleapp" target="_blank">Facebook</a>
@@ -897,17 +900,17 @@ I developed most of the application, but it remained incomplete as I was reassig
 
 ## 🏛 <a href="https://photos.app.goo.gl/RGoL3s92XLfNqsVa9" target="_blank">Discover Your City</a>
 
-- **TLDR:** Travelling App for Architecture Enthusiasts
+- **TLDR:** iOS Travel Guide for Architecture Enthusiasts
 - **Start:** 2013
 - **Client:** Discover Your City (through Toptal)
 - **Location:** New York · Remote 🌍
-- **Role:** Mobile Developer
+- **Role:** Full-stack Developer
 - **Platforms:** iOS (iPhone)
 - **Technologies:** Python, Flask, MongoDB, Objective-C, iOS, Heroku, AWS
 
-Discover Your City is a travel app for architecture enthusiasts, offering guided tours of buildings featuring various styles and designs.
+Discover Your City was an iOS travel app offering guided architectural tours of cities.
 
-I developed the entire application, from start to finish, based on pre-existing design specifications. The project also included a server-side back office for managing the app's content.
+I developed the entire application from supplied designs, including the native iOS client in Objective-C, a Python/Flask backend with MongoDB, and a web-based administration interface for managing content.
 
 - <a href="https://photos.app.goo.gl/RGoL3s92XLfNqsVa9" target="_blank">Gallery</a>
 
@@ -923,9 +926,9 @@ I developed the entire application, from start to finish, based on pre-existing 
 - **Platforms:** Web
 - **Technologies:** Python, Netius, Appier, MongoDB, Quorum, HTML, CSS, jQuery, UXF
 
-Rocklobby is a music social network connecting artists, venues, and fans. Users can follow artists, venues, and fans, buy tickets for shows, review them, book venues for gigs, chat with others, and access various other features. This project was a reboot of a previous mobile Rocklobby app I had created for the same client, with a bigger and more ambitious vision.
+Following the iOS app, I developed a web-based version of Rocklobby that expanded the platform to include ticket sales, concert reviews, venue bookings and real-time messaging.
 
-I developed the entire application from top to bottom while also managing the project. This involved coordinating with the designer and handling all communication with the client.
+I was responsible for the entire frontend and backend implementation, project management, coordination with the designer and direct communication with the client.
 
 - <a href="https://photos.app.goo.gl/paiggJ6dEvdKeBwk7" target="_blank">Gallery</a>
 - <a href="https://web.archive.org/web/20161017041055/http://www.rocklobby.com/" target="_blank">Website</a>
@@ -942,9 +945,9 @@ I developed the entire application from top to bottom while also managing the pr
 - **Platforms:** iOS (iPhone)
 - **Technologies:** iOS, Objective-C
 
-Rocklobby was a music social network for artists, venues, and fans.
+Rocklobby was a music social network connecting artists, venues and fans.
 
-I developed the client-side iOS app, collaborating with an existing developer working on the server-side. Although the app had an existing codebase, I had to rebuild it from scratch due to its poor condition. The application was successfully delivered on schedule and within the estimated budget.
+I rebuilt the iOS application from scratch, working alongside the backend developer, and delivered it on schedule and within budget.
 
 - <a href="https://photos.app.goo.gl/8c4fpByixacvbZvAA" target="_blank">Gallery</a>
 
@@ -962,7 +965,7 @@ I developed the client-side iOS app, collaborating with an existing developer wo
 
 Fresh Deck Poker was an online multiplayer poker game with real cash prizes.
 
-I developed several features for the game's administration backoffice, including account management, game and table management, monetization, and odds assignment. Some requests exceeded Django's native capabilities, requiring advanced solutions like heavy-duty hacks and monkey-patching to implement the necessary features.
+I developed administrative tools for managing player accounts, games, poker tables, monetization and odds assignment. Several requirements exceeded the capabilities of Django's built-in admin interface, requiring custom extensions and runtime modifications.
 
 - <a href="https://photos.app.goo.gl/FoLw9hqAmi8UUrQw9" target="_blank">Gallery</a>
 - <a href="https://web.archive.org/web/20200724094354/http://freshdeckpoker.com/" target="_blank">Website</a>
@@ -980,22 +983,22 @@ I developed several features for the game's administration backoffice, including
 
 This project was a B2B portal for managing communications and transactions for the PARFOIS handbags and fashion accessories brand.
 
-Initially contracted as a consultant to help the development team adopt the required technologies, but ultimately led the entire development team to complete the project within a tight schedule and an underestimated budget. To achieve this, I identified and exploited every possible shortcut to ensure the project was delivered on time.
+I joined as a technical consultant and subsequently led the development team, delivering the portal under tight time and budget constraints.
 
 ---
 
 ## 💰 <a href="https://photos.app.goo.gl/nqtk5jtiGQ56GjCm8" target="_blank">Bargania</a>
 
-- **TLDR:** Deal-a-Day Aggregation Service
+- **TLDR:** Daily deals aggregator
 - **Start:** 2011
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Role:** Backend Developer, Marketing copywriter
 - **Technologies:** Python, Colony Framework, HTML, CSS, JavaScript, jQuery, UXF
 
-Bargania was a Deal-a-Day aggregation platform, similar to Groupon, where users could browse the latest deals from major providers, sort them based on preferences, and receive personalized newsletters with offers tailored to their profiles.
+Bargania aggregated daily deals from multiple providers, allowing users to browse offers by preference and receive personalized email newsletters.
 
-I developed the core features of the platform and handled copywriting and translation for the website and all associated media, including advertising materials.
+I developed the platform's core features and wrote and translated copy for the website and advertising campaigns.
 
 - <a href="https://photos.app.goo.gl/nqtk5jtiGQ56GjCm8" target="_blank">Gallery</a>
 
@@ -1003,16 +1006,16 @@ I developed the core features of the platform and handled copywriting and transl
 
 ## 🍽 <a href="https://photos.app.goo.gl/WGcN6Uyiktbc9LHFA" target="_blank">A La Carte</a>
 
-- **TLDR:** Restaurant Search Engine
+- **TLDR:** Restaurant search by dish, price and location
 - **Start:** 2010
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Role:** Backend Developer
 - **Technologies:** Python, HTML, XML, MySQL
 
-A La Carte was a restaurant search engine that allowed users to search for restaurants offering specific dishes, within a certain price range, near their location.
+A La Carte was a restaurant search engine that allowed users to find specific dishes by price and proximity.
 
-I designed and developed the ETL components for the food indexing and search system, and created software to retrieve information from a wide array of heterogeneous data sources.
+I designed and implemented a Python ETL pipeline to collect and normalize menu data from multiple sources for indexing and search.
 
 - <a href="https://photos.app.goo.gl/WGcN6Uyiktbc9LHFA" target="_blank">Gallery</a>
 
@@ -1020,15 +1023,15 @@ I designed and developed the ETL components for the food indexing and search sys
 
 ## 🎮 <a href="https://photos.app.goo.gl/q2zvsL82jeqiKAPV7" target="_blank">Mariachi</a>
 
-- **TLDR:** Cross-Platform Shoot'em Up Game
+- **TLDR:** Cross-platform mobile shoot-'em-up
 - **Start:** 2010
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Technologies:** C++, Objective-C, OpenGL ES
 
-Mariachi was a cross-platform shoot-'em-up game designed for mobile platforms.
+Mariachi was a cross-platform mobile shoot-'em-up built with C++, Objective-C and OpenGL ES.
 
-I developed and implemented the game's core logic, 3D model import feature, and physics engine.
+I implemented the core game logic, 3D model importer and physics engine.
 
 - <a href="https://photos.app.goo.gl/q2zvsL82jeqiKAPV7" target="_blank">Gallery</a>
 
@@ -1036,16 +1039,16 @@ I developed and implemented the game's core logic, 3D model import feature, and 
 
 ## 🤖 <a href="https://photos.app.goo.gl/uuMTMyFEtspu8NBY7" target="_blank">Panzerini</a>
 
-- **TLDR:** Battlebots-like Game
+- **TLDR:** Browser-based programming competition for autonomous bots
 - **Start:** 2010
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Role:** Backend Developer
 - **Technologies:** Python, Colony Framework, HTML, CSS, JavaScript, jQuery, UXF
 
-Panzerini was a Battlebots-style game built using Hive Solutions' Colony Framework, created for the 2010 Sapo Codebits 48-hour programming competition. Developers could write AI for their bots (as Colony plugins) and deploy them in the Panzerini arena, which ran directly in a web browser without requiring any extensions.
+We built Panzerini in 48 hours for the 2010 SAPO Codebits programming competition. Developers could program autonomous bots as Colony Framework plugins and deploy them to compete in a browser-based battle arena.
 
-I developed core features of the game and created the artificial intelligence for sample bots used in the arena.
+I implemented core game features and wrote the AI for the sample bots that participants could compete against.
 
 - <a href="https://photos.app.goo.gl/uuMTMyFEtspu8NBY7" target="_blank">Gallery</a>
 
@@ -1053,15 +1056,15 @@ I developed core features of the game and created the artificial intelligence fo
 
 ## 🏫 <a href="https://photos.google.com/share/AF1QipMwLYokunkp_Vzdhb_thq7P_ACDArJBrS1-Vfs6y3uejob-RZgj4DKVCBdCJPFbDQ?key=cGFoN0ZQQk81ZDFmQnZYbWlHOWl5Q3NucDNUWHpR" target="_blank">Schoooools</a>
 
-- **TLDR:** Social Network for Schools
+- **TLDR:** Social learning platform for schools
 - **Start:** 2010
 - **Client:** Schoooools (through Hive Solutions)
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Technologies:** PhoneGap, Objective-C, HTML, JavaScript, CSS, Ruby on Rails
 
-Schoooools is a platform that provides personal and social learning spaces, fostering collaboration between learners, parents, and teachers. It allows all schoolwork to be stored digitally, enabling parents to follow their children's progress, organize their work, and preserve it for future reference, sharing, or family viewing.
+Schoooools was a social learning platform connecting students, parents and teachers. Students could store and share schoolwork digitally, while parents could follow their children's progress.
 
-I developed core features such as action tracking, analytics, and classroom management tools. Additionally, I created a cross-platform mobile application for the service using PhoneGap.
+I developed activity tracking, analytics and classroom management tools, and built a cross-platform mobile application using PhoneGap.
 
 - <a href="https://photos.google.com/share/AF1QipMwLYokunkp_Vzdhb_thq7P_ACDArJBrS1-Vfs6y3uejob-RZgj4DKVCBdCJPFbDQ?key=cGFoN0ZQQk81ZDFmQnZYbWlHOWl5Q3NucDNUWHpR" target="_blank">Gallery</a>
 
@@ -1069,15 +1072,15 @@ I developed core features such as action tracking, analytics, and classroom mana
 
 ## 🧾 <a href="https://photos.app.goo.gl/PNSdpTtKAb8t4bkr5" target="_blank">Take the Bill</a>
 
-- **TLDR:** SaaS Invoicing Solution
+- **TLDR:** Cloud-based invoicing application
 - **Start:** 2010
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Technologies:** Python, Colony Framework, HTML, CSS, JavaScript, UXF
 
-Take the Bill is an online invoicing solution initially intended as a public service but ultimately deployed in private clouds, including as the billing app for Hive Solutions.
+Take the Bill was a cloud-based invoicing application originally designed as a public SaaS product. It was ultimately deployed in private cloud environments, including at Hive Solutions, where we used it for our own invoicing.
 
-I developed key backend and frontend features for the application.
+I developed core frontend and backend features using Python, the Colony Framework and JavaScript.
 
 - <a href="https://photos.app.goo.gl/PNSdpTtKAb8t4bkr5" target="_blank">Gallery</a>
 
@@ -1085,15 +1088,15 @@ I developed key backend and frontend features for the application.
 
 ## 🔌 <a href="https://photos.app.goo.gl/g5w3nPii7GgV5AeA6" target="_blank">Colony Framework</a>
 
-- **TLDR:** Modularity Container Framework
+- **TLDR:** Plugin-based Python application framework
 - **Start:** 2008
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Technologies:** Python, JavaScript
 
-Colony is a modularity container that allows plugins to be deployed, loaded, and unloaded in real-time without restarting the container.
+Colony is a Python application framework developed at Hive Solutions, built around a plugin architecture that allows components to be deployed, loaded and unloaded at runtime without restarting the application.
 
-I developed core technology for the framework, authored technical documentation, and contributed to marketing efforts by designing storylines for videos and comic books, as well as handling various copywriting tasks.
+I contributed to the framework's core implementation and plugin system, wrote technical documentation and developed storylines for promotional videos and comic books.
 
 - <a href="https://photos.app.goo.gl/g5w3nPii7GgV5AeA6" target="_blank">Gallery</a>
 
@@ -1101,13 +1104,15 @@ I developed core technology for the framework, authored technical documentation,
 
 ## 🛍 <a href="https://photos.app.goo.gl/9qeFGMfqXWxdYXLXA" target="_blank">Frontdoor</a>
 
-- **TLDR:** SaaS ERP Solution
+- **TLDR:** Cloud-based retail point-of-sale system
 - **Start:** 2008
 - **Client:** Hive Solutions
 - **Location:** Porto, Portugal · Onsite 🏢
 - **Technologies:** Python, Colony Framework, HTML, CSS, JavaScript, jQuery, UXF
 
-Developed back-end logic for online Point-of-Sale SaaS product using Python with the Colony Framework and its respective MVC stack. Also developed front-end for same system through extensive usage of JavaScript and jQuery to create a productive user experience.
+Frontdoor was Hive Solutions' first product, a cloud-based retail point-of-sale system combining checkout, invoicing, inventory management and reporting.
+
+I developed both the frontend and backend, using Python and our in-house Colony Framework's MVC stack on the server side, and JavaScript and jQuery on the client side.
 
 - <a href="https://photos.app.goo.gl/9qeFGMfqXWxdYXLXA" target="_blank">Gallery</a>
 
@@ -1121,29 +1126,25 @@ Developed back-end logic for online Point-of-Sale SaaS product using Python with
 - **Location:** Porto, Portugal · Remote 🌍
 - **Technologies:** C#, ASP.NET, SQL Server
 
-Collaborated in an academic-enterprise partnership to deliver a functional knowledge management system for the organization's helpdesk support team.
+As part of a partnership between FEUP and Modelo Continente Hipermercados, our 11-person team developed and deployed a knowledge management system for the company's helpdesk.
 
-As part of a unique 11-person team selected for diverse personalities and skills, I assumed the role of "Coach," acting as a bridge between management and the development team. This role provided valuable insights into management, team dynamics, and workflow optimization, and taught me to utilize different motivation strategies to suit various personality types.
-
-The final product was successfully completed and deployed at the partner enterprise's facilities.
+I served as the team's coach, coordinating communication between management and developers and helping organize the team's workflow.
 
 ---
 
 ## 🥋 <a href="https://sourceforge.net/projects/nihonaid/" target="_blank">Nihonaid</a>
 
-- **TLDR:** Japanese Language Learning Assistant
+- **TLDR:** Neural network-based spaced repetition for learning kanji
 - **Start:** 2006
 - **Client:** Me
 - **Location:** Porto, Portugal
 - **Technologies:** C#, SQL Server
 
-Nihonaid is a tool I developed to assist with learning Japanese, specifically for memorizing the Kanji character set.
+In 2006, I developed Nihonaid, a Japanese language learning application that used a neural network to personalize spaced repetition for kanji memorization.
 
-The app presented each character in order of complexity, prompting the user for its meaning. After revealing the correct meaning, the user would rate how well they remembered it. This feedback was processed by a Neural Network, which tracked the user's knowledge of each character and determined the optimal time to reintroduce it for review.
+The application introduced characters in order of complexity and asked users to rate how well they recalled each one. The neural network used this feedback to predict when a character was likely to be forgotten and schedule its next review accordingly.
 
-The system focused on characters the user either didn't know or was predicted to have forgotten. For example, if a user didn't recognize a character, the app would present it again in the next session. If the user remembered it, the app would space out the reviews progressively, showing it again in two days, then a week, and so on.
-
-With this system, daily sessions ensured the user retained previously learned characters, as the app adapted to their individual learning and forgetting curve.
+Unfamiliar characters reappeared in subsequent sessions, while successfully recalled characters were reviewed at progressively longer intervals.
 
 - <a href="https://sourceforge.net/projects/nihonaid/" target="_blank">Sourceforge project</a>
 
@@ -1158,9 +1159,7 @@ With this system, daily sessions ensured the user retained previously learned ch
 - **Role:** Full-stack Developer
 - **Technologies:** Joomla, PHP, MySQL
 
-Created a website for the Clube de Karate da Maia, a local karate club where I trained for many years. The website was implemented using the Joomla framework, leveraging PHP as the scripting language and a MySQL database for data management.
-
-Through this project, I gained experience in customizing the Mambo/Joomla Content Management System to provide essential functionalities for a community-oriented website.
+I built a website for Clube de Karate da Maia, a local karate club where I trained for many years, using a customized installation of Joomla with PHP and MySQL.
 
 ---
 
@@ -1172,9 +1171,7 @@ Through this project, I gained experience in customizing the Mambo/Joomla Conten
 - **Location:** Porto, Portugal
 - **Technologies:** Java
 
-NeuralJ was an open-source software project I created to provide an efficient and user-friendly Neural Network library for Java.
-
-Through this project, I deepened my understanding of Neural Networks and Genetic Algorithms, while also honing my skills in Java programming and software architecture.
+In 2005, I developed NeuralJ, a basic open-source neural network library for Java, as a hobby project driven by my interest in neural networks. I published it on SourceForge.
 
 - <a href="https://sourceforge.net/projects/neuralj/" target="_blank">SourceForge project</a>
 
@@ -1182,13 +1179,13 @@ Through this project, I deepened my understanding of Neural Networks and Genetic
 
 ## 🛶 <a href="https://www.clubedopaiva.com/" target="_blank">Clube do Paiva</a>
 
-- **TLDR:** Extreme Sports Company Website
+- **TLDR:** Adventure Sports Company Website
 - **Start:** 2004
 - **Client:** Clube do Paiva
 - **Location:** Arouca, Portugal · Remote 🌍
 - **Technologies:** PHP, MySQL
 
-Handled entire backend production of a website, web application and database programming. Solution was provided in the form of a web application implemented in the PHP scripting language, interfacing with a MySQL database.
+I developed the entire backend for Clube do Paiva, a Portuguese adventure sports company, using PHP and MySQL.
 
 - <a href="https://www.clubedopaiva.com/" target="_blank">Website</a>
 
@@ -1196,14 +1193,14 @@ Handled entire backend production of a website, web application and database pro
 
 ## 🌔 <a href="https://www.esa.int/Education/European_Student_Moon_Orbiter" target="_blank">European Student Moon Orbiter</a>
 
-- **TLDR:** European Space Agency Student Sattellite Project
+- **TLDR:** European Space Agency Student Satellite Project
 - **Start:** 2004
 - **Client:** European Space Agency (through FEUP)
 - **Location:** Porto, Portugal · Remote 🌍
 
-I served as the Coordinator of the Software subteam within the On Board Data Handler team for the European Student Moon Orbiter project, part of the European Space Agency's SSETI (Student Space Exploration & Technology Initiative) program, which aimed to deploy a satellite into lunar orbit.
+The European Student Moon Orbiter (ESMO) was a European Space Agency initiative to design and launch a student-built satellite into lunar orbit as part of the Student Space Exploration & Technology Initiative (SSETI).
 
-One of the key lessons I took away from this experience was the immense value of effective teamwork.
+I coordinated the software subteam responsible for the spacecraft's onboard data handling system.
 
 - <a href="https://www.esa.int/Education/European_Student_Moon_Orbiter" target="_blank">ESMO Project</a>
 
@@ -1217,7 +1214,7 @@ One of the key lessons I took away from this experience was the immense value of
 - **Location:** Porto, Portugal
 - **Technologies:** AMOS Basic
 
-Computer Capers was a video game I developed at 12 years old and submitted to a monthly competition in Amiga Format magazine. Although the plot was simplistic and cringe, and the mechanics basic, I was proud of my accomplishment, especially given my age and having no internet access of any kind at the time. The game featured a tile-based world where players interacted with characters searching for specific items. By finding and trading these items, players advanced the storyline. I was particularly encouraged by the positive feedback I received from the magazine's contest reviewer.
+At 12, I developed a tile-based adventure game in AMOS Basic for the Commodore Amiga. Players progressed through the story by finding and trading items with characters. I submitted it to Amiga Format's monthly competition, where it received a positive review.
 
 - <a href="https://photos.app.goo.gl/fk1GEomK621wdJ7s6" target="_blank">Gallery</a>
 - <a href="https://photos.app.goo.gl/uMKFMcYurDnpCged8" target="_blank">Demo Video</a>

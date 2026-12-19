@@ -19,10 +19,8 @@ links:
     url: https://photos.app.goo.gl/dATH9AZGA5G8Zb2K6
 ---
 
-The Live Class platform enabled educators to conduct interactive coding lessons, seamlessly integrating with Tynker's Block IDE and course content, allowing teachers to switch smoothly between live instruction and coding exercises.
+Live Classes integrated video conferencing with Tynker's Block IDE and course content, allowing teachers to alternate between live instruction and hands-on coding exercises within the same environment.
 
-The platform was created to support a new product offering that bundled small course packages with scheduled lessons, where students could receive real-time help from a teacher.
+The platform supported a new offering that bundled course packages with scheduled lessons, giving students access to real-time guidance from teachers.
 
-My role involved quickly defining the requirements, architecting the solution, and implementing both the backend and frontend in a short time frame.
-
-The platform was deployed on schedule with only minor issues, mostly related to the video conferencing integration and a few cases of user error, rather than system bugs.
+I defined the requirements, designed the architecture and implemented both the frontend and backend, delivering the platform on a tight schedule.

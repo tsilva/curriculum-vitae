@@ -20,6 +20,8 @@ links:
     url: https://web.archive.org/web/20160401014628/https://devcenterpartners.windows.com/
 ---
 
-App Middleware Partners is a section of Microsoft's Windows Dev Center that serves as a directory for Microsoft partners to showcase their middleware solutions.
+App Middleware Partners was a directory within Microsoft's Windows Dev Center where partners could showcase their middleware solutions.
 
-In this project, I managed stakeholder communication, coordinated the design and development, and contributed to core development tasks. The biggest challenge was navigating Microsoft's complex organizational structure to gather the necessary information for integration and deployment. This required overcoming significant bureaucratic obstacles, including extensive outreach through messaging and cold-calling across multiple levels of the organization. Despite these challenges, the project was successfully delivered on time and within budget.
+I coordinated design and development, contributed to the core implementation and managed stakeholder communication. Integration and deployment required working across multiple Microsoft teams to identify technical dependencies and coordinate delivery.
+
+The project was delivered on time and within budget.

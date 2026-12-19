@@ -16,6 +16,6 @@ links:
     url: https://photos.app.goo.gl/BYUjLrayGR9cRUdDA
 ---
 
-WIN Atlas is a career guidance app that helps users explore career options by taking various quizzes and providing detailed information about different jobs.
+WIN Atlas was an iOS career guidance app that used quizzes to help users identify careers matching their interests and explore different occupations.
 
-I developed the client-side of the app and integrated it with the server-side, which was implemented by in-house developers.
+I developed the native iOS application in Objective-C and integrated it with the backend built by the client's in-house development team.

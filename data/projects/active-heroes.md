@@ -18,6 +18,6 @@ links:
     url: http://activeheroes.org
 ---
 
-Active Heroes is a charity that supports Veterans, Active Duty Military, and their families. The Active Heroes app allows users to track workouts and share them to help raise funds for the foundation's initiatives.
+Active Heroes is a charity supporting veterans, active-duty military personnel and their families. Its iOS app allowed users to track and share workouts to raise funds for the organization's initiatives.
 
-I fixed numerous critical and non-critical bugs in the existing app. The project was challenging due to the messy and disorganized codebase.
+I was brought in to resolve critical bugs and improve the stability of the existing application.

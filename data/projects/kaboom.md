@@ -2,7 +2,7 @@
 emoji: 💥
 title: Kaboom!
 headingUrl: https://photos.app.goo.gl/RZVr2KQYVZ7K8jDG8
-tldr: Fast-paced revival of the classic "Lights Out" game for iPhone, iPad, Apple TV and Apple Watch
+tldr: Timed puzzle game for iOS, tvOS and watchOS
 start: '2016'
 client: Hive Solutions
 location: Porto, Portugal · Onsite 🏢
@@ -17,6 +17,6 @@ links:
     url: https://photos.app.goo.gl/RZVr2KQYVZ7K8jDG8
 ---
 
-Kaboom! is a fast-paced revival of the classic "Lights Out" game, available on iPhone, iPad, Apple TV, and Apple Watch.
+Kaboom! was a timed puzzle game inspired by Lights Out, where tapping a tile flipped both the tile and its neighbors. It was developed in Swift for iPhone, iPad, Apple TV and Apple Watch.
 
-I coordinated the design and development of the application, contributing to core aspects of the development while also reviewing and refactoring incoming pull requests. In this project, I simultaneously served as a developer, project manager, and stakeholder, overseeing the entire process from concept to completion.
+I led the project from concept to release, coordinating design and development, implementing core features and reviewing and refactoring code contributed by other developers.

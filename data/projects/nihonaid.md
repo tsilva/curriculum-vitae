@@ -2,7 +2,7 @@
 emoji: 🥋
 title: Nihonaid
 headingUrl: https://sourceforge.net/projects/nihonaid/
-tldr: Japanese Language Learning Assistant
+tldr: Neural network-based spaced repetition for learning kanji
 start: '2006'
 client: Me
 location: Porto, Portugal
@@ -14,10 +14,8 @@ links:
     url: https://sourceforge.net/projects/nihonaid/
 ---
 
-Nihonaid is a tool I developed to assist with learning Japanese, specifically for memorizing the Kanji character set.
+In 2006, I developed Nihonaid, a Japanese language learning application that used a neural network to personalize spaced repetition for kanji memorization.
 
-The app presented each character in order of complexity, prompting the user for its meaning. After revealing the correct meaning, the user would rate how well they remembered it. This feedback was processed by a Neural Network, which tracked the user's knowledge of each character and determined the optimal time to reintroduce it for review.
+The application introduced characters in order of complexity and asked users to rate how well they recalled each one. The neural network used this feedback to predict when a character was likely to be forgotten and schedule its next review accordingly.
 
-The system focused on characters the user either didn't know or was predicted to have forgotten. For example, if a user didn't recognize a character, the app would present it again in the next session. If the user remembered it, the app would space out the reviews progressively, showing it again in two days, then a week, and so on.
-
-With this system, daily sessions ensured the user retained previously learned characters, as the app adapted to their individual learning and forgetting curve.
+Unfamiliar characters reappeared in subsequent sessions, while successfully recalled characters were reviewed at progressively longer intervals.

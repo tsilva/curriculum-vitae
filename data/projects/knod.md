@@ -2,7 +2,7 @@
 emoji: 📚
 title: Knod
 headingUrl: https://photos.app.goo.gl/XB4Ret1XBSLiWAoe6
-tldr: iOS Media Reviews Social Network - Books, Movies, Games, etc.
+tldr: iOS Social Network for Media Discovery and Recommendations
 start: '2014'
 client: Rocksauce Studios (through Toptal)
 location: Austin, Texas · Remote 🌍
@@ -13,6 +13,6 @@ links:
     url: https://photos.app.goo.gl/XB4Ret1XBSLiWAoe6
 ---
 
-Knod is a media discovery social network where users can rate movies, books, songs, games, and more, receiving personalized recommendations based on their ratings and social connections.
+Knod was a social network that recommended movies, books, music and games based on users’ ratings and social connections.
 
-I contributed to the initial development of the project, creating core features for the iOS app. After being reassigned to a more urgent project, I later returned to assist with additional feature development and bug fixes.
+I built core features of the original iOS app in Objective-C and later returned to add features and fix bugs.

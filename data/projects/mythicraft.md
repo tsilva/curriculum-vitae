@@ -2,7 +2,7 @@
 emoji: 🧱
 title: Mythicraft
 headingUrl: https://photos.app.goo.gl/4mYja1dfdWLECgAs8
-tldr: Integration of Minecraft Editor into a new Tynker course.
+tldr: Minecraft modding course with an embedded 3D editor
 start: '2017'
 client: Tynker
 location: Mountain View, California · Remote 🌍
@@ -15,6 +15,8 @@ links:
     url: https://photos.app.goo.gl/4mYja1dfdWLECgAs8
 ---
 
-Tynker's Mythicraft is a creative educational course designed to teach users how to mod their Minecraft world with a focus on mythological themes. It guides learners through the creation of custom skins, magical items, blocks, and mythical creatures.
+Mythicraft was Tynker's first course to integrate the Minecraft Editor directly into its lesson structure. Students learned to modify Minecraft by creating custom skins, blocks, magical items and mythical creatures.
 
-This course marked the first integration of the Minecraft Editor tool into a standard Tynker course structure, blending traditional introductory lessons with those requiring the Minecraft Editor. To achieve this, I integrated the tool into the course workflows, enabling it to be declared in the course data structures, launched at the appropriate times, and embedded within the course frame. I also implemented lesson completion detection to trigger progression to the next lesson. Additionally, I optimized the editor's performance to enhance its functionality on native mobile apps, as the course was available on those platforms as well.
+I extended the course framework to support declarative integration of the editor within individual lessons, automatically launching it when required and detecting exercise completion to advance students through the course.
+
+I also optimized the editor's performance for mobile devices running the course through embedded WebViews.

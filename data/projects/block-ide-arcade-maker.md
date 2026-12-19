@@ -28,8 +28,8 @@ links:
     url: https://www.tynker.com/block-ide?type=arcade&p=642dc5b8218b2c575d1e5e2a
 ---
 
-Arcade Maker was an extension to the Block IDE, designed to offer a simpler entry point into game development, allowing kids to create and publish games without needing to code.
+Arcade Maker was an extension to Tynker's Block IDE that allowed children to customize and publish games without writing code.
 
-This extension enabled developers to declaratively specify configuration variables, bind them to game code, and define controls in the user interface for modifying these variables. With these features and additional upgrades, developers could create new game templates that users could remix without touching any code.
+I designed a declarative configuration system that allowed developers to expose game variables, bind them to game logic and define the corresponding UI controls. This enabled game designers to create reusable templates that children could customize through a visual interface.
 
-My role involved architecting the solution, developing core features, and coordinating with a Software Developer and the Game Design team responsible for creating the game templates.
+I designed the architecture, implemented core features and coordinated development with another software engineer and a game designer.

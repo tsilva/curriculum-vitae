@@ -17,6 +17,6 @@ links:
     url: https://photos.app.goo.gl/Ebwb13vPBHovrK1X9
 ---
 
-Furtile is a social network designed for pet owners and breeders to connect and help pets find their ideal mates.
+Furtile was a social network connecting pet owners and breeders to find suitable breeding partners for their pets.
 
-I developed the entire application, both the iOS app and the backend, from the ground up. The project was completed in record time and successfully released on the App Store.
+I developed both the native iOS application and its backend from scratch, taking the product through to its App Store release.

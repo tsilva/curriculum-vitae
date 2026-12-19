@@ -2,7 +2,7 @@
 emoji: 🤖
 title: Crystal Clash
 headingUrl: https://photos.app.goo.gl/h8BPE44JqYkjCFnT9
-tldr: Multiplayer turn-based battlebots game
+tldr: Asynchronous multiplayer game with programmable battlebots
 start: '2018'
 client: Tynker
 location: Mountain View, California · Remote 🌍
@@ -16,10 +16,10 @@ links:
     url: https://www.tynker.com/dashboard/student/#/battles/crystalclash
 ---
 
-Crystal Clash is a multiplayer, turn-based battlebots game where players program their bots using Tynker's block-based programming language to compete in asynchronous matches. The game features monthly seasons, leaderboards, quests, and a shop where players can purchase new bot parts.
+Crystal Clash was an asynchronous multiplayer game where players programmed autonomous battlebots using Tynker's block-based programming language.
 
-The core gameplay is similar to chess, taking place on an 8x8 grid arena where bots move, attack, and use special abilities. Matches are deterministic and the arena shrinks over time, with the objective of being the last bot standing. Players' bots follow scripts they code, which dictate their actions each turn.
+Matches took place on a shrinking 8×8 grid, with player-written scripts determining movement, attacks and special abilities each turn. The simulation was deterministic, with the last surviving bot winning the match.
 
-To support the asynchronous gameplay and integrate Tynker's block-based programming language—originally designed for browser environments—I developed a server-side virtual machine that mirrors a subset of Tynker's features. This VM processes players' scripts to compute the game's next state.
+Since Tynker's programming language was originally designed to run in the browser, I developed a server-side virtual machine implementing a subset of its functionality to execute player scripts and compute match outcomes asynchronously.
 
-Since its release, millions of matches have been played across numerous seasons.
+The game featured monthly seasons, leaderboards, quests and customizable bots, with millions of matches played across multiple seasons.

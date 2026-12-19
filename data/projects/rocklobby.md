@@ -25,6 +25,6 @@ links:
     url: https://web.archive.org/web/20161017041055/http://www.rocklobby.com/
 ---
 
-Rocklobby is a music social network connecting artists, venues, and fans. Users can follow artists, venues, and fans, buy tickets for shows, review them, book venues for gigs, chat with others, and access various other features. This project was a reboot of a previous mobile Rocklobby app I had created for the same client, with a bigger and more ambitious vision.
+Following the iOS app, I developed a web-based version of Rocklobby that expanded the platform to include ticket sales, concert reviews, venue bookings and real-time messaging.
 
-I developed the entire application from top to bottom while also managing the project. This involved coordinating with the designer and handling all communication with the client.
+I was responsible for the entire frontend and backend implementation, project management, coordination with the designer and direct communication with the client.

@@ -16,6 +16,6 @@ links:
     url: https://photos.app.goo.gl/AMMpRdPWMU98D7mW7
 ---
 
-LIVE FIT is a sports tracking app for the Academy Sports + Outdoors retail chain. It integrates with the MapMyFitness (MMF) SDK to store and retrieve activity data from the MMF service.
+LIVE FIT is an iOS sports tracking app for Academy Sports + Outdoors, integrated with the MapMyFitness SDK to store and retrieve activity data.
 
-During development, I encountered numerous bugs within the MMF SDK that blocked progress. With MMF's permission, I fully refactored sections of the SDK to meet the project's deadlines. MMF appreciated the quality and speed of my work, later inviting me to contribute to feature development in the official MapMyFitness app.
+During development, I encountered several blocking issues in the SDK. With MapMyFitness's permission, I refactored the affected components to meet the project's deadlines. This led to an invitation to develop features for the official MapMyFitness app.

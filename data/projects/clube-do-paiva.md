@@ -2,7 +2,7 @@
 emoji: 🛶
 title: Clube do Paiva
 headingUrl: https://www.clubedopaiva.com/
-tldr: Extreme Sports Company Website
+tldr: Adventure Sports Company Website
 start: '2004'
 client: Clube do Paiva
 location: Arouca, Portugal · Remote 🌍
@@ -14,4 +14,4 @@ links:
     url: https://www.clubedopaiva.com/
 ---
 
-Handled entire backend production of a website, web application and database programming. Solution was provided in the form of a web application implemented in the PHP scripting language, interfacing with a MySQL database.
+I developed the entire backend for Clube do Paiva, a Portuguese adventure sports company, using PHP and MySQL.

@@ -10,7 +10,7 @@ projectIds:
 links:
   - label: Microsoft Dynamics AX
     url: https://dynamics.microsoft.com/en-us/ax/
-  - group: 'TV news coverage about being hired by Microsoft straight out of college (oh the cringe! 😬) :'
+  - group: 'Portuguese television coverage of my recruitment by Microsoft after graduation'
     links:
       - label: RTP 1
         url: https://photos.app.goo.gl/jo7DskprCoxt2jB77
@@ -20,8 +20,8 @@ links:
         url: https://photos.app.goo.gl/W3wTceGahoE2p36U7
 ---
 
-Worked in the Global Development Localization team, in a Tester role, for <a href="https://dynamics.microsoft.com/en-us/ax/" target="_blank">Microsoft Dynamics AX</a> (an enterprise resource planning software package for finance and operations). Regular work involved performing manual tests, coding and fixing test automation, designing new tests, searching for and investigating application bugs.
+I worked as a Software Development Engineer in Test on the Global Development Localization team for <a href="https://dynamics.microsoft.com/en-us/ax/" target="_blank">Microsoft Dynamics AX</a>, designing and executing manual and automated tests and investigating application defects.
 
-Improved internal testing tools to allow scanning for test code coverage across multipler layers, as opposed to just the root of the application's layered customization stack.
+I extended internal testing tools to measure code coverage across multiple layers of the application's customization stack, previously limited to the root layer.
 
-Developed internal tool for database PII anonymization to allow data transfer across internal groups spread around different regions.
+I also developed an internal tool for anonymizing personally identifiable information (PII) in databases, enabling data sharing between teams across different geographic regions.

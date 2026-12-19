@@ -27,6 +27,8 @@ links:
     url: https://github.com/hivesolutions
 ---
 
-As a co-founder of Hive Solutions, I took on a variety of roles, as is common for startup founders. While my primary role was Lead Software Engineer, I also handled tasks related to sales, marketing and recruitment when needed.
+I co-founded Hive Solutions in 2008 and served as Lead Software Engineer for over eight years, alongside responsibilities in sales, marketing and recruitment.
 
-We initially set out to build a SaaS Retail POS system called *[Frontdoor](#-frontdoor)*, which we developed entirely from scratch, using a tech stack fully built in-house. Although it was a technical success, it didn't achieve commercial success. We eventually pivoted to software consulting, where we shipped a diverse range of projects for numerous clients.
+Our first product was *[Frontdoor](#-frontdoor)*, a SaaS retail point-of-sale system built on a technology stack we developed in-house, including our own application framework, [Colony](#-colony-framework).
+
+When Frontdoor failed to gain commercial traction, we pivoted to software consulting, delivering projects for clients including Microsoft, PARFOIS and RIPE Productions.

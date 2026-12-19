@@ -2,7 +2,7 @@
 emoji: 👟
 title: Karl Kustomize
 headingUrl: https://photos.app.goo.gl/wVCsT1Y5EKjcLgeU9
-tldr: Online Shoe Customization Store
+tldr: Custom sneaker e-commerce platform for Karl Lagerfeld
 start: '2016'
 client: RIPE Productions
 location: Porto, Portugal · Remote 🌍
@@ -22,6 +22,6 @@ links:
     url: https://photos.app.goo.gl/wVCsT1Y5EKjcLgeU9
 ---
 
-Karl Kustomize is an online store where consumers can design and purchase custom sneakers from the fashion brand <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a>.
+Karl Kustomize was an e-commerce platform that allowed customers to design and purchase personalized <a href="https://www.karl.com/pt-en" target="_blank">Karl Lagerfeld</a> sneakers.
 
-I was responsible for developing core features, managing the project timeline, assigning tasks, and reviewing and refactoring pull requests from other developers to ensure a smooth and efficient development process.
+I led development, implemented core features, managed the project timeline, assigned tasks and reviewed and refactored code submitted by other developers.

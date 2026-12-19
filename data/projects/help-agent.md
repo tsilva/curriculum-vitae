@@ -23,12 +23,10 @@ links:
     suffix: (chat button in bottom right corner)
 ---
 
-Help Agent was a chatbot developed to assist users with Tynker-related inquiries, utilizing Large Language Models (LLMs) and the Retrieval-Augmented Generation (RAG) architecture.
+I designed, developed and operated Help Agent, an AI-powered sales assistant deployed on Tynker's parent and school pages in 2023, using large language models (LLMs) and retrieval-augmented generation (RAG).
 
-The project involved challenges like content scraping, data augmentation, embedding, indexing, querying, reranking, model selection, and prompt engineering. Extensive experimentation was required to ensure fast, accurate, and reliable responses while balancing safety and cost-effectiveness (less of an issue now, as LLMs have become cheaper and more reliable).
+I built the retrieval pipeline, covering content scraping, data augmentation, embedding generation, indexing, querying and reranking. I experimented with different models and prompting strategies to balance response quality, latency, safety and inference costs.
 
-A backoffice system supported the chatbot by handling data scraping, updates, and user-authored content generation with LLM assistance. It also included tools for managing chat logs, user tickets, and testing updates.
+I also developed an administrative interface for managing knowledge base updates, AI-assisted content authoring, conversation logs, support tickets and testing.
 
-My role was to gather requirements, research solutions, and implement, deploy, and manage the system end-to-end.
-
-Post-deployment on Tynker's parent and school pages, the chatbot significantly boosted user engagement, with higher conversion rates from users who interacted with it, indicating strong potential for further development.
+Following deployment, users who interacted with the assistant showed higher conversion rates than those who didn't.

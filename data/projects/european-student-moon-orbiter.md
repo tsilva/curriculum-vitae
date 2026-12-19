@@ -2,7 +2,7 @@
 emoji: 🌔
 title: European Student Moon Orbiter
 headingUrl: https://www.esa.int/Education/European_Student_Moon_Orbiter
-tldr: European Space Agency Student Sattellite Project
+tldr: European Space Agency Student Satellite Project
 start: '2004'
 client: European Space Agency (through FEUP)
 location: Porto, Portugal · Remote 🌍
@@ -12,6 +12,6 @@ links:
     url: https://www.esa.int/Education/European_Student_Moon_Orbiter
 ---
 
-I served as the Coordinator of the Software subteam within the On Board Data Handler team for the European Student Moon Orbiter project, part of the European Space Agency's SSETI (Student Space Exploration & Technology Initiative) program, which aimed to deploy a satellite into lunar orbit.
+The European Student Moon Orbiter (ESMO) was a European Space Agency initiative to design and launch a student-built satellite into lunar orbit as part of the Student Space Exploration & Technology Initiative (SSETI).
 
-One of the key lessons I took away from this experience was the immense value of effective teamwork.
+I coordinated the software subteam responsible for the spacecraft's onboard data handling system.

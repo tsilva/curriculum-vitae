@@ -17,6 +17,6 @@ links:
     url: https://photos.app.goo.gl/33wt6ewUqtBV1mwB7
 ---
 
-Randid is a social networking app for iOS where users send a picture and receive a random one in return from other users.
+Randid was an iOS photo-sharing app where users sent a photo and received a random one from another user in return.
 
-I was brought into the project to help steer it back on track, ultimately developing part of the client-side and most of the server-side for the app's first version.
+I developed most of the backend using Parse and part of the native iOS app in Objective-C for the initial release.

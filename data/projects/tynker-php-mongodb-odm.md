@@ -1,7 +1,7 @@
 ---
 emoji: 🖥
 title: Tynker - PHP MongoDB ODM
-tldr: Custom MongoDB ODM for a legacy, unstructured PHP codebase
+tldr: Custom MongoDB object-document mapper for PHP
 start: '2016'
 client: Tynker
 location: Mountain View, California · Remote 🌍
@@ -12,8 +12,8 @@ technologies:
 links: []
 ---
 
-I developed a web-based 3D editor for Minecraft Bedrock Edition, enabling users to customize Skins, Blocks, Items, and Mobs. The editor featured texture editing and a block-based coding interface for Mob behaviors, inspired by Tynker's visual programming language, translating user inputs into Minecraft's declarative configuration files.
+I developed a custom object-document mapper (ODM) for Tynker's legacy PHP codebase to standardize how MongoDB documents were mapped to application objects. The existing implementation relied on inconsistent mapping conventions and database-specific workarounds, resulting in considerable code duplication.
 
-One significant challenge was optimizing performance on older iPad Mini models, where low frame rates and sluggish interactions were common. To address this, I minimized GPU compositing operations and implemented strict memory management strategies to mitigate the effects of unpredictable garbage collection. These optimizations ensured smooth performance and maintained optimal frame rates within the device's memory constraints.
+The ODM took a few days to implement and remained in production for years with minimal maintenance. It reduced code duplication and made it easier to share data and business logic across the application.
 
-This tool was integrated into both the Tynker App and Mod Creator App, offering a robust platform for Minecraft customizations. To date, users have created several million assets using the editor.
+In hindsight, the abstraction also made it easier to live with deficiencies in the underlying data model, reducing the incentive to address them directly.

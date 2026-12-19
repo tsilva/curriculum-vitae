@@ -2,7 +2,7 @@
 emoji: 🏫
 title: Schoooools
 headingUrl: https://photos.google.com/share/AF1QipMwLYokunkp_Vzdhb_thq7P_ACDArJBrS1-Vfs6y3uejob-RZgj4DKVCBdCJPFbDQ?key=cGFoN0ZQQk81ZDFmQnZYbWlHOWl5Q3NucDNUWHpR
-tldr: Social Network for Schools
+tldr: Social learning platform for schools
 start: '2010'
 client: Schoooools (through Hive Solutions)
 location: Porto, Portugal · Onsite 🏢
@@ -18,6 +18,6 @@ links:
     url: https://photos.google.com/share/AF1QipMwLYokunkp_Vzdhb_thq7P_ACDArJBrS1-Vfs6y3uejob-RZgj4DKVCBdCJPFbDQ?key=cGFoN0ZQQk81ZDFmQnZYbWlHOWl5Q3NucDNUWHpR
 ---
 
-Schoooools is a platform that provides personal and social learning spaces, fostering collaboration between learners, parents, and teachers. It allows all schoolwork to be stored digitally, enabling parents to follow their children's progress, organize their work, and preserve it for future reference, sharing, or family viewing.
+Schoooools was a social learning platform connecting students, parents and teachers. Students could store and share schoolwork digitally, while parents could follow their children's progress.
 
-I developed core features such as action tracking, analytics, and classroom management tools. Additionally, I created a cross-platform mobile application for the service using PhoneGap.
+I developed activity tracking, analytics and classroom management tools, and built a cross-platform mobile application using PhoneGap.

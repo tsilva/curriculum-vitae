@@ -2,7 +2,7 @@
 emoji: 💍
 title: Lugar da Jóia
 headingUrl: https://photos.app.goo.gl/J8zziNJajw6ZwRnm9
-tldr: Online Jewellery Store
+tldr: First e-commerce platform for a Portuguese jewelry chain
 start: '2016'
 client: Lugar da Jóia (through Hive Solutions)
 location: Porto, Portugal · Onsite 🏢
@@ -24,6 +24,6 @@ links:
     url: https://www.lugardajoia.com/index
 ---
 
-Lugar da Jóia is a chain of jewelry stores, and this project marked their first venture into online sales.
+I led the development of the first online store for Lugar da Jóia, a Portuguese jewelry retail chain.
 
-I served as both a full-stack developer and coordinator, overseeing another developer and a designer. I developed a wide range of features for the site, working on both the frontend and backend, with the latter utilizing Hive Solutions' Budy e-commerce engine to integrate with the existing infrastructure.
+I coordinated a team consisting of another developer and a designer, implemented frontend and backend features, and integrated the store with the company's existing infrastructure using Hive Solutions' Budy e-commerce engine.

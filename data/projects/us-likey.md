@@ -20,6 +20,6 @@ links:
     url: https://www.facebook.com/uslikey
 ---
 
-Us Likey is a social network where users can share their favorite products, places, brands, foods, and more.
+US Likey is an iOS social networking app where users can share their favorite products, places, brands and foods.
 
-I fixed numerous bugs and implemented new features across the app. The project was particularly challenging due to the disorganized and messy existing codebase.
+I fixed bugs and implemented new features across the application.

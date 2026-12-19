@@ -20,4 +20,6 @@ links:
     url: https://patents.google.com/patent/US11699357B2
 ---
 
-Using the Lynker messaging server I previously developed, I enhanced the Block IDE with collaborative learning features, including the ability to share projects, chat about them, comment on code, and monitor changes in real-time. This application was awarded a U.S. patent.
+I extended Tynker's Block IDE with real-time collaboration features built on top of [Lynker](#-lynker), the messaging server I had previously developed. Students and teachers could share projects, exchange messages, comment on individual blocks of code and follow changes as they happened.
+
+The collaborative learning system was granted U.S. patent <a href="https://patents.google.com/patent/US11699357B2" target="_blank">US11699357B2</a>.

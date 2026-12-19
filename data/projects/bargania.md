@@ -2,7 +2,7 @@
 emoji: 💰
 title: Bargania
 headingUrl: https://photos.app.goo.gl/nqtk5jtiGQ56GjCm8
-tldr: Deal-a-Day Aggregation Service
+tldr: Daily deals aggregator
 start: '2011'
 client: Hive Solutions
 location: Porto, Portugal · Onsite 🏢
@@ -20,6 +20,6 @@ links:
     url: https://photos.app.goo.gl/nqtk5jtiGQ56GjCm8
 ---
 
-Bargania was a Deal-a-Day aggregation platform, similar to Groupon, where users could browse the latest deals from major providers, sort them based on preferences, and receive personalized newsletters with offers tailored to their profiles.
+Bargania aggregated daily deals from multiple providers, allowing users to browse offers by preference and receive personalized email newsletters.
 
-I developed the core features of the platform and handled copywriting and translation for the website and all associated media, including advertising materials.
+I developed the platform's core features and wrote and translated copy for the website and advertising campaigns.

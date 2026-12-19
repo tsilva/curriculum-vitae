@@ -15,6 +15,6 @@ links:
     url: https://photos.app.goo.gl/53FXNdxeBmqoqXzs7
 ---
 
-SpeakWrite is an application that allows users to record audio and have it transcribed into text by human transcribers within a short period.
+SpeakWrite is an iOS app that allows users to record audio and submit it for transcription by professional human transcribers.
 
-I resolved numerous critical bugs across various parts of the app, which was particularly challenging due to the messy and disorganized existing codebase.
+I resolved critical bugs across multiple components of the application.

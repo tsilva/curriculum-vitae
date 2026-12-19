@@ -18,6 +18,6 @@ links:
     url: https://www.dontmesswithtexas.org/
 ---
 
-"Don't Mess with Texas" is an app that allows users to report litterers to the Texas Department of Transportation's Report a Litterer Program. Users can either manually enter the details or answer questions using voice input on their mobile phone.
+Don't Mess with Texas is an iOS app that allows users to report littering to the Texas Department of Transportation through manual entry or voice input.
 
-I fixed numerous bugs across the app and implemented new features. The project was challenging due to the messy and disorganized existing codebase.
+I fixed bugs and developed new features for the existing application.

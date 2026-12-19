@@ -2,7 +2,7 @@
 emoji: ⚡
 title: Energi Coach
 headingUrl: https://photos.app.goo.gl/nxxb3rzMBLug6Fg27
-tldr: iOS Work-Life Balance App
+tldr: Work-life balance app for iPhone and Apple Watch
 start: '2015'
 client: Rocksauce Studios (through Toptal)
 location: Austin, Texas · Remote 🌍
@@ -17,6 +17,6 @@ links:
     url: https://photos.app.goo.gl/nxxb3rzMBLug6Fg27
 ---
 
-Energi is an app designed to help improve work-life balance by suggesting and scheduling various types of breaks on the user's calendar.
+Energi Coach was an iOS and Apple Watch app that suggested and scheduled breaks throughout the user's workday.
 
-I focused on fixing complex bugs in the existing codebase for both the iPhone and Apple Watch versions of the app.
+I resolved bugs across both applications, working with Objective-C and WatchKit.

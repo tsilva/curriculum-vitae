@@ -22,6 +22,6 @@ links:
     url: https://photos.app.goo.gl/16xmzjMpPP9pP7Z88
 ---
 
-China Pro Tools is a market analytics solution that provides decision-support statistics related to exports to China.
+China Pro Tools was a market analytics platform that helped businesses evaluate export opportunities in China.
 
-I developed the entire application based on pre-existing specifications and delivered it precisely on schedule.
+I developed the entire application from the client's specifications, using Python, Flask and MongoDB for the backend and JavaScript for the frontend.

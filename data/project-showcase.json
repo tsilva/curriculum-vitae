@@ -164,7 +164,7 @@
       "image": "/showcase/crystal-clash.webp",
       "video": "/showcase/crystal-clash.mp4",
       "card": {
-        "summary": "I built the virtual machine that ran kids’ code in millions of bot battles.",
+        "summary": "Asynchronous multiplayer game with programmable battlebots.",
         "image": "/project-cards/crystal-clash.webp",
         "video": "/project-cards/crystal-clash.mp4"
       },
@@ -210,7 +210,7 @@
       "layout": "product",
       "accent": "#ffdf51",
       "card": {
-        "summary": "I led development of a store where shoppers designed their own sneakers.",
+        "summary": "Custom footwear e-commerce platform for SWEAR.",
         "image": "/project-cards/myswear-online-store.webp",
         "video": "/project-cards/myswear-online-store.mp4"
       }
@@ -297,7 +297,7 @@
       "layout": "arena",
       "accent": "#49e8dc",
       "card": {
-        "summary": "I built placement tests that let students solve coding problems.",
+        "summary": "MDX-based assessment platform with interactive coding exercises.",
         "image": "/project-cards/quizzer.webp",
         "video": "/project-cards/quizzer.mp4"
       }
@@ -311,7 +311,7 @@
       "layout": "arena",
       "accent": "#6eeac5",
       "card": {
-        "summary": "Teachers could schedule lessons, track progress and give feedback.",
+        "summary": "Lesson scheduling, student progress tracking and feedback tools for teachers.",
         "image": "/project-cards/coaching-system.webp",
         "video": "/project-cards/coaching-system.mp4"
       }
@@ -371,7 +371,7 @@
       "accent": "#99ec8b",
       "card": {
         "name": "Minecraft Education",
-        "summary": "I added a coding panel so students could create mobs during gameplay.",
+        "summary": "In-game block programming for Minecraft Education Edition.",
         "image": "/project-cards/minecraft-education-edition-integration.webp",
         "video": "/project-cards/minecraft-education-edition-integration.mp4"
       }
@@ -385,7 +385,7 @@
       "layout": "arena",
       "accent": "#cba7ff",
       "card": {
-        "summary": "Students learned to mod Minecraft by building a world inspired by myths.",
+        "summary": "Minecraft modding course with an embedded 3D editor.",
         "image": "/project-cards/mythicraft.webp",
         "video": "/project-cards/mythicraft.mp4"
       }
@@ -399,7 +399,7 @@
       "layout": "arena",
       "accent": "#ff8375",
       "card": {
-        "summary": "I led development of a timed puzzle game where one tap flips several tiles.",
+        "summary": "Timed puzzle game for iOS, tvOS and watchOS.",
         "image": "/project-cards/kaboom.webp",
         "video": "/project-cards/kaboom.mp4"
       }
@@ -413,7 +413,7 @@
       "layout": "arena",
       "accent": "#ffafbf",
       "card": {
-        "summary": "Shoppers could design and order their own Karl Lagerfeld sneakers.",
+        "summary": "Custom sneaker e-commerce platform for Karl Lagerfeld.",
         "image": "/project-cards/karl-kustomize.webp",
         "video": "/project-cards/karl-kustomize.mp4"
       }
@@ -427,7 +427,7 @@
       "layout": "arena",
       "accent": "#deaeff",
       "card": {
-        "summary": "I helped launch the first online shop for a Portuguese jewelry chain.",
+        "summary": "First e-commerce platform for a Portuguese jewelry chain.",
         "image": "/project-cards/lugar-da-joia.webp",
         "video": "/project-cards/lugar-da-joia.mp4"
       }
@@ -519,7 +519,7 @@
       "layout": "arena",
       "accent": "#ffb663",
       "card": {
-        "summary": "The app suggested breaks and added them to the user’s calendar.",
+        "summary": "Work-life balance app for iPhone and Apple Watch.",
         "image": "/project-cards/energi-coach.webp",
         "video": "/project-cards/energi-coach.mp4"
       }
@@ -547,7 +547,7 @@
       "layout": "arena",
       "accent": "#ffce27",
       "card": {
-        "summary": "People could share stories with friends by recording voice messages.",
+        "summary": "iOS social network for sharing voice messages.",
         "image": "/project-cards/talkit.webp",
         "video": "/project-cards/talkit.mp4"
       }
@@ -561,7 +561,7 @@
       "layout": "arena",
       "accent": "#ff8899",
       "card": {
-        "summary": "I built the iPhone app and backend for a local delivery fleet in Austin.",
+        "summary": "On-demand alcohol delivery app with payment and fleet management integration.",
         "image": "/project-cards/topshelf.webp",
         "video": "/project-cards/topshelf.mp4"
       }
@@ -631,7 +631,7 @@
       "layout": "arena",
       "accent": "#ffcf4c",
       "card": {
-        "summary": "People rated books, music and movies to get personal recommendations.",
+        "summary": "iOS Social Network for Media Discovery and Recommendations.",
         "image": "/project-cards/knod.webp",
         "video": "/project-cards/knod.mp4"
       }
@@ -745,7 +745,7 @@
       "layout": "arena",
       "accent": "#f3d529",
       "card": {
-        "summary": "I built a travel app with guided tours for architecture enthusiasts.",
+        "summary": "iOS Travel Guide for Architecture Enthusiasts.",
         "image": "/project-cards/discover-your-city.webp",
         "video": "/project-cards/discover-your-city.mp4"
       }
@@ -967,7 +967,7 @@
     },
     "neuralj": {
       "label": "Personal project · Java",
-      "summary": "I built an open-source neural network library in Java in 2005. It still trains today.",
+      "summary": "In 2005, I built a basic neural network library in Java as a hobby project.",
       "image": "/showcase/neuralj.webp",
       "video": "/showcase/neuralj.mp4",
       "alt": "A visualization of NeuralJ’s 2006 release learning XOR in 679 epochs. A light turns on when exactly one of two switches is on.",
@@ -988,7 +988,7 @@
       "layout": "arena",
       "accent": "#6de6ed",
       "card": {
-        "summary": "I built the PHP backend for an adventure sports company’s website.",
+        "summary": "Adventure Sports Company Website.",
         "image": "/project-cards/clube-do-paiva.webp",
         "video": "/project-cards/clube-do-paiva.mp4"
       }

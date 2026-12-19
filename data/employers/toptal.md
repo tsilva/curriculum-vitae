@@ -34,4 +34,4 @@ links:
     url: https://www.toptal.com/
 ---
 
-Toptal is a platform connecting top developers with leading companies. It employs a rigorous screening process, assessing both advanced technical abilities and strong English proficiency. Through Toptal, I have collaborated with several companies on medium to long-term projects, consistently receiving outstanding feedback from clients.
+Through Toptal, I worked on 23 projects spanning full-stack web development, iOS and Apple Watch apps, and embedded software for wearables. My responsibilities ranged from bug fixing to leading development teams and owning entire projects from design through deployment.

@@ -2,7 +2,7 @@
 emoji: 🤖
 title: Panzerini
 headingUrl: https://photos.app.goo.gl/uuMTMyFEtspu8NBY7
-tldr: Battlebots-like Game
+tldr: Browser-based programming competition for autonomous bots
 start: '2010'
 client: Hive Solutions
 location: Porto, Portugal · Onsite 🏢
@@ -20,6 +20,6 @@ links:
     url: https://photos.app.goo.gl/uuMTMyFEtspu8NBY7
 ---
 
-Panzerini was a Battlebots-style game built using Hive Solutions' Colony Framework, created for the 2010 Sapo Codebits 48-hour programming competition. Developers could write AI for their bots (as Colony plugins) and deploy them in the Panzerini arena, which ran directly in a web browser without requiring any extensions.
+We built Panzerini in 48 hours for the 2010 SAPO Codebits programming competition. Developers could program autonomous bots as Colony Framework plugins and deploy them to compete in a browser-based battle arena.
 
-I developed core features of the game and created the artificial intelligence for sample bots used in the arena.
+I implemented core game features and wrote the AI for the sample bots that participants could compete against.

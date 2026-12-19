@@ -13,6 +13,4 @@ links:
     url: https://sourceforge.net/projects/neuralj/
 ---
 
-NeuralJ was an open-source software project I created to provide an efficient and user-friendly Neural Network library for Java.
-
-Through this project, I deepened my understanding of Neural Networks and Genetic Algorithms, while also honing my skills in Java programming and software architecture.
+In 2005, I developed NeuralJ, a basic open-source neural network library for Java, as a hobby project driven by my interest in neural networks. I published it on SourceForge.

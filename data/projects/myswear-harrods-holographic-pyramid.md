@@ -22,8 +22,8 @@ links:
     url: https://photos.app.goo.gl/TCP2sVwqjGtvvhx28
 ---
 
-MYSWEAR set up a stand at Harrods, one of the world's most renowned department stores in London, where customers could personalize and order custom shoes while viewing their design in real-time on a four-sided holographic pyramid display.
+At Harrods in London, MYSWEAR customers could design and order custom shoes while previewing their designs in real time on a four-sided holographic pyramid.
 
-Developed a new mode for the existing MYSWEAR online customizer, enabling customer browser instances to remotely control the holographic viewer browser instances through real-time communication using WebSockets. Additionally, also developed a Python-based orchestrator that monitored the communication channels and coordinated the holographic display, ensuring the display's browsers operated correctly at any given time.
+I extended MYSWEAR's web-based shoe customizer to remotely control the holographic display through WebSockets. I also developed a Python orchestrator that monitored communication channels and coordinated the browser instances responsible for rendering each side of the pyramid.
 
-Also single-handedly developed a proof-of-concept native iOS application that replicated the shoe customization experience from the MYSWEAR website. This native app was created in record time and successfully used for demo purposes.
+I built a native iOS prototype that replicated the web customization experience for demonstrations.

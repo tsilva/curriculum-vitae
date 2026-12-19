@@ -12,8 +12,6 @@ technologies:
 links: []
 ---
 
-Collaborated in an academic-enterprise partnership to deliver a functional knowledge management system for the organization's helpdesk support team.
+As part of a partnership between FEUP and Modelo Continente Hipermercados, our 11-person team developed and deployed a knowledge management system for the company's helpdesk.
 
-As part of a unique 11-person team selected for diverse personalities and skills, I assumed the role of "Coach," acting as a bridge between management and the development team. This role provided valuable insights into management, team dynamics, and workflow optimization, and taught me to utilize different motivation strategies to suit various personality types.
-
-The final product was successfully completed and deployed at the partner enterprise's facilities.
+I served as the team's coach, coordinating communication between management and developers and helping organize the team's workflow.

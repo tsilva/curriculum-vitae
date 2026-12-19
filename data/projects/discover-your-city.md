@@ -2,11 +2,11 @@
 emoji: 🏛
 title: Discover Your City
 headingUrl: https://photos.app.goo.gl/RGoL3s92XLfNqsVa9
-tldr: Travelling App for Architecture Enthusiasts
+tldr: iOS Travel Guide for Architecture Enthusiasts
 start: '2013'
 client: Discover Your City (through Toptal)
 location: New York · Remote 🌍
-role: Mobile Developer
+role: Full-stack Developer
 platforms: iOS (iPhone)
 technologies:
   - Python
@@ -21,6 +21,6 @@ links:
     url: https://photos.app.goo.gl/RGoL3s92XLfNqsVa9
 ---
 
-Discover Your City is a travel app for architecture enthusiasts, offering guided tours of buildings featuring various styles and designs.
+Discover Your City was an iOS travel app offering guided architectural tours of cities.
 
-I developed the entire application, from start to finish, based on pre-existing design specifications. The project also included a server-side back office for managing the app's content.
+I developed the entire application from supplied designs, including the native iOS client in Objective-C, a Python/Flask backend with MongoDB, and a web-based administration interface for managing content.

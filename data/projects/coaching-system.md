@@ -2,7 +2,7 @@
 emoji: 👩‍🏫
 title: Coaching System
 headingUrl: https://photos.app.goo.gl/rGGaisXY8zYbEPZK6
-tldr: Integrated coaching management system
+tldr: Lesson scheduling, student progress tracking and feedback tools for teachers
 start: '2020'
 client: Tynker
 location: Mountain View, California · Remote 🌍
@@ -17,4 +17,4 @@ links:
     url: https://photos.app.goo.gl/rGGaisXY8zYbEPZK6
 ---
 
-Combining the [Collaborative Learning System](#-collaborative-learning-system) features with the [Live Classes](#-live-classes) platform, developed an integrated coaching management system that allowed teachers to monitor student progress, provide feedback, schedule lessons, etc.
+I developed Tynker's Coaching System, integrating the [Collaborative Learning System](#-collaborative-learning-system) with [Live Classes](#-live-classes) to give teachers a single platform for scheduling lessons, tracking student progress and providing feedback on coding projects.

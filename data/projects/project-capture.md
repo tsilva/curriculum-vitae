@@ -15,6 +15,6 @@ links:
     url: https://photos.app.goo.gl/zdBc2yVP85U8dVNUA
 ---
 
-Project Capture is an app that allows users to report UFO sightings.
+Project Capture was an iOS app for reporting and mapping UFO sightings, including the direction and elevation of observed lights.
 
-Although the app was originally developed by someone else, I contributed by fixing numerous bugs throughout the app.
+I fixed bugs across the existing Objective-C codebase.

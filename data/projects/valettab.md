@@ -15,6 +15,6 @@ links:
     url: https://photos.app.goo.gl/mf692orHUWtw1RHp7
 ---
 
-ValetTab is an app that streamlines the valet parking experience at participating locations. It allows users to check in, notify the valet when they are ready to check out, and pay for parking directly from their phone. The companion app, ValetStand, helps valet staff manage parked cars, checkout requests, and payments.
+ValetTab is an iOS app that allows customers to check in, request their vehicle and pay for valet parking from their phone. Its companion app, ValetStand, allows staff to manage parked vehicles, retrieval requests and payments.
 
-I fixed numerous bugs and implemented new features, primarily related to the payment process. The project was particularly challenging due to the disorganized and messy existing codebase.
+I fixed bugs and developed new features, primarily related to payment processing.
