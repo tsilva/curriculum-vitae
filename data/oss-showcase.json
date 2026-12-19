@@ -556,6 +556,18 @@
       "alt": "PaperClean flattens a folded architectural drawing and fills in scorched and torn margins marked by hand.",
       "layout": "arena",
       "accent": "#76d3ff"
+    },
+    {
+      "repo": "parsehealthlog",
+      "name": "ParseHealthLog",
+      "label": "Python · Health data",
+      "summary": "I built ParseHealthLog to combine journal entries, lab results and medical exams into one searchable Markdown timeline.",
+      "action": "View on PyPI",
+      "image": "/showcase/parsehealthlog.webp",
+      "video": "/showcase/parsehealthlog.mp4",
+      "alt": "ParseHealthLog translates a fictional Portuguese journal entry, keeps the original text and groups it with lab results and an ECG summary from the same day.",
+      "layout": "arena",
+      "accent": "#58ebc3"
     }
   ],
   "pinned": [
