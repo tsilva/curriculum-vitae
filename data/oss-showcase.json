@@ -652,6 +652,18 @@
       "alt": "Three sample OpenCode sessions in AgentDesk. A user approves a test run, checks the results and opens the diff for a search fix.",
       "layout": "arena",
       "accent": "#ffb57d"
+    },
+    {
+      "repo": "gmail2obsidian",
+      "name": "gmail2obsidian",
+      "label": "Google Apps Script · Automation",
+      "summary": "I built a script that turns labeled emails into Obsidian tasks. Each label picks the note, and each task links back to Gmail.",
+      "action": "View on GitHub",
+      "image": "/showcase/gmail2obsidian.webp",
+      "video": "/showcase/gmail2obsidian.mp4",
+      "alt": "Two sample emails labeled Work and Travel become linked tasks in separate Obsidian notes after confirmation. The unlabeled email stays in the inbox.",
+      "layout": "arena",
+      "accent": "#ccafff"
     }
   ],
   "pinned": [
