@@ -616,6 +616,18 @@
       "alt": "A slider compares original Flight of the Amazon Queen frames with AI remasters of a temple, a buried mask and a river valley.",
       "layout": "arena",
       "accent": "#70f531"
+    },
+    {
+      "repo": "pokegen",
+      "name": "Pokegen",
+      "label": "PyTorch · Generative AI",
+      "summary": "I trained a VAE on Pokémon artwork, then used adversarial fine-tuning to sharpen the images it generates.",
+      "action": "View on GitHub",
+      "image": "/showcase/pokegen.webp",
+      "video": "/showcase/pokegen.mp4",
+      "alt": "The original and fine-tuned decoders generate images side by side from the same 512 values, shown in a changing grid below.",
+      "layout": "arena",
+      "accent": "#ffbe30"
     }
   ],
   "pinned": [
