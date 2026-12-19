@@ -520,6 +520,18 @@
       "alt": "keyenv blocks a launch because an API key is in .env. After the key is removed, it asks for one-time Keychain access.",
       "layout": "arena",
       "accent": "#61f9de"
+    },
+    {
+      "repo": "homewire",
+      "name": "Homewire",
+      "label": "Rust · Home automation",
+      "summary": "I built Homewire to control smart devices locally. It verifies each change and skips redundant writes.",
+      "action": "View on GitHub",
+      "image": "/showcase/homewire.webp",
+      "video": "/showcase/homewire.mp4",
+      "alt": "Homewire brightens a simulated bulb to 80%, switches it to blue, then confirms it is already blue without sending another write.",
+      "layout": "arena",
+      "accent": "#7ed6ff"
     }
   ],
   "pinned": [
