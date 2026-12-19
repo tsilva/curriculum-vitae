@@ -460,6 +460,18 @@
       "alt": "An animated Alfred demo routes a quick idea to a sample Gmail inbox and saves a separate note to git-riptube.md.",
       "layout": "arena",
       "accent": "#80ffcd"
+    },
+    {
+      "repo": "datamixxer",
+      "name": "DataMixxer",
+      "label": "Python · ML tooling",
+      "summary": "I built a CLI that mixes and deduplicates training data. Here, all five categories keep the same proportions across the training and test sets.",
+      "action": "View on GitHub",
+      "image": "/showcase/datamixxer.webp",
+      "video": "/showcase/datamixxer.mp4",
+      "alt": "Each dot represents one SmolTalk example. The five color-coded categories split into 900 training examples and 100 test examples.",
+      "layout": "arena",
+      "accent": "#65f1b6"
     }
   ],
   "pinned": [
