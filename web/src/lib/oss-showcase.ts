@@ -32,16 +32,21 @@ export const relatedSites = publicGithubRepos.filter(repo =>
 );
 
 export function featuredRepositories(repos: readonly GitHubRepo[], features = settings.featured) {
+  if (!repos.length) return [];
   const byName = new Map(repos.map(repo => [repo.name, repo]));
   return features.flatMap(feature => {
+    // The automatic GitHub catalog excludes forks. Only explicitly featured
+    // forks with a supplied year and homepage can appear outside that catalog.
     const repo = byName.get(feature.repo);
-    if (!repo) return [];
+    const start = feature.start ?? repo?.createdAt.slice(0, 4);
+    const homepage = normalizeHttpUrl(repo ? repo.homepageUrl : feature.forkHomepage);
+    if (!start || (!repo && !homepage)) return [];
     return [{
       ...feature,
-      id: repo.id,
-      start: feature.start ?? repo.createdAt.slice(0, 4),
-      homepage: normalizeHttpUrl(repo.homepageUrl),
-      source: repo.url,
+      id: repo?.id ?? feature.repo,
+      start,
+      homepage,
+      source: repo?.url ?? `https://github.com/tsilva/${feature.repo}`,
     }];
   });
 }

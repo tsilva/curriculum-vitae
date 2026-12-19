@@ -52,3 +52,15 @@ test("the banner follows feature order, skips missing repositories and uses publ
   assert.deepEqual(featuredRepositories([first], []), []);
   assert.deepEqual(featuredRepositories([]), []);
 });
+
+test("a featured fork needs an explicit homepage and year and stays out of the library", () => {
+  const fork = { ...settings.featured[0], repo: "example-fork", start: "2026", forkHomepage: "https://example.org/" };
+  const catalog = [repo("one", 2024, 3)];
+  const [slide] = featuredRepositories(catalog, [fork]);
+  assert.equal(slide.source, "https://github.com/tsilva/example-fork");
+  assert.equal(slide.homepage, "https://example.org");
+  assert.equal(slide.start, "2026");
+  assert.deepEqual(catalog.map(project => project.name), ["one"]);
+  assert.deepEqual(featuredRepositories(catalog, [{ ...fork, start: undefined }]), []);
+  assert.deepEqual(featuredRepositories(catalog, [{ ...fork, forkHomepage: undefined }]), []);
+});

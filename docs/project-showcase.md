@@ -76,7 +76,7 @@ For a project that predates its GitHub repository, set `"start": "2005"` on the 
 
 The `featured` array in [oss-showcase.json](../data/oss-showcase.json) controls the OSS banner. Copy the ScummWEB entry for another feature, set `repo` to the exact repository name, and replace the copy and media. Use files in `web/public/showcase/` as described above. The banner gets the year, GitHub link and homepage from the public repository list. The `action` label opens the homepage. Without a homepage, the banner links directly to GitHub.
 
-The banner skips missing repositories. One visible feature hides slideshow navigation, multiple features rotate in list order, and an empty list hides the banner. Sorting and filtering the grid leave the banner unchanged.
+The banner skips missing repositories. To feature a public fork excluded by the GitHub sync, set both `forkHomepage` and `start` on its entry. Verify the homepage and the public `tsilva/<repo>` link manually. This adds the fork only to the banner. One visible feature hides slideshow navigation, multiple features rotate in list order, and an empty list hides the banner. Sorting and filtering the grid leave the banner unchanged.
 
 The GitHub collector excludes `.github` and `dlab` from the CV catalog on every refresh. GradLab remains listed.
 

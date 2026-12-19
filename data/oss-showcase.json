@@ -324,6 +324,58 @@
       "alt": "GymEmu predicts successive frames from eight recorded frames. The same prediction branches into a return with left input and a miss with right input. Rings trace the ball.",
       "layout": "arena",
       "accent": "#5cf8dc"
+    },
+    {
+      "repo": "env-SuperMarioBrosNes-turbo-emu",
+      "name": "Mario Turbo",
+      "label": "Rust · Reinforcement learning",
+      "summary": "I built a Rust emulator for training agents. It hit 17.99× Stable Retro’s throughput in a single-environment benchmark.",
+      "action": "View on PyPI",
+      "image": "/showcase/mario-turbo.webp",
+      "video": "/showcase/mario-turbo.mp4",
+      "alt": "TurboBench replays identical inputs at scaled speeds. With one environment and max pooling off, Mario Turbo processed 11,406 steps per second against Stable Retro’s 635.",
+      "layout": "arena",
+      "accent": "#b6c4ff"
+    },
+    {
+      "repo": "env-BreakoutAtari2600-turbo-native",
+      "name": "Breakout Turbo",
+      "label": "Atari 2600 · Reinforcement learning",
+      "summary": "I built a native Breakout environment. Replaying a trained agent’s moves, it processed 279.30× as many steps per second as Stable Retro.",
+      "action": "View on PyPI",
+      "image": "/showcase/breakout-turbo.webp",
+      "video": "/showcase/breakout-turbo.mp4",
+      "alt": "A trained Breakout agent chips away at the wall. The two replays show the throughput ratio measured over 512 steps in one environment.",
+      "layout": "arena",
+      "accent": "#ff990f"
+    },
+    {
+      "repo": "env-StableRetro-turbo",
+      "name": "Stable Retro Turbo",
+      "label": "C++ · Reinforcement learning",
+      "start": "2026",
+      "forkHomepage": "https://pypi.org/project/env-stableretro-turbo/",
+      "summary": "I moved preprocessing into native code. My Stable Retro fork processed 4.68× as many steps per second on Sonic the Hedgehog.",
+      "action": "View on PyPI",
+      "image": "/showcase/stable-retro-turbo.webp",
+      "video": "/showcase/stable-retro-turbo.mp4",
+      "alt": "Sonic races through the same Master System level at two speeds, illustrating a 512-step benchmark in one environment.",
+      "layout": "arena",
+      "accent": "#ff6860"
+    },
+    {
+      "repo": "env-ViZDoom-turbo",
+      "name": "ViZDoom Turbo",
+      "label": "C++ · Reinforcement learning",
+      "start": "2026",
+      "forkHomepage": "https://tsilva.github.io/env-ViZDoom-turbo/",
+      "summary": "I tested my ViZDoom fork with a trained Deathmatch agent’s moves. It hit 27.27× ViZDoom’s throughput over 120 matching steps.",
+      "action": "View project",
+      "image": "/showcase/vizdoom-turbo.webp",
+      "video": "/showcase/vizdoom-turbo.mp4",
+      "alt": "A GradLab PPO agent plays Deathmatch. The two replays illustrate 159.5 versus 4,385.6 steps per second in one environment.",
+      "layout": "arena",
+      "accent": "#ffb237"
     }
   ],
   "pinned": [
