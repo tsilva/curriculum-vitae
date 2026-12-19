@@ -376,6 +376,18 @@
       "alt": "A GradLab PPO agent plays Deathmatch. The two replays illustrate 159.5 versus 4,385.6 steps per second in one environment.",
       "layout": "arena",
       "accent": "#ffb237"
+    },
+    {
+      "repo": "pdfpress",
+      "name": "pdfpress",
+      "label": "Python · Command line",
+      "summary": "I built a CLI that tries multiple compression methods and keeps the smallest PDF. One command cut three NASA publications from 19.6 MB to 6.8 MB.",
+      "action": "View on PyPI",
+      "image": "/showcase/pdfpress.webp",
+      "video": "/showcase/pdfpress.mp4",
+      "alt": "The Webb, Artemis I and Mars Perseverance PDFs appear above a terminal replay of pdfpress compressing the batch by 65% with the screen preset.",
+      "layout": "arena",
+      "accent": "#76f5bf"
     }
   ],
   "pinned": [
