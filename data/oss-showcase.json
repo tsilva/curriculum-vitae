@@ -568,6 +568,18 @@
       "alt": "ParseHealthLog translates a fictional Portuguese journal entry, keeps the original text and groups it with lab results and an ECG summary from the same day.",
       "layout": "arena",
       "accent": "#58ebc3"
+    },
+    {
+      "repo": "mcp-openrouter",
+      "name": "MCP OpenRouter",
+      "label": "Python · AI infrastructure",
+      "summary": "I built one MCP server so AI agents can find OpenRouter models by capability, chat, generate images and create embeddings.",
+      "action": "View on PyPI",
+      "image": "/showcase/mcp-openrouter.webp",
+      "video": "/showcase/mcp-openrouter.mp4",
+      "alt": "A grid shows which of 550 OpenRouter catalog entries support vision, image generation or embeddings, with example model IDs for each filter.",
+      "layout": "arena",
+      "accent": "#ffdc78"
     }
   ],
   "pinned": [
