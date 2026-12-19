@@ -604,6 +604,18 @@
       "alt": "A denoising autoencoder encodes a noisy T-shirt, boot and pair of trousers into eight numbers each, then reconstructs them and shows the error against each original.",
       "layout": "arena",
       "accent": "#7ce7ff"
+    },
+    {
+      "repo": "scummhd",
+      "name": "ScummHD",
+      "label": "Python · Computer vision",
+      "summary": "I built a dataset pairing 100 AI remasters with their original game frames to study how well AI preserves pixel art details.",
+      "action": "View on GitHub",
+      "image": "/showcase/scummhd.webp",
+      "video": "/showcase/scummhd.mp4",
+      "alt": "A slider compares original Flight of the Amazon Queen frames with AI remasters of a temple, a buried mask and a river valley.",
+      "layout": "arena",
+      "accent": "#70f531"
     }
   ],
   "pinned": [
