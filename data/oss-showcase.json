@@ -544,6 +544,18 @@
       "alt": "TurboBench compares Stable Retro and Breakout Turbo. All 5,914 frames in the replay excerpt match, with a median speedup of 362.3× across seven benchmark pairs.",
       "layout": "arena",
       "accent": "#ffd337"
+    },
+    {
+      "repo": "paperclean-cli",
+      "name": "PaperClean",
+      "label": "Python · Document restoration",
+      "summary": "I built PaperClean to straighten document photos, smooth out creases and repair damaged edges while preserving the original ink.",
+      "action": "View on PyPI",
+      "image": "/showcase/paperclean-cli.webp",
+      "video": "/showcase/paperclean-cli.mp4",
+      "alt": "PaperClean flattens a folded architectural drawing and fills in scorched and torn margins marked by hand.",
+      "layout": "arena",
+      "accent": "#76d3ff"
     }
   ],
   "pinned": [
