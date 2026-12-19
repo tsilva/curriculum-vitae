@@ -592,6 +592,18 @@
       "alt": "A red convertible drives through traffic in GTA VI as youtube2datasets extracts 12 frames at 0.6-second intervals and records their timestamps.",
       "layout": "arena",
       "accent": "#ff686e"
+    },
+    {
+      "repo": "course-aiml-autoencoders",
+      "name": "course-autoencoders",
+      "label": "Python · Deep learning",
+      "summary": "I built a course on autoencoders with 14 interactive notebooks. In Lesson 04, you train a model to remove noise from images.",
+      "action": "View on GitHub",
+      "image": "/showcase/course-autoencoders.webp",
+      "video": "/showcase/course-autoencoders.mp4",
+      "alt": "A denoising autoencoder encodes a noisy T-shirt, boot and pair of trousers into eight numbers each, then reconstructs them and shows the error against each original.",
+      "layout": "arena",
+      "accent": "#7ce7ff"
     }
   ],
   "pinned": [
