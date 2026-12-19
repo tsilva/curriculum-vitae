@@ -628,6 +628,18 @@
       "alt": "The original and fine-tuned decoders generate images side by side from the same 512 values, shown in a changing grid below.",
       "layout": "arena",
       "accent": "#ffbe30"
+    },
+    {
+      "repo": "agentquota",
+      "name": "AgentQuota",
+      "label": "Swift · macOS",
+      "summary": "I built a menu bar app that tracks your Codex quota and forecasts whether it’ll last until the next reset.",
+      "action": "View on GitHub",
+      "image": "/showcase/agentquota.webp",
+      "video": "/showcase/agentquota.mp4",
+      "alt": "AgentQuota shows a simulated five-hour Codex window. As usage accelerates, the forecast changes from 40% unused to 20% over quota by reset.",
+      "layout": "arena",
+      "accent": "#65caff"
     }
   ],
   "pinned": [
