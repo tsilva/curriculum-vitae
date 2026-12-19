@@ -288,6 +288,18 @@
       "alt": "Four sample files have different names but identical photos. Selecting Coast.png to keep leaves three copies totaling 9.1 MB in the preview of moves to the private _dupes folder.",
       "layout": "arena",
       "accent": "#77a6ff"
+    },
+    {
+      "repo": "agentscumm",
+      "name": "AgentSCUMM",
+      "label": "AI agents · MCP",
+      "summary": "I built the tools Codex used to solve puzzles and finish Flight of the Amazon Queen.",
+      "action": "View on GitHub",
+      "image": "/showcase/agentscumm.webp",
+      "video": "/showcase/agentscumm.mp4",
+      "alt": "Screenshots from a recorded Codex run show the agent combining two sheets, tying the rope to a radiator and escaping through the laundry chute. Rings highlight recorded clicks.",
+      "layout": "hud",
+      "accent": "#ffda65"
     }
   ],
   "pinned": [
