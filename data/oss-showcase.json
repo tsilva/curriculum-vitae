@@ -104,7 +104,7 @@
       "action": "Explore models",
       "image": "/showcase/modelarchviz.webp",
       "video": "/showcase/modelarchviz.mp4",
-      "alt": "Selecting attention and feed-forward layers in a Transformer highlights their code, then the view switches from PyTorch to JAX.",
+      "alt": "Expanding the first Transformer encoder layer and selecting its feed-forward network highlights the matching code in PyTorch, then JAX.",
       "layout": "arena",
       "accent": "#c4acff"
     },
@@ -249,7 +249,7 @@
       "action": "Try ModelViz",
       "image": "/showcase/modelviz.webp",
       "video": "/showcase/modelviz.mp4",
-      "alt": "ModelViz shows DistilGPT2’s 1,593 operators. Selecting an inferred attention block isolates 18 operators, including Softmax, which produces the attention weights.",
+      "alt": "ModelViz splits DistilGPT2’s attention block into 18 ONNX operators. Selecting Softmax highlights its connection to the block and opens the operator inspector.",
       "layout": "arena",
       "accent": "#64eee0"
     },
@@ -300,6 +300,18 @@
       "alt": "Screenshots from a recorded Codex run show the agent combining two sheets, tying the rope to a radiator and escaping through the laundry chute. Rings highlight recorded clicks.",
       "layout": "hud",
       "accent": "#ffda65"
+    },
+    {
+      "repo": "embeddingviz",
+      "name": "EmbeddingViz",
+      "label": "Machine learning · ONNX",
+      "summary": "I built a browser tool that maps words by meaning. Pick a point to see its closest matches.",
+      "action": "Try EmbeddingViz",
+      "image": "/showcase/embeddingviz.webp",
+      "video": "/showcase/embeddingviz.mp4",
+      "alt": "A rotating 3D plot of 912 examples switches to 2D. Selecting the nearest match for Fresh bread, Flatbread · Thyme, reveals the original text and its own nearest matches.",
+      "layout": "arena",
+      "accent": "#64e8fa"
     }
   ],
   "pinned": [
