@@ -532,6 +532,18 @@
       "alt": "Homewire brightens a simulated bulb to 80%, switches it to blue, then confirms it is already blue without sending another write.",
       "layout": "arena",
       "accent": "#7ed6ff"
+    },
+    {
+      "repo": "turbobench",
+      "name": "TurboBench",
+      "label": "Python · RL benchmarks",
+      "summary": "I built TurboBench to replay identical actions in two RL environments, compare every frame and measure the speedup.",
+      "action": "View on GitHub",
+      "image": "/showcase/turbobench.webp",
+      "video": "/showcase/turbobench.mp4",
+      "alt": "TurboBench compares Stable Retro and Breakout Turbo. All 5,914 frames in the replay excerpt match, with a median speedup of 362.3× across seven benchmark pairs.",
+      "layout": "arena",
+      "accent": "#ffd337"
     }
   ],
   "pinned": [
