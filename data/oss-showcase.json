@@ -472,6 +472,18 @@
       "alt": "Each dot represents one SmolTalk example. The five color-coded categories split into 900 training examples and 100 test examples.",
       "layout": "arena",
       "accent": "#65f1b6"
+    },
+    {
+      "repo": "popdesk",
+      "name": "PopDesk",
+      "label": "Python · Automation",
+      "summary": "I built a webhook that turns an HTTP request into a Windows notification. Now I can close the CI tab and let the build tell me when it’s done.",
+      "action": "View on GitHub",
+      "image": "/showcase/popdesk.webp",
+      "video": "/showcase/popdesk.mp4",
+      "alt": "A curl request sends a test result to PopDesk. A simulated Windows notification shows that all 14 tests passed.",
+      "layout": "arena",
+      "accent": "#72dcff"
     }
   ],
   "pinned": [
