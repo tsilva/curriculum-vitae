@@ -496,6 +496,18 @@
       "alt": "Papertrail reads a sample invoice’s QR code and renames the PDF and matching JSON file using the date, document type, issuer and total.",
       "layout": "arena",
       "accent": "#64d5ff"
+    },
+    {
+      "repo": "parselabs",
+      "name": "ParseLabs",
+      "label": "Python · Document AI",
+      "summary": "I built ParseLabs to extract lab results from PDFs. Review each value beside the original report, then track changes across visits.",
+      "action": "View on PyPI",
+      "image": "/showcase/parselabs.webp",
+      "video": "/showcase/parselabs.mp4",
+      "alt": "Five results are checked against highlighted rows in a synthetic lab report, then the dashboard shows glucose readings across five dates.",
+      "layout": "arena",
+      "accent": "#5eeede"
     }
   ],
   "pinned": [
