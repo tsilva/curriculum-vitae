@@ -412,6 +412,18 @@
       "alt": "A redacted Unilabs report lists glucose and urea reference ranges in mg/dL. The parser blocks a draft using mcg/dL and accepts the corrected units.",
       "layout": "arena",
       "accent": "#5cf1d2"
+    },
+    {
+      "repo": "gmailstream",
+      "name": "gmailstream",
+      "label": "Python · Gmail API",
+      "summary": "I built a CLI that saves Gmail attachments to disk. Run it again after a new receipt arrives and it downloads just that PDF.",
+      "action": "View on PyPI",
+      "image": "/showcase/gmailstream.webp",
+      "video": "/showcase/gmailstream.mp4",
+      "alt": "A sample inbox contains two PDF receipts. After a third arrives, gmailstream skips the two saved receipts and downloads only the new one.",
+      "layout": "arena",
+      "accent": "#ffd164"
     }
   ],
   "pinned": [
