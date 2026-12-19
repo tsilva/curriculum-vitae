@@ -388,6 +388,18 @@
       "alt": "The Webb, Artemis I and Mars Perseverance PDFs appear above a terminal replay of pdfpress compressing the batch by 65% with the screen preset.",
       "layout": "arena",
       "accent": "#76f5bf"
+    },
+    {
+      "repo": "llmstyler",
+      "name": "llmstyler",
+      "label": "Python · LLM fine-tuning",
+      "summary": "I built a pipeline that turns a voice guide into fine-tuning data. Here’s how Qwen answered the same Python question before and after training.",
+      "action": "View on GitHub",
+      "image": "/showcase/llmstyler.webp",
+      "video": "/showcase/llmstyler.mp4",
+      "alt": "Excerpts from one Qwen2.5 experiment. Both models wrote working Python. The base reply reached the 192-token cap and the QLoRA adapter finished in 86 tokens.",
+      "layout": "arena",
+      "accent": "#75e6b9"
     }
   ],
   "pinned": [
