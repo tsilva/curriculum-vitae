@@ -400,6 +400,18 @@
       "alt": "Excerpts from one Qwen2.5 experiment. Both models wrote working Python. The base reply reached the 192-token cap and the QLoRA adapter finished in 86 tokens.",
       "layout": "arena",
       "accent": "#75e6b9"
+    },
+    {
+      "repo": "parsemedicalexams",
+      "name": "parsemedicalexams",
+      "label": "Python · Document AI",
+      "summary": "I built a parser that turns medical PDFs into Markdown. Here it catches a 1,000× unit error I planted in a test draft.",
+      "action": "View on PyPI",
+      "image": "/showcase/parsemedicalexams.webp",
+      "video": "/showcase/parsemedicalexams.mp4",
+      "alt": "A redacted Unilabs report lists glucose and urea reference ranges in mg/dL. The parser blocks a draft using mcg/dL and accepts the corrected units.",
+      "layout": "arena",
+      "accent": "#5cf1d2"
     }
   ],
   "pinned": [
