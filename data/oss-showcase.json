@@ -424,6 +424,18 @@
       "alt": "A sample inbox contains two PDF receipts. After a third arrives, gmailstream skips the two saved receipts and downloads only the new one.",
       "layout": "arena",
       "accent": "#ffd164"
+    },
+    {
+      "repo": "unarch",
+      "name": "unarch",
+      "label": "Python · Command line",
+      "summary": "I built a CLI that finds and unpacks archives across a folder tree. One command extracts these three posters from ZIP, 7z and tar.gz files.",
+      "action": "View on PyPI",
+      "image": "/showcase/unarch.webp",
+      "video": "/showcase/unarch.mp4",
+      "alt": "An animated replay of unarch finding three archives in two subfolders and extracting PDF posters of Tokyo, Paris and Lisbon.",
+      "layout": "arena",
+      "accent": "#ffd050"
     }
   ],
   "pinned": [
