@@ -312,6 +312,18 @@
       "alt": "A rotating 3D plot of 912 examples switches to 2D. Selecting the nearest match for Fresh bread, Flatbread · Thyme, reveals the original text and its own nearest matches.",
       "layout": "arena",
       "accent": "#64e8fa"
+    },
+    {
+      "repo": "gymemu",
+      "name": "GymEmu",
+      "label": "PyTorch · Neural emulation",
+      "summary": "I trained a neural net on gameplay recordings. Give it eight frames and a move, and it predicts what happens next.",
+      "action": "View on GitHub",
+      "image": "/showcase/gymemu.webp",
+      "video": "/showcase/gymemu.mp4",
+      "alt": "GymEmu predicts successive frames from eight recorded frames. The same prediction branches into a return with left input and a miss with right input. Rings trace the ball.",
+      "layout": "arena",
+      "accent": "#5cf8dc"
     }
   ],
   "pinned": [
