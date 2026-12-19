@@ -508,6 +508,18 @@
       "alt": "Five results are checked against highlighted rows in a synthetic lab report, then the dashboard shows glucose readings across five dates.",
       "layout": "arena",
       "accent": "#5eeede"
+    },
+    {
+      "repo": "keyenv",
+      "name": "keyenv",
+      "label": "Python · macOS",
+      "summary": "I built keyenv to keep API keys in the macOS Keychain. It blocks launches when it finds a plaintext key in .env.",
+      "action": "View on GitHub",
+      "image": "/showcase/keyenv.webp",
+      "video": "/showcase/keyenv.mp4",
+      "alt": "keyenv blocks a launch because an API key is in .env. After the key is removed, it asks for one-time Keychain access.",
+      "layout": "arena",
+      "accent": "#61f9de"
     }
   ],
   "pinned": [
