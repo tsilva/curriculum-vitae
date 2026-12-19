@@ -273,19 +273,6 @@
     "commits": 0
   },
   {
-    "id": ".github",
-    "name": ".github",
-    "description": "🛠️ Shared reusable GitHub Actions workflows 🔧",
-    "stars": 0,
-    "forks": 0,
-    "language": null,
-    "updatedAt": "2026-11-11T14:15:56Z",
-    "createdAt": "2026-02-02T15:50:37Z",
-    "url": "https://github.com/tsilva/.github",
-    "homepageUrl": null,
-    "commits": 0
-  },
-  {
     "id": "llame",
     "name": "llame",
     "description": "💬 Private AI chats in your browser 🔒",

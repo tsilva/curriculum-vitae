@@ -27,6 +27,12 @@ test("REST mapping preserves the original output fields, filters and ordering", 
   assert.equal(QUERY.per_page, "100");
 });
 
+test("the shared .github repository stays out of the CV on refresh", () => {
+  const shared = { ...rows[0], name: ".github", html_url: "https://github.com/tsilva/.github" };
+  const result = processRepos(normalizePublicRepositories([shared, rows[0]]));
+  assert.deepEqual(result.map(repo => repo.name), ["alpha"]);
+});
+
 test("private, unrelated or malformed repository data fails closed", () => {
   for (const patch of [{ private: true }, { owner: { login: "other" } }, { stargazers_count: -1 }, { html_url: "https://example.invalid" }]) {
     assert.throws(() => normalizePublicRepositories([{ ...rows[0], ...patch }]));
