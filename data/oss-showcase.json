@@ -691,18 +691,18 @@
     }
   ],
   "pinned": [
-    "aigrounds",
     "agentbridge",
     "llame",
+    "runvault",
+    "aigrounds",
+    "agentdesk",
     "gradlab",
-    "scummweb",
+    "yomiru",
     "repoman",
-    "waxon",
-    "runbox",
-    "modelarchviz",
-    "aipit",
-    "agentbox",
-    "demosim"
+    "parselabs",
+    "scummweb",
+    "agentscumm",
+    "modelarchviz"
   ],
   "homepageOverrides": {
     "shelfer": null,

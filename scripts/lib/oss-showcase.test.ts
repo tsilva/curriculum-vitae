@@ -9,11 +9,12 @@ const repo = (name: string, year: number, stars: number) => ({
 });
 
 test("curation skips missing pins and keeps new repositories in descending activity order", () => {
-  const source = [repo("new", 2026, 1), repo("llame", 2024, 8), repo("other", 2025, 1), repo("aigrounds", 2023, 0)];
+  const [first, , third] = settings.pinned;
+  const source = [repo("new", 2026, 1), repo(third, 2024, 8), repo("other", 2025, 1), repo(first, 2023, 0)];
   const names = (order: "curated" | "recent" | "stars") => orderRepositories(source, order).map(r => r.name);
-  assert.deepEqual(names("curated"), ["aigrounds", "llame", "new", "other"]);
-  assert.deepEqual(names("recent"), ["new", "other", "llame", "aigrounds"]);
-  assert.deepEqual(names("stars"), ["llame", "new", "other", "aigrounds"]);
+  assert.deepEqual(names("curated"), [first, third, "new", "other"]);
+  assert.deepEqual(names("recent"), ["new", "other", third, first]);
+  assert.deepEqual(names("stars"), [third, "new", "other", first]);
   assert.equal(source[0].name, "new");
 });
 
