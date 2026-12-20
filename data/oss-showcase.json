@@ -676,6 +676,18 @@
       "alt": "Linger’s demo shows why an idle worker merits review, then filters for a Codex helper that may still hold saved chat state.",
       "layout": "arena",
       "accent": "#90e7fe"
+    },
+    {
+      "repo": "agentpong",
+      "name": "AgentPong",
+      "label": "Shell · macOS",
+      "summary": "I built a shortcut that jumps to the next coding agent that needs my attention, even across macOS workspaces.",
+      "action": "View on GitHub",
+      "image": "/showcase/agentpong.webp",
+      "video": "/showcase/agentpong.mp4",
+      "alt": "In a scripted demo, Alt+N cycles through Codex suggesting dark mode CSS, Claude Code checking a README and OpenCode asking to run API tests.",
+      "layout": "arena",
+      "accent": "#bca9ff"
     }
   ],
   "pinned": [
