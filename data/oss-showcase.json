@@ -664,6 +664,18 @@
       "alt": "Two sample emails labeled Work and Travel become linked tasks in separate Obsidian notes after confirmation. The unlabeled email stays in the inbox.",
       "layout": "arena",
       "accent": "#ccafff"
+    },
+    {
+      "repo": "linger",
+      "name": "Linger",
+      "label": "Python · macOS",
+      "summary": "I built a read-only process monitor that flags idle workers and explains which Codex helpers may still hold chat state.",
+      "action": "View on GitHub",
+      "image": "/showcase/linger.webp",
+      "video": "/showcase/linger.mp4",
+      "alt": "Linger’s demo shows why an idle worker merits review, then filters for a Codex helper that may still hold saved chat state.",
+      "layout": "arena",
+      "accent": "#90e7fe"
     }
   ],
   "pinned": [
