@@ -1,5 +1,18 @@
 [
   {
+    "id": "reshoot",
+    "name": "reshoot",
+    "description": "📸 Every angle, one product 📸",
+    "stars": 0,
+    "forks": 0,
+    "language": "TypeScript",
+    "updatedAt": "2026-12-18T16:36:55Z",
+    "createdAt": "2026-07-30T17:00:54Z",
+    "url": "https://github.com/tsilva/reshoot",
+    "homepageUrl": "https://reshoot.tsilva.eu",
+    "commits": 0
+  },
+  {
     "id": "riftburn",
     "name": "riftburn",
     "description": "🔥 Join a retro deathmatch or fight bots solo 💀",

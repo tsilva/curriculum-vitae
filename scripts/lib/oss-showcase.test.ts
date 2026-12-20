@@ -27,7 +27,14 @@ test("visible pins lead the catalog and related sites use the same public demo l
   for (const [name, url] of Object.entries(settings.homepageOverrides)) {
     if (!names.includes(name)) continue;
     assert.equal(publicGithubRepos.find(repo => repo.name === name)?.homepageUrl, url);
-    assert.equal(relatedSites.find(repo => repo.name === name)?.homepageUrl, url);
+    const related = relatedSites.find(repo => repo.name === name);
+    if (url === null) {
+      assert.equal(related, undefined);
+      const slide = featuredRepositories(publicGithubRepos).find(item => item.id === name);
+      if (slide) assert.equal(slide.homepage, null);
+    } else {
+      assert.equal(related?.homepageUrl, url);
+    }
   }
 });
 

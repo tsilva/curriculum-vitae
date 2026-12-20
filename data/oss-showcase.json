@@ -688,6 +688,18 @@
       "alt": "In a scripted demo, Alt+N cycles through Codex suggesting dark mode CSS, Claude Code checking a README and OpenCode asking to run API tests.",
       "layout": "arena",
       "accent": "#bca9ff"
+    },
+    {
+      "repo": "reshoot",
+      "name": "Reshoot",
+      "label": "AI · Product photography",
+      "summary": "I built Reshoot to turn an everyday product photo into eight studio views, estimating the angles the camera missed.",
+      "action": "View on GitHub",
+      "image": "/showcase/reshoot.webp",
+      "video": "/showcase/reshoot.mp4",
+      "alt": "A handbag, a blue mug and a linen doll appear alongside their original photos as Reshoot cycles through eight generated angles for each.",
+      "layout": "arena",
+      "accent": "#ffbc8f"
     }
   ],
   "pinned": [
@@ -705,6 +717,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "reshoot": null,
     "yomiru": "https://yomiru.tsilva.eu",
     "demolab": "https://demolab.tsilva.eu",
     "riftburn": "https://riftburn.tsilva.eu",

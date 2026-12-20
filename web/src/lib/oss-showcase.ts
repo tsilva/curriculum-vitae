@@ -23,7 +23,10 @@ export function orderRepositories(repos: readonly GitHubRepo[], order: Repositor
 export const publicGithubRepos = orderRepositories(
   githubRepos
     .filter(repo => !repo.name.startsWith("template-") && !repo.name.startsWith("sandbox-"))
-    .map(repo => ({ ...repo, homepageUrl: homepages.get(repo.name) ?? repo.homepageUrl })),
+    .map(repo => {
+      const override = homepages.get(repo.name);
+      return override === undefined ? repo : { ...repo, homepageUrl: override };
+    }),
   "curated"
 );
 
