@@ -688,42 +688,6 @@
       "alt": "In a scripted demo, Alt+N cycles through Codex suggesting dark mode CSS, Claude Code checking a README and OpenCode asking to run API tests.",
       "layout": "arena",
       "accent": "#bca9ff"
-    },
-    {
-      "repo": "reshoot",
-      "name": "Reshoot",
-      "label": "AI · Product photography",
-      "summary": "I built Reshoot to turn an everyday product photo into eight studio views, estimating the angles the camera missed.",
-      "action": "View on GitHub",
-      "image": "/showcase/reshoot.webp",
-      "video": "/showcase/reshoot.mp4",
-      "alt": "A handbag, a blue mug and a linen doll appear alongside their original photos as Reshoot cycles through eight generated angles for each.",
-      "layout": "arena",
-      "accent": "#ffbc8f"
-    },
-    {
-      "repo": "chatex",
-      "name": "Chatex",
-      "label": "AI · Live transcription",
-      "summary": "I built Chatex so up to six people can follow a conversation on their phones, with live captions labeled by speaker.",
-      "action": "View on GitHub",
-      "image": "/showcase/chatex.webp",
-      "video": "/showcase/chatex.mp4",
-      "alt": "In a scripted Chatex demo, three people join a room. Alex and Mia discuss a departing train in live captions, and Sam types “Run!”",
-      "layout": "arena",
-      "accent": "#92e8bb"
-    },
-    {
-      "repo": "shelfer",
-      "name": "Shelfer",
-      "label": "AI · Computer vision",
-      "summary": "I built Shelfer to match products with shelf prices in a photo and compare the cost per kilo across pack sizes.",
-      "action": "View on GitHub",
-      "image": "/showcase/shelfer.webp",
-      "video": "/showcase/shelfer.mp4",
-      "alt": "Shelfer reads cereal and tofu prices from supermarket photos. Two €2.99 tofu packs cost €11.96 and €14.95 per kilo.",
-      "layout": "arena",
-      "accent": "#d0f37b"
     }
   ],
   "pinned": [
