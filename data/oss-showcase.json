@@ -712,6 +712,18 @@
       "alt": "In a scripted Chatex demo, three people join a room. Alex and Mia discuss a departing train in live captions, and Sam types “Run!”",
       "layout": "arena",
       "accent": "#92e8bb"
+    },
+    {
+      "repo": "shelfer",
+      "name": "Shelfer",
+      "label": "AI · Computer vision",
+      "summary": "I built Shelfer to match products with shelf prices in a photo and compare the cost per kilo across pack sizes.",
+      "action": "View on GitHub",
+      "image": "/showcase/shelfer.webp",
+      "video": "/showcase/shelfer.mp4",
+      "alt": "Shelfer reads cereal and tofu prices from supermarket photos. Two €2.99 tofu packs cost €11.96 and €14.95 per kilo.",
+      "layout": "arena",
+      "accent": "#d0f37b"
     }
   ],
   "pinned": [
@@ -729,6 +741,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "shelfer": null,
     "chatex": null,
     "reshoot": null,
     "yomiru": "https://yomiru.tsilva.eu",
