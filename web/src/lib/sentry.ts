@@ -60,7 +60,7 @@ export const SENTRY_ENVIRONMENT =
   "development";
 
 export const SENTRY_RELEASE =
-  process.env.SENTRY_RELEASE ?? process.env.GIT_COMMIT_HASH;
+  process.env.SENTRY_BUILD_SHA || process.env.SENTRY_RELEASE || process.env.GIT_COMMIT_HASH;
 
 const explicitTraceSampleRate = parseNumber(
   process.env.NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE ??

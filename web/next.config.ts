@@ -23,6 +23,7 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
   });
 }
 
+const buildCommit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA;
 const useR2 = process.env.NEXT_R2 === "true";
 const cdn = "https://curriculum-vitae-r2.tsilva.eu/site-assets";
 const showcaseDir = join(process.cwd(), "public", "showcase");
@@ -41,6 +42,7 @@ const nextConfig: NextConfig = {
   output: "export",
   outputFileTracingRoot: join(process.cwd(), ".."),
   env: {
+    SENTRY_BUILD_SHA: buildCommit && /^[0-9a-f]{40}$/.test(buildCommit) ? buildCommit : "",
     SHOWCASE_HASHES: JSON.stringify(showcaseHashes),
     ASSET_CACHE_TOKEN:
       process.env.ASSET_CACHE_TOKEN ||

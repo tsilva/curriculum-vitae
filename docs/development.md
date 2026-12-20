@@ -35,6 +35,7 @@ pnpm run verify                # lint, build, and run smoke tests
 - `CV.md`, `web/src/data/cv-data.json`, and `web/src/data/github-data.json` are generated outputs. Regenerate them instead of hand-editing them.
 - Production serves [gallery and showcase media](project-showcase.md#production-media) and Next.js static assets directly from Cloudflare R2.
 - Browser metadata uses `NEXT_PUBLIC_SITE_URL`; analytics and Sentry use the variables documented in `web/.env.example`.
+- Hosted builds use the full deployed Git commit for the Sentry release across browser, server and edge. Local builds fall back to the configured release or local commit.
 - Local builds skip Sentry source-map uploads. GitHub Actions handles uploads before promotion.
 - The Next.js app is configured for static export with unoptimized images. `vercel.json` sets security/cache headers, redirects `tsilva.eu` to `www.tsilva.eu`, and redirects legacy `/galleries/*` links to the R2 gallery host.
 - The pnpm workspace uses `pnpm@10.27.0` for the root browser tooling and the web app. Each has a lockfile so the Production builder can install from `web/`.
