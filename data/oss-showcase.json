@@ -700,6 +700,18 @@
       "alt": "A handbag, a blue mug and a linen doll appear alongside their original photos as Reshoot cycles through eight generated angles for each.",
       "layout": "arena",
       "accent": "#ffbc8f"
+    },
+    {
+      "repo": "chatex",
+      "name": "Chatex",
+      "label": "AI · Live transcription",
+      "summary": "I built Chatex so up to six people can follow a conversation on their phones, with live captions labeled by speaker.",
+      "action": "View on GitHub",
+      "image": "/showcase/chatex.webp",
+      "video": "/showcase/chatex.mp4",
+      "alt": "In a scripted Chatex demo, three people join a room. Alex and Mia discuss a departing train in live captions, and Sam types “Run!”",
+      "layout": "arena",
+      "accent": "#92e8bb"
     }
   ],
   "pinned": [
@@ -717,6 +729,7 @@
     "demosim"
   ],
   "homepageOverrides": {
+    "chatex": null,
     "reshoot": null,
     "yomiru": "https://yomiru.tsilva.eu",
     "demolab": "https://demolab.tsilva.eu",

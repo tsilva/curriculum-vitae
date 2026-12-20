@@ -1,5 +1,18 @@
 [
   {
+    "id": "chatex",
+    "name": "chatex",
+    "description": "💬 Follow conversations with live captions 👥",
+    "stars": 0,
+    "forks": 0,
+    "language": "JavaScript",
+    "updatedAt": "2026-12-20T00:03:34Z",
+    "createdAt": "2026-10-01T09:04:33Z",
+    "url": "https://github.com/tsilva/chatex",
+    "homepageUrl": "https://chatex.tsilva.eu",
+    "commits": 0
+  },
+  {
     "id": "reshoot",
     "name": "reshoot",
     "description": "📸 Every angle, one product 📸",
