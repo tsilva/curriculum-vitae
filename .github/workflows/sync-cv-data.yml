@@ -91,6 +91,6 @@ jobs:
       contents: read
       statuses: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/cv-sync-publish.yml@3a190d5a126567328458551cd5d977e3b677eb63
+    uses: tsilva/.github/.github/workflows/cv-sync-publish.yml@0fe5660cbfb9aa3b9f701ea30fbdc08b6e043416
     with:
       data: ${{ needs.sync.outputs.data }}
