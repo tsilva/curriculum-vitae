@@ -66,7 +66,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/broker-cv.yml@e7832a2bc5ea79017e7bd51fa776a5fdfdc9ac7b
+    uses: tsilva/.github/.github/workflows/broker-cv.yml@1f0d2cb9dfc3910f73a2607d6ccdfaf5d2f6839a
     with:
       cache-contract: true
       full-handoff: ${{ needs.eligibility.outputs.incremental != 'true' }}
