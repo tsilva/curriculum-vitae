@@ -1,7 +1,23 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import test from "node:test";
 import settings from "../../data/oss-showcase.json";
-import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites } from "../../web/src/lib/oss-showcase";
+import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites, repositoryCard } from "../../web/src/lib/oss-showcase";
+
+test("each registered repository print has its own still and hover clip", () => {
+  const paths = new Set<string>();
+  for (const name of settings.prints) {
+    const card = repositoryCard(name);
+    assert.ok(card);
+    for (const path of [card.image, card.video]) {
+      assert.match(path, /^\/showcase\/oss-[a-z0-9-]+\.(webp|mp4)$/);
+      assert.ok(!paths.has(path), path);
+      assert.ok(existsSync(new URL("../../web/public" + path, import.meta.url)), path);
+      paths.add(path);
+    }
+  }
+  assert.equal(repositoryCard("new-repository-without-artwork"), undefined);
+});
 
 const repo = (name: string, year: number, stars: number) => ({
   id: name, name, stars, updatedAt: year + "-01-01T00:00:00Z", language: "Python",

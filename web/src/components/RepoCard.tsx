@@ -1,5 +1,7 @@
 import type { GitHubRepo } from "@/types/cv";
 import { getNormalizedTsilvaEuUrl } from "@/lib/url-utils";
+import { repositoryCard } from "@/lib/oss-showcase";
+import { ProjectPreview } from "./ProjectPreview";
 import { CornerBrackets } from "./CornerBrackets";
 
 interface RepoCardProps {
@@ -42,29 +44,16 @@ export function RepoCard({ repo, onClick }: RepoCardProps) {
   const homepageUrl = getNormalizedTsilvaEuUrl(repo.homepageUrl);
 
   return (
-    <div
+    <ProjectPreview
+      title={repo.name}
+      card={repositoryCard(repo.name)}
+      mediaClassName="relative -mx-5 -mt-5 mb-4 aspect-[119/47] bg-[#0b1626]"
       className="card-glow bg-surface border border-cyan/20 rounded-sm p-5 transition-all focus-within:border-cyan hover:border-cyan/40 hover:shadow-[0_0_20px_rgba(0,230,230,0.1),0_0_40px_rgba(0,230,230,0.05)] group flex flex-col relative h-full"
     >
       <CornerBrackets />
 
-      {homepageUrl && (
-        <a
-          href={homepageUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${repo.name} website`}
-          className="absolute top-4 right-4 z-10 inline-flex items-center justify-center rounded-sm border border-magenta/30 bg-surface/90 p-1.5 text-magenta transition-colors hover:border-magenta hover:bg-magenta/10 hover:text-cool-white"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
-            <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
-            <path d="M15 3h6v6" />
-            <path d="M10 14 21 3" />
-          </svg>
-        </a>
-      )}
-
       {/* Header: Name */}
-      <div className="mb-3 flex items-center gap-2 pr-10">
+      <div className="mb-3 flex items-center gap-2">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
@@ -78,6 +67,21 @@ export function RepoCard({ repo, onClick }: RepoCardProps) {
             {repo.name}<span className="sr-only"> details</span>
           </button>
         </h3>
+        {homepageUrl && (
+          <a
+            href={homepageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${repo.name} website`}
+            className="relative ml-auto shrink-0 z-10 inline-flex items-center justify-center rounded-sm border border-magenta/30 bg-surface/90 p-1.5 text-magenta transition-colors hover:border-magenta hover:bg-magenta/10 hover:text-cool-white"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4">
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+            </svg>
+          </a>
+        )}
       </div>
 
       {/* Description */}
@@ -104,6 +108,6 @@ export function RepoCard({ repo, onClick }: RepoCardProps) {
           <span className="text-cyan/75">updated</span> {formatDate(repo.updatedAt)}
         </div>
       </div>
-    </div>
+    </ProjectPreview>
   );
 }

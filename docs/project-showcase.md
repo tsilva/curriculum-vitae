@@ -84,4 +84,6 @@ The GitHub collector excludes `.github` and `dlab` from the CV catalog on every 
 
 Edit [oss-showcase.json](../data/oss-showcase.json) to change the open source section independently of the hero and library. List GitHub repository names in `pinned` in display order. The first page holds 12 cards. Missing pins are skipped. All other public entries follow by latest update. The **Recently updated** and **Most starred** views ignore pins. Language filters preserve the selected order.
 
+To illustrate a repository card, add its exact GitHub name to `prints` and place a matching `oss-<slug>.webp` and `oss-<slug>.mp4` in `web/public/showcase/`. Lowercase the name and replace each character outside `a-z`, `0-9` and hyphens with a hyphen. For example, `tsilva.eu` uses `oss-tsilva-eu.webp` and `oss-tsilva-eu.mp4`. Use the project card dimensions and playback format above. The grid uses the shared placeholder for newly discovered repositories until their artwork is registered.
+
 Use `homepageOverrides` for public demo URLs when GitHub lists an outdated homepage. Set a repository's override to `null` to hide a sign-in-only demo and keep its GitHub link. These overrides apply to the banner, cards, details, related sites and `/cv.json` across GitHub data refreshes. Remove an override when the upstream homepage is corrected.

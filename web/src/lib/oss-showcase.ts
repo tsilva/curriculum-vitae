@@ -7,6 +7,13 @@ export type RepositoryOrder = "curated" | "recent" | "stars";
 
 const pins = new Map(settings.pinned.map((name, index) => [name, index]));
 const homepages = new Map(Object.entries(settings.homepageOverrides));
+const prints = new Set(settings.prints);
+
+export function repositoryCard(name: string) {
+  if (!prints.has(name)) return undefined;
+  const path = "/showcase/oss-" + name.toLowerCase().replace(/[^a-z0-9-]/g, "-");
+  return { image: path + ".webp", video: path + ".mp4" };
+}
 
 export function orderRepositories(repos: readonly GitHubRepo[], order: RepositoryOrder) {
   return [...repos].sort((a, b) => {
