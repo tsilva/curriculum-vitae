@@ -36,11 +36,14 @@ Library cards use a shared placeholder until their project has a `card` entry in
 
 ```json
 "card": {
-  "image": "/showcase/card-crystal-clash.webp"
+  "image": "/showcase/card-crystal-clash.webp",
+  "video": "/showcase/card-crystal-clash.mp4"
 }
 ```
 
-Omit `card.video` to keep the print visible on hover and focus. Short silent clips play once on mouse entry or keyboard focus, then return to the image. Touch users can use the play button. Reduced motion and data saver suppress automatic playback.
+Pair each print with a silent 476 × 188 H.264 MP4 that opens and closes on the original artwork. The current clips run for 2.5 seconds at 24 fps. Omit `card.video` for a still card.
+
+Clips load on demand and play once on mouse entry or keyboard focus. Leaving the card, moving focus away or reaching the end restores the still. Touch users can tap Play. Reduced motion and data saver suppress automatic playback.
 
 - `overrides` supplies short names, summaries, labels, accent colors and media. A new slide uses its project title, client, summary and first gallery image by default, falling back to a video thumbnail or the project emoji. To customize an image, put the full-resolution cover in `web/public/showcase/` and set `image` to `/showcase/filename.webp` with descriptive `alt` text. Omit `layout` for standard cover cropping.
 - For a moving preview, add `"video": "/showcase/filename.mp4"` beside `image`. Use a short silent H.264 clip that shows the interaction within the eight-second slide. The media panel shows its background while playback starts and uses the cover when autoplay is disabled or the clip fails to load. Only the visible, active slide loads a clip. Reduced motion and browser data saver disable automatic video playback. The button on the media controls the preview independently of slide rotation. Remove `video` to return to a still.

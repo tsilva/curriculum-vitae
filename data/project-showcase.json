@@ -154,7 +154,8 @@
       "accent": "#ffdf51",
       "card": {
         "summary": "Kids coached soccer teams with code. My engine ran millions of matches.",
-        "image": "/showcase/card-byjus-coding-cup.webp"
+        "image": "/showcase/card-byjus-coding-cup.webp",
+        "video": "/showcase/card-byjus-coding-cup.mp4"
       }
     },
     "crystal-clash": {
@@ -164,7 +165,8 @@
       "video": "/showcase/crystal-clash.mp4",
       "card": {
         "summary": "Asynchronous multiplayer game with programmable battlebots.",
-        "image": "/showcase/card-crystal-clash.webp"
+        "image": "/showcase/card-crystal-clash.webp",
+        "video": "/showcase/card-crystal-clash.mp4"
       },
       "alt": "Crystal Clash blocks tell a bot to attack if it can or move to the nearest enemy, shown beside a battle in the shrinking arena.",
       "layout": "arena",
@@ -180,7 +182,8 @@
       "accent": "#71f8d3",
       "card": {
         "summary": "Kids used my 3D editor to design Minecraft mobs and code their behavior.",
-        "image": "/showcase/card-minecraft-editor.webp"
+        "image": "/showcase/card-minecraft-editor.webp",
+        "video": "/showcase/card-minecraft-editor.mp4"
       }
     },
     "help-agent": {
@@ -193,7 +196,8 @@
       "accent": "#79c6ff",
       "card": {
         "summary": "I built and tested Tynker’s AI assistant for parents and schools.",
-        "image": "/showcase/card-help-agent.webp"
+        "image": "/showcase/card-help-agent.webp",
+        "video": "/showcase/card-help-agent.mp4"
       }
     },
     "myswear-online-store": {
@@ -207,7 +211,8 @@
       "accent": "#ffdf51",
       "card": {
         "summary": "Custom footwear e-commerce platform for SWEAR.",
-        "image": "/showcase/card-myswear-online-store.webp"
+        "image": "/showcase/card-myswear-online-store.webp",
+        "video": "/showcase/card-myswear-online-store.mp4"
       }
     },
     "scummbench": {
@@ -220,7 +225,8 @@
       "accent": "#71f8d3",
       "card": {
         "summary": "I use classic adventure games to test how AI agents solve puzzles.",
-        "image": "/showcase/card-scummbench.webp"
+        "image": "/showcase/card-scummbench.webp",
+        "video": "/showcase/card-scummbench.mp4"
       }
     },
     "lynker": {
@@ -233,7 +239,8 @@
       "accent": "#43f3e7",
       "card": {
         "summary": "I built the messaging server behind Tynker’s live coding classes.",
-        "image": "/showcase/card-lynker.webp"
+        "image": "/showcase/card-lynker.webp",
+        "video": "/showcase/card-lynker.mp4"
       }
     },
     "academy-sports-live-fit": {
@@ -247,7 +254,8 @@
       "accent": "#d0ff44",
       "card": {
         "summary": "I fixed bugs in the MapMyFitness SDK for this iPhone fitness tracker.",
-        "image": "/showcase/card-academy-sports-live-fit.webp"
+        "image": "/showcase/card-academy-sports-live-fit.webp",
+        "video": "/showcase/card-academy-sports-live-fit.mp4"
       }
     },
     "block-ide-arcade-maker": {
@@ -262,7 +270,8 @@
       "card": {
         "name": "Arcade Maker",
         "summary": "Kids could remix and publish arcade games without writing code.",
-        "image": "/showcase/card-block-ide-arcade-maker.webp"
+        "image": "/showcase/card-block-ide-arcade-maker.webp",
+        "video": "/showcase/card-block-ide-arcade-maker.mp4"
       }
     },
     "live-classes": {
@@ -275,7 +284,8 @@
       "accent": "#63ead7",
       "card": {
         "summary": "Teachers could explain a lesson and help students code in one video call.",
-        "image": "/showcase/card-live-classes.webp"
+        "image": "/showcase/card-live-classes.webp",
+        "video": "/showcase/card-live-classes.mp4"
       }
     },
     "quizzer": {
@@ -288,7 +298,8 @@
       "accent": "#49e8dc",
       "card": {
         "summary": "MDX-based assessment platform with interactive coding exercises.",
-        "image": "/showcase/card-quizzer.webp"
+        "image": "/showcase/card-quizzer.webp",
+        "video": "/showcase/card-quizzer.mp4"
       }
     },
     "coaching-system": {
@@ -301,7 +312,8 @@
       "accent": "#6eeac5",
       "card": {
         "summary": "Lesson scheduling, student progress tracking and feedback tools for teachers.",
-        "image": "/showcase/card-coaching-system.webp"
+        "image": "/showcase/card-coaching-system.webp",
+        "video": "/showcase/card-coaching-system.mp4"
       }
     },
     "collaborative-learning-system": {
@@ -315,7 +327,8 @@
       "accent": "#44f9ed",
       "card": {
         "summary": "Students could share projects, chat and comment on each other’s code.",
-        "image": "/showcase/card-collaborative-learning-system.webp"
+        "image": "/showcase/card-collaborative-learning-system.webp",
+        "video": "/showcase/card-collaborative-learning-system.mp4"
       }
     },
     "block-ide-version-30": {
@@ -329,7 +342,8 @@
       "accent": "#55edce",
       "card": {
         "summary": "I redesigned Tynker’s editor so kids could build and play their own levels.",
-        "image": "/showcase/card-block-ide-version-30.webp"
+        "image": "/showcase/card-block-ide-version-30.webp",
+        "video": "/showcase/card-block-ide-version-30.mp4"
       }
     },
     "computer-capers": {
@@ -342,7 +356,8 @@
       "accent": "#ffdc47",
       "card": {
         "summary": "At 12, I wrote an Amiga adventure game that Amiga Format reviewed.",
-        "image": "/showcase/card-computer-capers.webp"
+        "image": "/showcase/card-computer-capers.webp",
+        "video": "/showcase/card-computer-capers.mp4"
       }
     },
     "minecraft-education-edition-integration": {
@@ -357,7 +372,8 @@
       "card": {
         "name": "Minecraft Education",
         "summary": "In-game block programming for Minecraft Education Edition.",
-        "image": "/showcase/card-minecraft-education-edition-integration.webp"
+        "image": "/showcase/card-minecraft-education-edition-integration.webp",
+        "video": "/showcase/card-minecraft-education-edition-integration.mp4"
       }
     },
     "mythicraft": {
@@ -370,7 +386,8 @@
       "accent": "#cba7ff",
       "card": {
         "summary": "Minecraft modding course with an embedded 3D editor.",
-        "image": "/showcase/card-mythicraft.webp"
+        "image": "/showcase/card-mythicraft.webp",
+        "video": "/showcase/card-mythicraft.mp4"
       }
     },
     "kaboom": {
@@ -383,7 +400,8 @@
       "accent": "#ff8375",
       "card": {
         "summary": "Timed puzzle game for iOS, tvOS and watchOS.",
-        "image": "/showcase/card-kaboom.webp"
+        "image": "/showcase/card-kaboom.webp",
+        "video": "/showcase/card-kaboom.mp4"
       }
     },
     "karl-kustomize": {
@@ -396,7 +414,8 @@
       "accent": "#ffafbf",
       "card": {
         "summary": "Custom sneaker e-commerce platform for Karl Lagerfeld.",
-        "image": "/showcase/card-karl-kustomize.webp"
+        "image": "/showcase/card-karl-kustomize.webp",
+        "video": "/showcase/card-karl-kustomize.mp4"
       }
     },
     "lugar-da-joia": {
@@ -409,7 +428,8 @@
       "accent": "#deaeff",
       "card": {
         "summary": "First e-commerce platform for a Portuguese jewelry chain.",
-        "image": "/showcase/card-lugar-da-joia.webp"
+        "image": "/showcase/card-lugar-da-joia.webp",
+        "video": "/showcase/card-lugar-da-joia.mp4"
       }
     },
     "myswear-harrods-holographic-pyramid": {
@@ -424,7 +444,8 @@
       "card": {
         "name": "MYSWEAR at Harrods",
         "summary": "Harrods shoppers could preview custom shoes as holograms before ordering.",
-        "image": "/showcase/card-myswear-harrods-holographic-pyramid.webp"
+        "image": "/showcase/card-myswear-harrods-holographic-pyramid.webp",
+        "video": "/showcase/card-myswear-harrods-holographic-pyramid.mp4"
       }
     },
     "tynker-php-mongodb-odm": {
@@ -439,7 +460,8 @@
       "card": {
         "name": "PHP MongoDB ODM",
         "summary": "A custom mapper connected Tynker’s legacy PHP code to MongoDB.",
-        "image": "/showcase/card-tynker-php-mongodb-odm.webp"
+        "image": "/showcase/card-tynker-php-mongodb-odm.webp",
+        "video": "/showcase/card-tynker-php-mongodb-odm.mp4"
       }
     },
     "windows-dev-center-app-middleware-partners": {
@@ -454,7 +476,8 @@
       "card": {
         "name": "Middleware Partners",
         "summary": "Microsoft partners could list their middleware in Windows Dev Center.",
-        "image": "/showcase/card-windows-dev-center-app-middleware-partners.webp"
+        "image": "/showcase/card-windows-dev-center-app-middleware-partners.webp",
+        "video": "/showcase/card-windows-dev-center-app-middleware-partners.mp4"
       }
     },
     "details-pal": {
@@ -467,7 +490,8 @@
       "accent": "#74f7db",
       "card": {
         "summary": "A Bluetooth collar sent daily activity data to a dog owner’s iPhone.",
-        "image": "/showcase/card-details-pal.webp"
+        "image": "/showcase/card-details-pal.webp",
+        "video": "/showcase/card-details-pal.mp4"
       }
     },
     "dont-mess-with-texas-report-a-litterer": {
@@ -482,7 +506,8 @@
       "card": {
         "name": "Don’t Mess With Texas",
         "summary": "Drivers could report littering to the Texas Department of Transportation.",
-        "image": "/showcase/card-dont-mess-with-texas-report-a-litterer.webp"
+        "image": "/showcase/card-dont-mess-with-texas-report-a-litterer.webp",
+        "video": "/showcase/card-dont-mess-with-texas-report-a-litterer.mp4"
       }
     },
     "energi-coach": {
@@ -495,7 +520,8 @@
       "accent": "#ffb663",
       "card": {
         "summary": "Work-life balance app for iPhone and Apple Watch.",
-        "image": "/showcase/card-energi-coach.webp"
+        "image": "/showcase/card-energi-coach.webp",
+        "video": "/showcase/card-energi-coach.mp4"
       }
     },
     "speakwrite": {
@@ -508,7 +534,8 @@
       "accent": "#ff857e",
       "card": {
         "summary": "Users could record audio on an iPhone and send it for human transcription.",
-        "image": "/showcase/card-speakwrite.webp"
+        "image": "/showcase/card-speakwrite.webp",
+        "video": "/showcase/card-speakwrite.mp4"
       }
     },
     "talkit": {
@@ -521,7 +548,8 @@
       "accent": "#ffce27",
       "card": {
         "summary": "iOS social network for sharing voice messages.",
-        "image": "/showcase/card-talkit.webp"
+        "image": "/showcase/card-talkit.webp",
+        "video": "/showcase/card-talkit.mp4"
       }
     },
     "topshelf": {
@@ -534,7 +562,8 @@
       "accent": "#ff8899",
       "card": {
         "summary": "On-demand alcohol delivery app with payment and fleet management integration.",
-        "image": "/showcase/card-topshelf.webp"
+        "image": "/showcase/card-topshelf.webp",
+        "video": "/showcase/card-topshelf.mp4"
       }
     },
     "us-likey": {
@@ -547,7 +576,8 @@
       "accent": "#c7fa38",
       "card": {
         "summary": "People could share their favorite products, places and foods with friends.",
-        "image": "/showcase/card-us-likey.webp"
+        "image": "/showcase/card-us-likey.webp",
+        "video": "/showcase/card-us-likey.mp4"
       }
     },
     "win-atlas": {
@@ -560,7 +590,8 @@
       "accent": "#ffb43d",
       "card": {
         "summary": "Career quizzes helped people explore jobs that matched their interests.",
-        "image": "/showcase/card-win-atlas.webp"
+        "image": "/showcase/card-win-atlas.webp",
+        "video": "/showcase/card-win-atlas.mp4"
       }
     },
     "active-heroes": {
@@ -573,7 +604,8 @@
       "accent": "#ff8080",
       "card": {
         "summary": "People could track workouts and share them to raise funds for veterans.",
-        "image": "/showcase/card-active-heroes.webp"
+        "image": "/showcase/card-active-heroes.webp",
+        "video": "/showcase/card-active-heroes.mp4"
       }
     },
     "furtile": {
@@ -586,7 +618,8 @@
       "accent": "#ffbd89",
       "card": {
         "summary": "I built an iPhone app and backend to connect pet owners with breeders.",
-        "image": "/showcase/card-furtile.webp"
+        "image": "/showcase/card-furtile.webp",
+        "video": "/showcase/card-furtile.mp4"
       }
     },
     "knod": {
@@ -599,7 +632,8 @@
       "accent": "#ffcf4c",
       "card": {
         "summary": "iOS Social Network for Media Discovery and Recommendations.",
-        "image": "/showcase/card-knod.webp"
+        "image": "/showcase/card-knod.webp",
+        "video": "/showcase/card-knod.mp4"
       }
     },
     "map-my-fitness-challenges": {
@@ -614,7 +648,8 @@
       "card": {
         "name": "MapMyFitness",
         "summary": "I added fitness challenges, weight tracking and sleep logs to the app.",
-        "image": "/showcase/card-map-my-fitness-challenges.webp"
+        "image": "/showcase/card-map-my-fitness-challenges.webp",
+        "video": "/showcase/card-map-my-fitness-challenges.mp4"
       }
     },
     "project-capture": {
@@ -627,7 +662,8 @@
       "accent": "#55eaff",
       "card": {
         "summary": "I fixed bugs in an iPhone app that let people report UFO sightings.",
-        "image": "/showcase/card-project-capture.webp"
+        "image": "/showcase/card-project-capture.webp",
+        "video": "/showcase/card-project-capture.mp4"
       }
     },
     "randid": {
@@ -640,7 +676,8 @@
       "accent": "#ff7189",
       "card": {
         "summary": "Send a photo and get a random picture back from another person.",
-        "image": "/showcase/card-randid.webp"
+        "image": "/showcase/card-randid.webp",
+        "video": "/showcase/card-randid.mp4"
       }
     },
     "valettab": {
@@ -653,7 +690,8 @@
       "accent": "#ffd595",
       "card": {
         "summary": "Drivers could request their car from the valet using their phone.",
-        "image": "/showcase/card-valettab.webp"
+        "image": "/showcase/card-valettab.webp",
+        "video": "/showcase/card-valettab.mp4"
       }
     },
     "wego": {
@@ -666,7 +704,8 @@
       "accent": "#b9f749",
       "card": {
         "summary": "I built an iPhone app that worked with several affordable fitness trackers.",
-        "image": "/showcase/card-wego.webp"
+        "image": "/showcase/card-wego.webp",
+        "video": "/showcase/card-wego.mp4"
       }
     },
     "china-pro-tools": {
@@ -679,7 +718,8 @@
       "accent": "#b4dc64",
       "card": {
         "summary": "I built a tool to help exporters analyze trade figures for China.",
-        "image": "/showcase/card-china-pro-tools.webp"
+        "image": "/showcase/card-china-pro-tools.webp",
+        "video": "/showcase/card-china-pro-tools.mp4"
       }
     },
     "clockadoodle": {
@@ -692,7 +732,8 @@
       "accent": "#ffb74c",
       "card": {
         "summary": "I worked on an iPhone alarm clock that played YouTube videos.",
-        "image": "/showcase/card-clockadoodle.webp"
+        "image": "/showcase/card-clockadoodle.webp",
+        "video": "/showcase/card-clockadoodle.mp4"
       }
     },
     "discover-your-city": {
@@ -705,7 +746,8 @@
       "accent": "#f3d529",
       "card": {
         "summary": "iOS Travel Guide for Architecture Enthusiasts.",
-        "image": "/showcase/card-discover-your-city.webp"
+        "image": "/showcase/card-discover-your-city.webp",
+        "video": "/showcase/card-discover-your-city.mp4"
       }
     },
     "rocklobby": {
@@ -718,7 +760,8 @@
       "accent": "#55d9e8",
       "card": {
         "summary": "Fans could find shows and buy tickets while artists booked venues.",
-        "image": "/showcase/card-rocklobby.webp"
+        "image": "/showcase/card-rocklobby.webp",
+        "video": "/showcase/card-rocklobby.mp4"
       }
     },
     "rocklobby-ios-app": {
@@ -733,7 +776,8 @@
       "card": {
         "name": "Rocklobby for iOS",
         "summary": "I built the iPhone client for a music network linking fans and artists.",
-        "image": "/showcase/card-rocklobby-ios-app.webp"
+        "image": "/showcase/card-rocklobby-ios-app.webp",
+        "video": "/showcase/card-rocklobby-ios-app.mp4"
       }
     },
     "fresh-deck-poker": {
@@ -746,7 +790,8 @@
       "accent": "#e6b6ff",
       "card": {
         "summary": "I built account management tools for an online multiplayer poker game.",
-        "image": "/showcase/card-fresh-deck-poker.webp"
+        "image": "/showcase/card-fresh-deck-poker.webp",
+        "video": "/showcase/card-fresh-deck-poker.mp4"
       }
     },
     "parfois-b2b-portal": {
@@ -759,7 +804,8 @@
       "accent": "#f7bd95",
       "card": {
         "summary": "The portal handled messages and transactions for the accessories brand.",
-        "image": "/showcase/card-parfois-b2b-portal.webp"
+        "image": "/showcase/card-parfois-b2b-portal.webp",
+        "video": "/showcase/card-parfois-b2b-portal.mp4"
       }
     },
     "bargania": {
@@ -772,7 +818,8 @@
       "accent": "#5befbd",
       "card": {
         "summary": "People could compare daily deals from several providers in one place.",
-        "image": "/showcase/card-bargania.webp"
+        "image": "/showcase/card-bargania.webp",
+        "video": "/showcase/card-bargania.mp4"
       }
     },
     "a-la-carte": {
@@ -785,7 +832,8 @@
       "accent": "#ffac98",
       "card": {
         "summary": "Diners could search nearby restaurants by dish and price range.",
-        "image": "/showcase/card-a-la-carte.webp"
+        "image": "/showcase/card-a-la-carte.webp",
+        "video": "/showcase/card-a-la-carte.mp4"
       }
     },
     "mariachi": {
@@ -798,7 +846,8 @@
       "accent": "#ffcb64",
       "card": {
         "summary": "I built the physics engine and 3D model importer for a mobile arcade game.",
-        "image": "/showcase/card-mariachi.webp"
+        "image": "/showcase/card-mariachi.webp",
+        "video": "/showcase/card-mariachi.mp4"
       }
     },
     "panzerini": {
@@ -811,7 +860,8 @@
       "accent": "#ffdc70",
       "card": {
         "summary": "Programmers wrote AI for competing bots in this game built in 48 hours.",
-        "image": "/showcase/card-panzerini.webp"
+        "image": "/showcase/card-panzerini.webp",
+        "video": "/showcase/card-panzerini.mp4"
       }
     },
     "schoooools": {
@@ -824,7 +874,8 @@
       "accent": "#74d8fc",
       "card": {
         "summary": "Students, parents and teachers could share schoolwork in one place.",
-        "image": "/showcase/card-schoooools.webp"
+        "image": "/showcase/card-schoooools.webp",
+        "video": "/showcase/card-schoooools.mp4"
       }
     },
     "take-the-bill": {
@@ -837,7 +888,8 @@
       "accent": "#8edfff",
       "card": {
         "summary": "I worked on an invoicing app that companies ran in private clouds.",
-        "image": "/showcase/card-take-the-bill.webp"
+        "image": "/showcase/card-take-the-bill.webp",
+        "video": "/showcase/card-take-the-bill.mp4"
       }
     },
     "colony-framework": {
@@ -850,7 +902,8 @@
       "accent": "#8fcfff",
       "card": {
         "summary": "Developers could load and remove plugins without restarting the server.",
-        "image": "/showcase/card-colony-framework.webp"
+        "image": "/showcase/card-colony-framework.webp",
+        "video": "/showcase/card-colony-framework.mp4"
       }
     },
     "frontdoor": {
@@ -863,7 +916,8 @@
       "accent": "#65ceff",
       "card": {
         "summary": "I built both the interface and backend for an online point of sale system.",
-        "image": "/showcase/card-frontdoor.webp"
+        "image": "/showcase/card-frontdoor.webp",
+        "video": "/showcase/card-frontdoor.mp4"
       }
     },
     "mch-workflow-helpdesk-innovation": {
@@ -878,7 +932,8 @@
       "card": {
         "name": "MCH Helpdesk",
         "summary": "Our team built a shared knowledge base for help desk staff.",
-        "image": "/showcase/card-mch-workflow-helpdesk-innovation.webp"
+        "image": "/showcase/card-mch-workflow-helpdesk-innovation.webp",
+        "video": "/showcase/card-mch-workflow-helpdesk-innovation.mp4"
       }
     },
     "nihonaid": {
@@ -891,7 +946,8 @@
       "accent": "#ffb1b8",
       "card": {
         "summary": "I built a study tool that introduced kanji in order of complexity.",
-        "image": "/showcase/card-nihonaid.webp"
+        "image": "/showcase/card-nihonaid.webp",
+        "video": "/showcase/card-nihonaid.mp4"
       }
     },
     "clube-de-karate-da-maia": {
@@ -905,7 +961,8 @@
       "accent": "#ff9782",
       "card": {
         "summary": "I built a Joomla website for the karate club where I trained.",
-        "image": "/showcase/card-clube-de-karate-da-maia.webp"
+        "image": "/showcase/card-clube-de-karate-da-maia.webp",
+        "video": "/showcase/card-clube-de-karate-da-maia.mp4"
       }
     },
     "neuralj": {
@@ -918,7 +975,8 @@
       "accent": "#47fae2",
       "card": {
         "summary": "I created an open source Java library for building neural networks.",
-        "image": "/showcase/card-neuralj.webp"
+        "image": "/showcase/card-neuralj.webp",
+        "video": "/showcase/card-neuralj.mp4"
       }
     },
     "clube-do-paiva": {
@@ -931,7 +989,8 @@
       "accent": "#6de6ed",
       "card": {
         "summary": "Adventure Sports Company Website.",
-        "image": "/showcase/card-clube-do-paiva.webp"
+        "image": "/showcase/card-clube-do-paiva.webp",
+        "video": "/showcase/card-clube-do-paiva.mp4"
       }
     },
     "european-student-moon-orbiter": {
@@ -946,7 +1005,8 @@
       "card": {
         "name": "Student Moon Orbiter",
         "summary": "I led the student team writing software for the orbiter’s data handler.",
-        "image": "/showcase/card-european-student-moon-orbiter.webp"
+        "image": "/showcase/card-european-student-moon-orbiter.webp",
+        "video": "/showcase/card-european-student-moon-orbiter.mp4"
       }
     }
   },
