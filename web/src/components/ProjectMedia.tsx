@@ -1,3 +1,6 @@
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
+import { DemoPlayer } from "./DemoPlayer";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
@@ -5,16 +8,17 @@ import type { Presentation } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
 
 interface ProjectMediaProps {
-  project: Project;
+  title: string;
+  immersive?: boolean;
+  gallery?: Project["gallery"];
   presentation?: Presentation;
-  onGallery: (button: HTMLButtonElement) => void;
+  onGallery?: (button: HTMLButtonElement) => void;
 }
 
-export function ProjectMedia({ project, presentation, onGallery }: ProjectMediaProps) {
+export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive }: ProjectMediaProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
-  const gallery = project.gallery ?? [];
   const hasDemo = !!presentation?.video;
   const count = gallery.length + Number(hasDemo);
   if (!count) return null;
@@ -26,11 +30,48 @@ export function ProjectMedia({ project, presentation, onGallery }: ProjectMediaP
   const cover = media
     ? media.type === "image" ? media.path : media.thumbnail
     : presentation?.image && versionedAssetPath(presentation.image);
-  const label = media ? `${project.title} media ${index + 1 - Number(hasDemo)}` : `${project.title} demo`;
+  const label = media ? `${title} media ${index + 1 - Number(hasDemo)}` : `${title} demo`;
 
   function step(direction: number) {
     setPlaying(false);
     setIndex((index + direction + count) % count);
+  }
+
+  if (immersive) {
+    return (
+      <div role="group" aria-label={`${title} media`}
+        className="relative aspect-[18/11] bg-black border-b border-[#47617a]"
+        onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey || document.fullscreenElement) return;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            step(event.key === "ArrowLeft" ? -1 : 1);
+          }
+        }}>
+        {video ? (
+          <DemoPlayer key={video} src={video} poster={cover} label={label} />
+        ) : cover && (
+          <a href={cover} target="_blank" rel="noopener noreferrer" aria-label={`Full size ${label}`}>
+            <Image key={cover} src={cover} alt={label} fill unoptimized className="object-contain" />
+          </a>
+        )}
+        {count > 1 && (
+          <>
+            <span aria-live="polite" aria-atomic="true"
+              className="absolute left-2 top-2 sm:left-4 sm:top-4 bg-black/70 px-2 py-1 font-mono text-xs sm:text-sm text-white">
+              {String(index + 1).padStart(2, "0")} / {count}
+            </span>
+            {[-1, 1].map(direction => (
+              <button key={direction} type="button" aria-label={`${direction < 0 ? "Previous" : "Next"} media for ${title}`}
+                onClick={() => step(direction)}
+                className={`absolute top-1/2 -translate-y-1/2 grid place-items-center size-11 bg-base/80 border border-cyan/70 text-cyan hover:bg-base cursor-pointer ${direction < 0 ? "left-1" : "right-1"}`}>
+                {direction < 0 ? <CaretLeftIcon size={22} /> : <CaretRightIcon size={22} />}
+              </button>
+            ))}
+          </>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -58,18 +99,18 @@ export function ProjectMedia({ project, presentation, onGallery }: ProjectMediaP
           </>
         )}
       </div>
-      <div className="flex items-center px-1 sm:px-3 text-xs font-mono text-steel-dim min-h-11">
+      <div className="flex items-center justify-between gap-1 flex-wrap px-1 text-[11px] font-mono text-steel-dim min-h-11">
         <span aria-live="polite" className="tabular-nums">
           {media ? `${media.type === "video" ? "Video" : "Image"} ${index + 1 - Number(hasDemo)}/${gallery.length}` : "Demo"}
         </span>
-        {gallery.length > 0 && (
-          <button type="button" className="ml-auto px-1 min-h-11 text-cyan cursor-pointer hover:underline"
+        {gallery.length > 0 && onGallery && (
+          <button type="button" className="px-1 min-h-11 text-cyan cursor-pointer hover:underline"
             onClick={event => { player.current?.pause(); onGallery(event.currentTarget); }} aria-haspopup="dialog"
-            aria-label={`Open ${project.title} gallery`}>Gallery ({gallery.length})</button>
+            aria-label={`Open ${title} gallery`}>Gallery ({gallery.length})</button>
         )}
         {count > 1 && [-1, 1].map(direction => (
-          <button key={direction} type="button" className="text-xl text-cyan hover:bg-cyan/10 cursor-pointer size-11"
-            aria-label={`${direction < 0 ? "Previous" : "Next"} media for ${project.title}`}
+          <button key={direction} type="button" className="text-xl text-cyan hover:bg-cyan/10 cursor-pointer w-8 h-11"
+            aria-label={`${direction < 0 ? "Previous" : "Next"} media for ${title}`}
             onClick={() => step(direction)}>{direction < 0 ? "←" : "→"}</button>
         ))}
       </div>

@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Fragment, useState, useMemo, useEffect, useRef, useCallback, useLayoutEffect } from "react";
+import { useState, useMemo, useEffect, useRef, useEffectEvent, useLayoutEffect } from "react";
 import type { Project } from "@/types/cv";
 import { cvData } from "@/lib/cv-data";
+import { CardCell, gridClass, useCardGrid, type GridSelection } from "./CardGrid";
 import { FilterBar } from "./FilterBar";
 import { ProjectStory } from "./ProjectStory";
 import { ProjectCard } from "./ProjectCard";
@@ -54,7 +55,7 @@ function combinedGallery(): Project {
   };
 }
 
-export function Projects() {
+export function Projects(selection: GridSelection) {
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
   // Keep the search query between visits, but fetch the browser only on first open.
   const [isTechBrowserOpen, setIsTechBrowserOpen] = useState<boolean | null>(null);
@@ -83,71 +84,51 @@ export function Projects() {
   }, [order, selectedTechs, topic]);
 
   const isFiltered = topic !== null || selectedTechs.length > 0;
-  const toolbar = useRef<HTMLDivElement>(null);
+  const { grid, toolbar, selectedId, select, reset } = useCardGrid(selection);
   const list = useRef<HTMLDivElement>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
   const previousList = useRef(filtered);
 
-  const reveal = useCallback((element: HTMLElement) => {
-    const inset = (toolbar.current?.offsetHeight ?? 0) + 16;
-    // Keep the selected row in view when the story fits below it.
-    const spare = innerHeight - inset - element.offsetHeight - 80;
-    const rowHeight = element.previousElementSibling?.getBoundingClientRect().height ?? 0;
-    const peek = spare > 200 ? Math.min(spare, rowHeight + 20) : 0;
-    const distance = element.getBoundingClientRect().top - inset - peek;
-    const smooth = Math.abs(distance) < innerHeight * 1.5 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.focus({ preventScroll: true });
-    window.scrollBy({ top: distance, behavior: smooth ? "smooth" : "instant" });
-  }, []);
-
-  const jump = useCallback((id: string) => {
-    const open = document.getElementById("story-" + id);
-    if (open) return reveal(open);
+  function jump(id: string) {
     if (!library.curated.some(project => project.id === id)) return;
-    if (!document.getElementById("project-" + id)) {
+    if (!filtered.some(project => project.id === id)) {
       // Featured and related projects can fall outside the current filters.
       setTopic(null);
       setSelectedTechs([]);
     }
     window.history.replaceState(null, "", "#project-" + id);
-    setSelectedId(id);
-  }, [reveal]);
+    select(id);
+  }
 
   useLayoutEffect(() => {
     const changed = previousList.current !== filtered;
     previousList.current = filtered;
-    const panel = selectedId && document.getElementById("story-" + selectedId);
-    if (panel) {
-      reveal(panel);
-    } else if (changed && list.current && list.current.getBoundingClientRect().top < 0) {
+    if (!selectedId && changed && list.current && list.current.getBoundingClientRect().top < 0) {
       window.scrollBy({
         top: list.current.getBoundingClientRect().top - (toolbar.current?.offsetHeight ?? 0) - 16,
         behavior: "instant",
       });
     }
-  }, [filtered, selectedId, reveal]);
+  }, [filtered, selectedId, toolbar]);
 
   function clearSelection() {
     if (location.hash.startsWith("#project-")) window.history.replaceState(null, "", "#projects");
-    setSelectedId(null);
+    reset();
   }
 
   function closeStory() {
-    const button = document.getElementById("project-" + selectedId);
-    clearSelection();
-    if (!button) return;
-    button.focus({ preventScroll: true });
-    button.closest("article")?.scrollIntoView({ block: "center", behavior: "instant" });
+    window.history.replaceState(null, "", "#projects");
+    select(null);
   }
 
+  const followProject = useEffectEvent(() => {
+    if (location.hash.startsWith("#project-")) jump(location.hash.slice(9));
+  });
+
   useEffect(() => {
-    const followProject = () => {
-      if (location.hash.startsWith("#project-")) jump(location.hash.slice(9));
-    };
     followProject();
     window.addEventListener("hashchange", followProject);
     return () => window.removeEventListener("hashchange", followProject);
-  }, [jump]);
+  }, []);
 
   const handleTechSelect = (tech: string | null) => {
     clearSelection();
@@ -257,17 +238,16 @@ export function Projects() {
           {filtered.length} {isFiltered ? "matching projects" : "projects"}
           {isFiltered && <span className="text-cyan ml-2">({library.newest.length} total)</span>}
         </p>
-        {/* Dense placement fills the rest of the selected row above its full-width story. */}
-        <div className="grid grid-flow-row-dense grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map(project => (
-            <Fragment key={project.id}>
-              <ProjectCard project={project} expanded={selectedId === project.id}
-                onClick={() => selectedId === project.id ? closeStory() : jump(project.id)} />
-              {selectedId === project.id && (
-                <ProjectStory project={project} onClose={closeStory} onJump={jump}
-                  onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />
-              )}
-            </Fragment>
+        <div ref={grid} className={gridClass}>
+          {filtered.map((project, index) => (
+            <CardCell key={project.id} id={project.id} index={index} expanded={selectedId === project.id}>
+              <ProjectCard project={project} onClick={() => jump(project.id)}>
+                {selectedId === project.id ? (
+                  <ProjectStory project={project} onClose={closeStory} onJump={jump}
+                    onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />
+                ) : null}
+              </ProjectCard>
+            </CardCell>
           ))}
         </div>
       </div>

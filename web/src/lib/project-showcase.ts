@@ -13,6 +13,7 @@ export interface Presentation {
   alt?: string;
   layout?: string;
   accent?: string;
+  detailTechnologies?: string[];
 }
 
 export const overrides: Record<string, Presentation> = settings.overrides;

@@ -352,6 +352,82 @@ test("mobile project links open a single inline story and allow switching", asyn
   await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toBeFocused();
 });
 
+test("Crystal Clash requires a continuous second of mouse hover", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#projects");
+  const card = page.getByRole("article", { name: "Crystal Clash", exact: true });
+  const video = card.locator("video");
+  await card.scrollIntoViewIfNeeded();
+  await page.mouse.move(1, 1);
+  await page.clock.install({ time: new Date("2026-01-01T10:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T10:00:10Z"));
+  await card.hover();
+  await page.clock.fastForward(999);
+  await expect(video).toHaveCount(0);
+  await page.mouse.move(1, 1);
+  await page.clock.fastForward(1000);
+  await expect(video).toHaveCount(0);
+  await card.hover();
+  await page.clock.fastForward(1000);
+  await expect(video).toHaveAttribute("autoplay", "");
+  await expect(video).toHaveJSProperty("muted", true);
+  await page.clock.resume();
+  await page.keyboard.press("Escape");
+  await expect(video).toHaveCount(0);
+});
+
+test("one card grows in its row and the grid closes back to its original order", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#projects");
+  const section = page.locator("#projects");
+  await routeGalleryRequests(page);
+  const compact = section.getByRole("article", { name: "ScummBench", exact: true });
+  const right = section.getByRole("article", { name: "Crystal Clash", exact: true });
+  const open = right.getByRole("button", { name: "Open details for Crystal Clash" });
+  await expect(right.locator("video")).toHaveCount(0);
+  await open.click();
+  const player = right.locator("video");
+  await expect(player).toHaveJSProperty("muted", true);
+  await expect(player).toHaveAttribute("src", /\/showcase\/crystal-clash\.mp4/);
+  await expect(right.getByRole("region", { name: "Crystal Clash details" })).toBeFocused();
+  const box = await right.boundingBox();
+  const neighbor = await compact.boundingBox();
+  expect(box!.width).toBeGreaterThan(neighbor!.width * 2);
+  expect(box!.x).toBeGreaterThan(neighbor!.x);
+  expect(Math.abs(box!.y - neighbor!.y)).toBeLessThan(2);
+  expect(box!.height).toBeGreaterThan(neighbor!.height * 2);
+  await expect(right.getByText("Pre-Agentic Age", { exact: true })).toBeVisible();
+  for (const name of ["Platforms", "Technologies"]) {
+    await expect(right.getByRole("list", { name }).getByRole("listitem")).toHaveCount(2);
+  }
+  const links = right.getByRole("navigation", { name: "Crystal Clash links" });
+  await expect(links.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", /tynker.com/);
+  await expect(links.getByRole("link", { name: "Gallery" })).toHaveAttribute("href", /photos.app.goo.gl/);
+  const next = right.getByRole("button", { name: "Next media for Crystal Clash" });
+  await next.click();
+  await expect(player).toHaveCount(0);
+  await expect(right.getByRole("img")).toHaveAttribute("src", /001-crystal-clash.webp/);
+  await next.press("ArrowLeft");
+  await expect(player).toHaveAttribute("src", /crystal-clash.mp4/);
+  await expect(player).toHaveJSProperty("muted", true);
+
+  const repo = page.locator("#opensource").getByRole("article", { name: "agentbridge", exact: true });
+  const trigger = repo.getByRole("button", { name: "Open details for agentbridge" });
+  await trigger.click();
+  await expect(open).toBeVisible();
+  await expect(player).toHaveCount(0);
+  await expect(repo.getByRole("region", { name: "agentbridge details" })).toBeFocused();
+  await expect(repo.getByRole("button", { name: "Play agentbridge demo" })).toBeVisible();
+  await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  expect((await right.boundingBox())!.width).toBeCloseTo(neighbor!.width, 0);
+});
+
 test("a cold OSS fragment mounts the portfolio and lands on the repository library", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.setViewportSize({ width: 390, height: 844 });

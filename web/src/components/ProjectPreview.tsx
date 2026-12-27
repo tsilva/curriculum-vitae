@@ -7,6 +7,7 @@ import type { Presentation } from "@/lib/project-showcase";
 
 interface ProjectPreviewProps {
   title: string;
+  expanded?: boolean;
   card: Presentation["card"];
   className: string;
   mediaClassName: string;
@@ -14,10 +15,11 @@ interface ProjectPreviewProps {
   onSelect?: () => void;
 }
 
-export function ProjectPreview({ title, card, className, mediaClassName, children, onSelect }: ProjectPreviewProps) {
+export function ProjectPreview({ title, expanded, card, className, mediaClassName, children, onSelect }: ProjectPreviewProps) {
   const clip = useRef<HTMLVideoElement>(null);
 
   function play(explicit = false) {
+    if (expanded && !explicit) return;
     onSelect?.();
     const video = clip.current;
     if (!video || !card?.video || !video.paused) return;
@@ -38,6 +40,7 @@ export function ProjectPreview({ title, card, className, mediaClassName, childre
   return (
     <article
       aria-label={title}
+      data-expanded={expanded}
       className={className}
       onPointerEnter={event => { if (event.pointerType === "mouse") play(); }}
       onPointerLeave={event => { if (event.pointerType === "mouse") reset(); }}
@@ -45,16 +48,17 @@ export function ProjectPreview({ title, card, className, mediaClassName, childre
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) reset(); }}
     >
       <div className={mediaClassName}>
-        <Image src={versionedAssetPath(card?.image ?? "/project-cards/placeholder.svg")} alt="" fill className="object-cover" />
+        <Image src={versionedAssetPath(card?.image ?? "/project-cards/placeholder.svg")} alt="" fill className="object-cover [image-rendering:pixelated]" />
         {card?.video && (
           <>
             <video
+              key={String(expanded)}
               ref={clip}
               muted
               playsInline
               preload="none"
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover opacity-0"
+              className="absolute inset-0 w-full h-full object-cover [image-rendering:pixelated] opacity-0"
               onPlaying={event => { if (!event.currentTarget.paused) event.currentTarget.style.opacity = "1"; }}
               onEnded={reset}
               onError={event => { event.currentTarget.style.opacity = "0"; }}

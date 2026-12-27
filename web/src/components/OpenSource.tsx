@@ -4,12 +4,14 @@ import { useMemo, useState } from "react";
 import { featuredRepositories, orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
 import { RepositoryShowcase } from "./ProjectShowcase";
 import { RepoCard } from "./RepoCard";
+import { CardCell, gridClass, useCardGrid, type GridSelection } from "./CardGrid";
 import { FilterBar } from "./FilterBar";
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 
 const featured = featuredRepositories(repos);
 
-export function OpenSource() {
+export function OpenSource(selection: GridSelection) {
+  const { grid, toolbar, selectedId, select, reset } = useCardGrid(selection);
   const [order, setOrder] = useState<RepositoryOrder>("curated");
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
 
@@ -33,9 +35,10 @@ export function OpenSource() {
     );
   }, [order, selectedLanguages]);
 
-  const { visible, remaining, loadMoreRef, ITEMS_PER_PAGE } = useInfiniteScroll(filteredRepos, [selectedLanguages, order]);
+  const { visible, remaining, loadMoreRef } = useInfiniteScroll(filteredRepos, [selectedLanguages, order]);
 
   const handleLanguageSelect = (lang: string | null) => {
+    reset();
     if (lang === null) {
       setSelectedLanguages([]);
     } else {
@@ -54,6 +57,7 @@ export function OpenSource() {
       {featured.length > 0 && <RepositoryShowcase repositories={featured} suspended={false} />}
 
       <FilterBar
+        barRef={toolbar}
         technologies={languages}
         selected={selectedLanguages}
         onSelect={handleLanguageSelect}
@@ -64,7 +68,7 @@ export function OpenSource() {
               aria-label="Sort open source repositories"
               className="border border-cyan/25 bg-surface text-cool-white cursor-pointer px-2 h-[30px]"
               value={order}
-              onChange={event => setOrder(event.target.value as RepositoryOrder)}
+              onChange={event => { reset(); setOrder(event.target.value as RepositoryOrder); }}
             >
               <option value="curated">Curated</option>
               <option value="recent">Recently updated</option>
@@ -89,19 +93,11 @@ export function OpenSource() {
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+      <div className={`${gridClass} mt-8`} ref={grid}>
         {visible.map((repo, index) => (
-          <div
-            key={repo.id}
-            className="h-full contain-layout"
-            style={{
-              animation: index < ITEMS_PER_PAGE
-                ? `stagger-fade-in 0.4s ease-out ${index * 0.04}s both`
-                : undefined,
-            }}
-          >
-            <RepoCard repo={repo} />
-          </div>
+          <CardCell key={repo.id} id={repo.id} index={index} expanded={selectedId === repo.id}>
+            <RepoCard repo={repo} expanded={selectedId === repo.id} onSelect={select} />
+          </CardCell>
         ))}
       </div>
 
