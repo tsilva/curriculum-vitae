@@ -65,7 +65,7 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
               <button key={direction} type="button" aria-label={`${direction < 0 ? "Previous" : "Next"} media for ${title}`}
                 onClick={() => step(direction)}
                 className={`absolute top-1/2 -translate-y-1/2 grid place-items-center size-11 bg-base/80 border border-cyan/70 text-cyan hover:bg-base cursor-pointer ${direction < 0 ? "left-1" : "right-1"}`}>
-                {direction < 0 ? <CaretLeftIcon size={22} /> : <CaretRightIcon size={22} />}
+                {direction < 0 ? <CaretLeftIcon aria-hidden="true" size={22} /> : <CaretRightIcon aria-hidden="true" size={22} />}
               </button>
             ))}
           </>

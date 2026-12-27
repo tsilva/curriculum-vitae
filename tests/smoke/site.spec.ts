@@ -410,7 +410,7 @@ test("one card grows in its row and the grid closes back to its original order",
   const next = right.getByRole("button", { name: "Next media for Crystal Clash" });
   await next.click();
   await expect(player).toHaveCount(0);
-  await expect(right.getByRole("img")).toHaveAttribute("src", /001-crystal-clash.webp/);
+  await expect(right.getByRole("img", { name: "Crystal Clash media 1", exact: true })).toHaveAttribute("src", /001-crystal-clash.webp/);
   await next.press("ArrowLeft");
   await expect(player).toHaveAttribute("src", /crystal-clash.mp4/);
   await expect(player).toHaveJSProperty("muted", true);

@@ -63,15 +63,15 @@ export function DemoPlayer({ src, label, poster }: { src: string; label: string;
         onVolumeChange={event => setMuted(event.currentTarget.muted)} />
       <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 px-1 pb-1 sm:px-3 sm:pb-2 bg-gradient-to-t from-black/90 to-transparent text-xs sm:text-sm tabular-nums [&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:cursor-pointer [&_button:hover]:text-cyan">
         <button type="button" aria-label={playing ? "Pause video" : "Play video"} onClick={toggle}>
-          {playing ? <PauseIcon size={21} weight="fill" /> : <PlayIcon size={21} weight="fill" />}
+          {playing ? <PauseIcon aria-hidden="true" size={21} weight="fill" /> : <PlayIcon aria-hidden="true" size={21} weight="fill" />}
         </button>
         {duration > 0 && Number.isFinite(duration) && <span>{clock(elapsed)} / {clock(duration)}</span>}
         <button type="button" className="ml-auto" aria-label={muted ? "Unmute video" : "Mute video"}
           onClick={() => setMuted(!muted)}>
-          {muted ? <SpeakerSlashIcon size={22} /> : <SpeakerHighIcon size={22} />}
+          {muted ? <SpeakerSlashIcon aria-hidden="true" size={22} /> : <SpeakerHighIcon aria-hidden="true" size={22} />}
         </button>
         <button type="button" aria-label={fullscreen ? "Exit fullscreen" : "Enter fullscreen"} onClick={maximize}>
-          {fullscreen ? <ArrowsInIcon size={22} /> : <ArrowsOutIcon size={22} />}
+          {fullscreen ? <ArrowsInIcon aria-hidden="true" size={22} /> : <ArrowsOutIcon aria-hidden="true" size={22} />}
         </button>
       </div>
     </div>
