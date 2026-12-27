@@ -37,6 +37,7 @@ export function ProjectPreview({ title, card, className, mediaClassName, childre
 
   return (
     <article
+      aria-label={title}
       className={className}
       onPointerEnter={event => { if (event.pointerType === "mouse") play(); }}
       onPointerLeave={event => { if (event.pointerType === "mouse") reset(); }}

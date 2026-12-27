@@ -1,15 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState, useMemo, useEffect } from "react";
+import { Fragment, useState, useMemo, useEffect, useRef, useCallback, useLayoutEffect } from "react";
 import type { Project } from "@/types/cv";
 import { cvData } from "@/lib/cv-data";
 import { FilterBar } from "./FilterBar";
+import { ProjectStory } from "./ProjectStory";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectShowcase } from "./ProjectShowcase";
 import { TechBadge } from "./TechBadge";
 import { projectShowcase, type LibraryOrder } from "@/lib/project-showcase";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 
 interface GalleryOpenDetail {
   project: Project;
@@ -18,10 +18,6 @@ interface GalleryOpenDetail {
 
 const TechBrowser = dynamic(
   () => import("./TechBrowser").then((mod) => ({ default: mod.TechBrowser })),
-  { ssr: false }
-);
-const ProjectModal = dynamic(
-  () => import("./ProjectModal").then((mod) => ({ default: mod.ProjectModal })),
   { ssr: false }
 );
 const GalleryModal = dynamic(
@@ -62,7 +58,6 @@ export function Projects() {
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
   // Keep the search query between visits, but fetch the browser only on first open.
   const [isTechBrowserOpen, setIsTechBrowserOpen] = useState<boolean | null>(null);
-  const [modalProject, setModalProject] = useState<Project | null>(null);
   const [galleryModalState, setGalleryModalState] = useState<GalleryOpenDetail | null>(null);
   const [order, setOrder] = useState<LibraryOrder>("curated");
   const [topic, setTopic] = useState<string | null>(null);
@@ -87,20 +82,75 @@ export function Projects() {
     );
   }, [order, selectedTechs, topic]);
 
-  const { visible, remaining, loadMoreRef, ITEMS_PER_PAGE } = useInfiniteScroll(filtered, [filtered]);
   const isFiltered = topic !== null || selectedTechs.length > 0;
+  const toolbar = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const previousList = useRef(filtered);
 
-  // Listen for gallery open events from ProjectModal
-  useEffect(() => {
-    const handleOpenGallery = (e: CustomEvent<GalleryOpenDetail>) => {
-      setGalleryModalState(e.detail);
-    };
-
-    window.addEventListener('openProjectGallery', handleOpenGallery as EventListener);
-    return () => window.removeEventListener('openProjectGallery', handleOpenGallery as EventListener);
+  const reveal = useCallback((element: HTMLElement) => {
+    const inset = (toolbar.current?.offsetHeight ?? 0) + 16;
+    // Keep the selected row in view when the story fits below it.
+    const spare = innerHeight - inset - element.offsetHeight - 80;
+    const rowHeight = element.previousElementSibling?.getBoundingClientRect().height ?? 0;
+    const peek = spare > 200 ? Math.min(spare, rowHeight + 20) : 0;
+    const distance = element.getBoundingClientRect().top - inset - peek;
+    const smooth = Math.abs(distance) < innerHeight * 1.5 && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    element.focus({ preventScroll: true });
+    window.scrollBy({ top: distance, behavior: smooth ? "smooth" : "instant" });
   }, []);
 
+  const jump = useCallback((id: string) => {
+    const open = document.getElementById("story-" + id);
+    if (open) return reveal(open);
+    if (!library.curated.some(project => project.id === id)) return;
+    if (!document.getElementById("project-" + id)) {
+      // Featured and related projects can fall outside the current filters.
+      setTopic(null);
+      setSelectedTechs([]);
+    }
+    window.history.replaceState(null, "", "#project-" + id);
+    setSelectedId(id);
+  }, [reveal]);
+
+  useLayoutEffect(() => {
+    const changed = previousList.current !== filtered;
+    previousList.current = filtered;
+    const panel = selectedId && document.getElementById("story-" + selectedId);
+    if (panel) {
+      reveal(panel);
+    } else if (changed && list.current && list.current.getBoundingClientRect().top < 0) {
+      window.scrollBy({
+        top: list.current.getBoundingClientRect().top - (toolbar.current?.offsetHeight ?? 0) - 16,
+        behavior: "instant",
+      });
+    }
+  }, [filtered, selectedId, reveal]);
+
+  function clearSelection() {
+    if (location.hash.startsWith("#project-")) window.history.replaceState(null, "", "#projects");
+    setSelectedId(null);
+  }
+
+  function closeStory() {
+    const button = document.getElementById("project-" + selectedId);
+    clearSelection();
+    if (!button) return;
+    button.focus({ preventScroll: true });
+    button.closest("article")?.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+
+  useEffect(() => {
+    const followProject = () => {
+      if (location.hash.startsWith("#project-")) jump(location.hash.slice(9));
+    };
+    followProject();
+    window.addEventListener("hashchange", followProject);
+    return () => window.removeEventListener("hashchange", followProject);
+  }, [jump]);
+
   const handleTechSelect = (tech: string | null) => {
+    clearSelection();
     if (tech === null) {
       setSelectedTechs([]);
     } else {
@@ -157,103 +207,79 @@ export function Projects() {
 
       <ProjectShowcase
         projects={library.featured}
-        onOpen={setModalProject}
-        suspended={!!modalProject || !!galleryModalState || !!isTechBrowserOpen}
+        onOpen={project => jump(project.id)}
+        suspended={!!galleryModalState || !!isTechBrowserOpen}
       />
 
       <FilterBar
+        barRef={toolbar}
         technologies={technologies}
         selected={selectedTechs}
         onSelect={handleTechSelect}
         onBrowseAll={() => setIsTechBrowserOpen(true)}
         sort={
-          <label className="ml-auto flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs text-steel-dim">
+          <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 font-mono text-xs text-steel-dim">
+            <select aria-label="Jump to project" value="" disabled={!filtered.length}
+              onChange={event => jump(event.target.value)}
+              className="min-w-0 w-[86px] sm:w-36 h-[30px] px-1 border border-cyan/25 bg-surface text-cyan cursor-pointer">
+              <option value="" disabled>Jump to…</option>
+              {filtered.map(project => <option key={project.id} value={project.id}>{project.title}</option>)}
+            </select>
             <span className="hidden lg:inline">Sort by</span>
             <select
               aria-label="Sort project library"
               className="border border-cyan/25 bg-surface text-cool-white cursor-pointer px-2 h-[30px]"
               value={order}
-              onChange={event => setOrder(event.target.value as LibraryOrder)}
+              onChange={event => { clearSelection(); setOrder(event.target.value as LibraryOrder); }}
             >
               <option value="curated">Curated</option>
               <option value="newest">Newest</option>
             </select>
-          </label>
+          </div>
         }
       >
         <div className="flex items-center gap-1 sm:gap-2 max-sm:basis-full max-sm:justify-between max-sm:[&_button]:px-1.5 max-sm:[&_button]:text-[11px]">
           <span className="hidden md:inline font-[family-name:var(--font-mono)] text-xs text-steel-dim">$ filter</span>
           <TechBadge name="ALL" active={!topic && !selectedTechs.length} onClick={() => {
+            clearSelection();
             setTopic(null);
             setSelectedTechs([]);
           }} />
           {library.topics.map(({ name }) => (
             <TechBadge key={name} name={name} active={topic === name}
-              onClick={() => setTopic(topic === name ? null : name)} />
+              onClick={() => { clearSelection(); setTopic(topic === name ? null : name); }} />
           ))}
         </div>
       </FilterBar>
 
-      <div role="status" className={isFiltered ? "mt-4 font-[family-name:var(--font-mono)] text-sm text-steel-dim" : "sr-only"}>
-        <span className="text-steel-dim">{"//"}</span> Displaying {visible.length}{" "}
-        of {filtered.length} {isFiltered ? "matching projects" : "projects"}
-        {isFiltered && (
-          <span className="text-cyan ml-2">
-            ({library.newest.length} total)
-          </span>
-        )}
-        {remaining > 0 && (
-          <span className="text-steel-dim ml-2">
-            — {remaining} more below
-          </span>
-        )}
-      </div>
-
-      <div
-        key={[order, topic, ...selectedTechs].join(",")}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-5"
-      >
-        {visible.map((project, index) => (
-          <div
-            key={project.id}
-            className="h-full contain-layout"
-            style={{
-              animation: index < ITEMS_PER_PAGE
-                ? `stagger-fade-in 0.4s ease-out ${index * 0.04}s both`
-                : undefined,
-            }}
-          >
-            <ProjectCard
-              project={project}
-              onClick={() => setModalProject(project)}
-            />
-          </div>
-        ))}
-      </div>
-
-      {remaining > 0 && (
-        <div ref={loadMoreRef} className="mt-8 py-8 text-center">
-          <div className="font-[family-name:var(--font-mono)] text-sm text-steel-dim animate-pulse">
-            <span className="text-cyan">...</span> Loading more projects <span className="text-cyan">...</span>
-          </div>
+      <div ref={list} className="mt-5">
+        <p role="status" className={isFiltered ? "mb-4 font-mono text-sm text-steel-dim" : "sr-only"}>
+          {filtered.length} {isFiltered ? "matching projects" : "projects"}
+          {isFiltered && <span className="text-cyan ml-2">({library.newest.length} total)</span>}
+        </p>
+        {/* Dense placement fills the rest of the selected row above its full-width story. */}
+        <div className="grid grid-flow-row-dense grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filtered.map(project => (
+            <Fragment key={project.id}>
+              <ProjectCard project={project} expanded={selectedId === project.id}
+                onClick={() => selectedId === project.id ? closeStory() : jump(project.id)} />
+              {selectedId === project.id && (
+                <ProjectStory project={project} onClose={closeStory} onJump={jump}
+                  onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />
+              )}
+            </Fragment>
+          ))}
         </div>
-      )}
+      </div>
 
       {isTechBrowserOpen !== null && (
         <TechBrowser
           technologies={technologies}
           selected={selectedTechs}
           onToggle={(tech) => handleTechSelect(tech)}
-          onClear={() => setSelectedTechs([])}
+          onClear={() => handleTechSelect(null)}
           onClose={() => setIsTechBrowserOpen(false)}
           isOpen={isTechBrowserOpen}
-        />
-      )}
-
-      {modalProject && (
-        <ProjectModal
-          project={modalProject}
-          onClose={() => setModalProject(null)}
         />
       )}
 

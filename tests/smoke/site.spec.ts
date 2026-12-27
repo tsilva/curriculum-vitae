@@ -197,12 +197,16 @@ test("the project slideshow and curated library follow independent lists", async
   const open = reel.getByRole("button", { name: "View project" });
   await open.click();
   const first = projectsById.get(showcase.featured[0])!;
-  await expect(page.getByRole("button", { name: `Close ${first.title} details` })).toBeVisible();
+  const story = section.getByRole("region", { name: `${first.title} details` });
+  await expect(story).toBeFocused();
+  await expect(story).toBeInViewport();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.keyboard.press("Escape");
-  await expect(open).toBeFocused();
+  await expect(story).toHaveCount(0);
+  await expect(section.getByRole("button", { name: `Open details for ${first.title}` })).toBeFocused();
 });
 
-test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }) => {
+test("desktop smoke flow covers inline stories, gallery, and R2 assets", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
   const assertNoBrowserIssues = trackBrowserIssues(page);
@@ -250,16 +254,19 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
-  await expect(projectCard).toBeVisible();
-  await projectCard.focus();
+  const story = page.getByRole("region", { name: "Help Agent details" });
+  await expect(story).toHaveCount(0);
+  await expect(projectCard).toHaveAttribute("aria-expanded", "false");
   await projectCard.press("Enter");
-
-  const projectDialog = page.getByRole("dialog", { name: /accessing: help_agent\.dat/i });
-  const galleryTrigger = projectDialog
-    .getByRole("button", { name: /open help agent gallery/i })
-    .first();
-  await expect(projectDialog).toBeVisible();
-  await expect(projectDialog.getByRole("button", { name: /close help agent details/i })).toBeFocused();
+  await expect(story).toBeFocused();
+  await expect(story.getByText(/I built the retrieval pipeline/)).toBeVisible();
+  await expect(story.getByRole("link", { name: /Help Agent in Parents page/ })).toHaveAttribute("href", "https://www.tynker.com/parents/");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await story.getByRole("button", { name: "Next media for Help Agent" }).click();
+  await expect(story.getByText(/^(Video|Image) 1\//)).toBeVisible();
+  await story.getByRole("button", { name: "Previous media for Help Agent" }).click();
+  await expect(story.getByRole("button", { name: "Play Help Agent demo" })).toBeVisible();
+  const galleryTrigger = story.getByRole("button", { name: "Open Help Agent gallery" });
   const galleryResponse = page.waitForResponse(
     (response) =>
       response.url().includes("/galleries/help-agent/") &&
@@ -280,12 +287,9 @@ test("desktop smoke flow covers modals, gallery, and R2 assets", async ({ page }
 
   await page.keyboard.press("Escape");
   await expect(galleryDialog).toBeHidden();
-  await expect(
-    projectDialog.getByRole("button", { name: /close help agent details/i })
-  ).toBeFocused();
-
+  await expect(galleryTrigger).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(projectDialog).toBeHidden();
+  await expect(story).toHaveCount(0);
   await expect(projectCard).toBeFocused();
 
   const browseAllButton = page.getByRole("button", { name: /browse all/i }).first();
@@ -319,13 +323,9 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
 
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
-  await projectCard.scrollIntoViewIfNeeded();
-  await expect(projectCard).toBeVisible();
   await projectCard.click();
-
-  const projectDialog = page.getByRole("dialog", { name: /accessing: help_agent\.dat/i });
-  await expect(projectDialog).toBeVisible();
-  await projectDialog.getByRole("button", { name: /open help agent gallery/i }).click();
+  const story = page.getByRole("region", { name: "Help Agent details" });
+  await story.getByRole("button", { name: "Open Help Agent gallery" }).click();
 
   const galleryDialog = page.getByRole("dialog", { name: /help agent/i });
   await expect(galleryDialog).toBeVisible();
@@ -337,6 +337,21 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
   assertNoBrowserIssues();
 });
 
+test("mobile project links open a single inline story and allow switching", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/#project-help-agent");
+  const section = page.locator("#projects");
+  const story = section.getByRole("region", { name: "Help Agent details" });
+  await expect(story).toBeInViewport();
+  await section.getByRole("combobox", { name: "Jump to project" }).selectOption("crystal-clash");
+  await expect(story).toHaveCount(0);
+  await expect(section.getByRole("region", { name: "Crystal Clash details" })).toBeInViewport();
+  await expect(section.locator('[aria-expanded="true"]')).toHaveCount(1);
+  await section.getByRole("button", { name: "Close Crystal Clash details" }).click();
+  await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toBeFocused();
+});
+
 test("a cold OSS fragment mounts the portfolio and lands on the repository library", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -345,7 +360,9 @@ test("a cold OSS fragment mounts the portfolio and lands on the repository libra
   await expect(section).toBeInViewport();
   await expect(section.getByRole("combobox", { name: "Sort open source repositories" })).toBeVisible();
   await expect.poll(() => section.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
-  await expect(page.locator("#projects").getByRole("status")).toContainText("Displaying 12 of");
+  await expect(page.locator("#projects").getByRole("status")).toContainText(`${projectsById.size} projects`);
+  const repo = section.getByRole("article", { name: "agentbridge", exact: true });
+  await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toHaveAttribute("href", "https://github.com/tsilva/agentbridge");
 });
 
 test("mobile navigation reaches education from a fresh homepage", async ({ browser }) => {
@@ -440,11 +457,11 @@ test("technology search trims spaces and filter controls expose state and matchi
   await expect(techBrowser.getByText(/No technologies found/)).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(projects.getByRole("status")).toContainText(
-    new RegExp(`of ${pythonProjects} matching projects\\s*\\(${projectsById.size} total\\)`)
+    new RegExp(`${pythonProjects} matching projects\\s*\\(${projectsById.size} total\\)`)
   );
   await projects.getByRole("button", { name: "Remove Python filter", exact: true }).click();
   await expect(projects.getByRole("button", { name: "ALL", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(projects.getByRole("status")).toContainText(`of ${projectsById.size} projects`);
+  await expect(projects.getByRole("status")).toContainText(`${projectsById.size} projects`);
 
   const openSource = page.locator("#opensource");
   // The GitHub snapshot changes independently of the homepage.

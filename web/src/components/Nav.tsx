@@ -94,7 +94,7 @@ export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) 
       const id = window.location.hash.slice(1);
       if (id === "opensource" || id === "education") scrollToSection(id, true);
       // The hero link can use native scrolling to the stable projects anchor.
-      else if (id === "projects") onRequestPortfolio();
+      else if (id === "projects" || id.startsWith("project-")) onRequestPortfolio();
     };
     followFragment();
     window.addEventListener("hashchange", followFragment);

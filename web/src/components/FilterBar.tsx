@@ -8,6 +8,7 @@ interface FilterBarProps {
   onSelect: (tech: string | null) => void;
   onBrowseAll?: () => void;
   children?: React.ReactNode;
+  barRef?: React.Ref<HTMLDivElement>;
   sort?: React.ReactNode;
 }
 
@@ -17,13 +18,14 @@ export function FilterBar({
   onSelect,
   onBrowseAll,
   children,
+  barRef,
   sort,
 }: FilterBarProps) {
   // Show top 8 technologies by count
   const topTechs = technologies.slice(0, 8);
 
   return (
-    <div className="sticky top-0 z-30 bg-base/95 backdrop-blur-md py-4 -mx-6 px-6 border-y border-cyan/20 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+    <div ref={barRef} className="sticky top-0 z-30 bg-base/95 backdrop-blur-md py-2 sm:py-4 -mx-6 px-6 border-y border-cyan/20 shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
       <div className={`flex items-center gap-2 ${sort ? "flex-wrap" : ""}`}>
         {children ?? (
           <>
@@ -58,9 +60,10 @@ export function FilterBar({
         {onBrowseAll && (
           <button
             onClick={onBrowseAll}
-            className="flex-shrink-0 font-[family-name:var(--font-mono)] text-xs px-3 py-1.5 rounded-sm border border-dashed border-cyan/40 text-cyan hover:border-cyan hover:bg-cyan/10 transition-all whitespace-nowrap flex items-center justify-center h-[30px] box-border cursor-pointer"
+            aria-label={`Browse all tech [${technologies.length}]`}
+            className="flex-shrink-0 font-[family-name:var(--font-mono)] text-xs px-2 sm:px-3 py-1.5 rounded-sm border border-dashed border-cyan/40 text-cyan hover:border-cyan hover:bg-cyan/10 transition-all whitespace-nowrap flex items-center justify-center h-[30px] box-border cursor-pointer"
           >
-            <span>Browse all<span className="max-[380px]:hidden"> tech</span> [{technologies.length}]</span>
+            <span><span className="hidden sm:inline">Browse all </span>tech [{technologies.length}]</span>
           </button>
         )}
         {sort}

@@ -213,7 +213,7 @@ html {
 body {
   background-color: var(--color-base);
   color: var(--color-cool-white);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a:focus-visible,

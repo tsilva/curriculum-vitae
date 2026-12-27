@@ -1,8 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
-import type { GitHubRepo } from "@/types/cv";
 import { featuredRepositories, orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
 import { RepositoryShowcase } from "./ProjectShowcase";
 import { RepoCard } from "./RepoCard";
@@ -11,15 +9,9 @@ import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
 
 const featured = featuredRepositories(repos);
 
-const RepoModal = dynamic(
-  () => import("./RepoModal").then((mod) => ({ default: mod.RepoModal })),
-  { ssr: false }
-);
-
 export function OpenSource() {
   const [order, setOrder] = useState<RepositoryOrder>("curated");
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
-  const [modalRepo, setModalRepo] = useState<GitHubRepo | null>(null);
 
   const languages = useMemo(() => {
     const langMap: Record<string, number> = {};
@@ -59,7 +51,7 @@ export function OpenSource() {
         <span className="text-magenta">&gt;</span> OPEN_SOURCE
       </h2>
 
-      {featured.length > 0 && <RepositoryShowcase repositories={featured} suspended={!!modalRepo} />}
+      {featured.length > 0 && <RepositoryShowcase repositories={featured} suspended={false} />}
 
       <FilterBar
         technologies={languages}
@@ -108,10 +100,7 @@ export function OpenSource() {
                 : undefined,
             }}
           >
-            <RepoCard
-              repo={repo}
-              onClick={() => setModalRepo(repo)}
-            />
+            <RepoCard repo={repo} />
           </div>
         ))}
       </div>
@@ -122,13 +111,6 @@ export function OpenSource() {
             <span className="text-cyan">...</span> Loading more repositories <span className="text-cyan">...</span>
           </div>
         </div>
-      )}
-
-      {modalRepo && (
-        <RepoModal
-          repo={modalRepo}
-          onClose={() => setModalRepo(null)}
-        />
       )}
     </section>
   );
