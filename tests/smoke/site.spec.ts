@@ -228,12 +228,12 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("aria-label"))))
     .toEqual(["GitHub", "X", "LinkedIn", "Hugging Face", "YouTube"]);
   await expect(profiles).toHaveCSS("flex-direction", "column");
-  const story = page.getByRole("region", { name: /backstory/i });
-  await expect(story).not.toBeInViewport();
-  await expect(story.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
+  const backstory = page.getByRole("region", { name: /backstory/i });
+  await expect(backstory).not.toBeInViewport();
+  await expect(backstory.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
     "href", "https://github.com/tsilva/college-cerebro"
   );
-  await expect(story.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
+  await expect(backstory.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
     "href", "https://github.com/tsilva?tab=repositories"
   );
   const contact = hero.getByRole("link", { name: /let's talk/i });
