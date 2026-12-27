@@ -32,7 +32,7 @@ For games with a status bar along the bottom, set `"layout": "hud"` on the featu
 
 Featured slides, library cards and project details show the project’s start year and era. Projects started from 2026 onward display **Post-Agentic Age**. Earlier projects display **Pre-Agentic Age**. Library cards have a single Details button, and the dialog contains the project links. Use `card.name` for a shorter title and `card.summary` for a short plain-text description that fits two lines on desktop. Both apply only to the library. Omit them to reuse the featured text or the project’s title and TLDR.
 
-Library cards use a shared placeholder until their project has a `card` entry in `overrides`. Store screen-print banners as 476 × 188 WebP files in `web/public/showcase/` with the prefix `card-` so the production media pipeline publishes them at versioned URLs. Keep the two-ink illustration legible at thumbnail size. The featured slide and gallery keep their own media.
+Library cards use a shared placeholder until their project has a `card` entry in `overrides`. Store pixel art banners as 476 × 188 lossless WebP files in `web/public/showcase/` with the prefix `card-` so the production media pipeline publishes them at versioned URLs. Both libraries use ZX Spectrum-inspired pixel art. Use black and a few normal or bright inks per scene. The full palette combines black with all seven nonzero RGB combinations at intensity 205 or 255. Scale 238 × 94 artwork by a factor of two with nearest-neighbor sampling to preserve pixel edges. The featured slide and gallery keep their own media.
 
 ```json
 "card": {
@@ -41,7 +41,7 @@ Library cards use a shared placeholder until their project has a `card` entry in
 }
 ```
 
-Pair each print with a silent 476 × 188 H.264 MP4 that opens and closes on the original artwork. The current clips run for 2.5 seconds at 24 fps. Omit `card.video` for a still card.
+Pair each illustration with a silent 476 × 188 H.264 MP4 that opens and closes on the original artwork. The current clips run for 2.5 seconds at 12 fps. Omit `card.video` for a still card.
 
 Clips load on demand and play once on mouse entry or keyboard focus. Leaving the card, moving focus away or reaching the end restores the still. Touch users can tap Play. Reduced motion and data saver suppress automatic playback.
 
