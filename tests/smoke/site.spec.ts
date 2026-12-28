@@ -346,9 +346,10 @@ test("Play all advances through matching demos and stops on the current project"
   const video = section.locator("[data-details] video");
   await expect(video).toHaveJSProperty("loop", false);
   await expect(video).toHaveJSProperty("paused", false);
-  await video.evaluate((el: HTMLVideoElement) => { el.currentTime = el.duration - 0.1; });
-  await expect(page).toHaveURL(new RegExp(`#project-${second}$`));
+  // The smoke server serves whole files. Let the demo end naturally instead of seeking.
+  await expect(page).toHaveURL(new RegExp(`#project-${second}$`), { timeout: 18_000 });
   await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`2 / ${total}`);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   await section.getByRole("button", { name: "Stop tour" }).click();
   await expect(video).toHaveJSProperty("paused", true);
   await expect(page).toHaveURL(new RegExp(`#project-${second}$`));
