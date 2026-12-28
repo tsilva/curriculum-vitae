@@ -9,17 +9,23 @@ const number = (value: number) => String(value).padStart(2, "0");
 export function StoryDialog({ chapters }: { chapters: Chapter[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reader = useRef<HTMLDivElement>(null);
+  const jumpPosition = useRef<number | null>(null);
   const [current, setCurrent] = useState(0);
 
   function jump(index: number) {
-    const section = reader.current!.children[index] as HTMLElement;
+    const area = reader.current!;
+    const section = area.children[index] as HTMLElement;
     section.focus({ preventScroll: true });
     section.scrollIntoView({ block: "start", behavior: "instant" });
+    // Short chapters can share the same scroll position at the end of the story.
+    jumpPosition.current = area.scrollTop;
     setCurrent(index);
   }
 
   function trackChapter() {
     const area = reader.current!;
+    if (area.scrollTop === jumpPosition.current) return;
+    jumpPosition.current = null;
     const bottom = area.scrollHeight - area.clientHeight;
     if (bottom > 0 && area.scrollTop >= bottom - 1) {
       setCurrent(chapters.length - 1);
@@ -38,6 +44,7 @@ export function StoryDialog({ chapters }: { chapters: Chapter[] }) {
         aria-haspopup="dialog"
         onClick={() => {
           dialog.current!.showModal();
+          jumpPosition.current = null;
           reader.current!.scrollTop = 0;
           setCurrent(0);
         }}

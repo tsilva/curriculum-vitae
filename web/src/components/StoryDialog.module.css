@@ -90,8 +90,7 @@
   overflow-wrap: anywhere;
 }
 .reader section { padding: 20px 0 14px; outline: none; }
-/* Let each of the two short closing chapters have a distinct scroll position. */
-.reader section:nth-last-child(-n+2) { min-height: 52%; }
+.reader section:focus h3 { text-shadow: 0 0 12px #34f2ec80; }
 .reader h3 {
   color: var(--neon);
   font: 650 1em/1.5 var(--font-display);

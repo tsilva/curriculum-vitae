@@ -149,6 +149,13 @@ for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 
     await expect(prologue.locator("p")).toHaveText("👋 I'm a Software Engineer with 20+ years of experience and 60+ projects shipped.");
     await expect(prologue.locator("strong")).toHaveText("Software Engineer with 20+ years of experience and 60+ projects shipped");
     await expect(dialog.getByRole("region", { name: "01 FIRST_CONTACT" }).locator("p")).toHaveText(/^My earliest memories/);
+    const gaps = await dialog.locator("section").evaluateAll(sections =>
+      sections.slice(1).map((section, i) =>
+        section.querySelector("h3")!.getBoundingClientRect().top -
+        sections[i].querySelector("p:last-child")!.getBoundingClientRect().bottom
+      )
+    );
+    expect(gaps.at(-1)).toBeCloseTo(gaps[0], 0);
     await expect(dialog.getByText("0x00057A34 = 03 -> FF")).toBeVisible();
     await expect(dialog.getByRole("link", { name: /neural network library/ })).toHaveAttribute("href", "/projects/neuralj/");
     await expect(dialog.getByRole("link", { name: /my first neural network/i })).toHaveAttribute(
