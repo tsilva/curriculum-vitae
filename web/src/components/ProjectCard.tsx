@@ -77,7 +77,10 @@ export function ProjectCard({ project, selected, previews, onClick }: {
       </span>
       <span className={styles.caption}>
         <strong>{title}</strong>
-        <ProjectDate year={project.start} />
+        <span className={styles.meta}>
+          <ProjectDate year={project.start} />
+          {info?.card?.category && <span> · {info.card.category}</span>}
+        </span>
         <ArrowRightIcon className={styles.openCard} aria-hidden="true" size={22} />
       </span>
     </button>

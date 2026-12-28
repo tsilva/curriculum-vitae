@@ -141,18 +141,35 @@ test("the project library preserves curated order and filters real projects", as
   await page.getByRole("link", { name: /see what I've built/i }).click();
   const section = page.locator("#projects");
   const cards = section.getByRole("button", { name: /^Open details for / });
-  for (const [i, id] of showcase.libraryOrder.slice(0, 3).entries()) {
+  const feature = section.getByRole("region", { name: "Featured projects" });
+  await expect(feature.getByRole("heading", { name: "Crystal Clash" })).toBeVisible();
+  await expect(cards).toHaveCount(12);
+  for (const [i, id] of showcase.libraryOrder.slice(1, 13).entries()) {
     await expect(cards.nth(i)).toHaveAccessibleName(`Open details for ${projectsById.get(id)!.title}`);
   }
+  await section.getByRole("button", { name: "Previous project" }).click();
+  await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", showcase.libraryOrder.at(-1)!);
+  await section.getByRole("button", { name: "Next project" }).click();
+  await expect(feature.getByRole("heading", { name: "Crystal Clash" })).toBeVisible();
+  await section.getByRole("button", { name: "Play demo" }).click();
+  await expect(feature.locator("video")).toHaveJSProperty("muted", true);
+  await section.getByRole("button", { name: "Stop demo" }).click();
+  await expect(feature.locator("video")).toHaveCount(0);
+  await section.getByRole("button", { name: `View all ${projectsById.size} projects` }).click();
+  await expect(cards).toHaveCount(projectsById.size);
   await section.getByRole("button", { name: "Search and filter projects" }).click();
   await section.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const latest = Math.max(...Array.from(projectsById.values(), p => Number(p.start)));
   const names = Array.from(projectsById.values()).filter(p => Number(p.start) === latest).map(p => p.title);
   await expect(cards.first()).toHaveAccessibleName(`Open details for ${names.sort((a, b) => a.localeCompare(b))[0]}`);
   await expect(cards).toHaveCount(projectsById.size);
-  await expect(section.getByRole("region", { name: "Featured projects" })).toHaveCount(0);
+  await expect(feature).toBeVisible();
   const search = section.getByRole("searchbox", { name: "Search projects" });
+  await search.fill("nonexistent-project");
+  await expect(feature).toHaveCount(0);
+  await expect(cards).toHaveCount(0);
   await search.fill(" computer capers ");
+  await expect(feature.getByRole("heading", { name: "Computer Capers" })).toBeVisible();
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toHaveAccessibleName("Open details for Computer Capers");
   await section.getByRole("button", { name: "Reset" }).click();
@@ -308,7 +325,7 @@ test("mobile project links open a single inline story and allow switching", asyn
   await expect(section.getByRole("region", { name: "Crystal Clash details" })).toBeInViewport();
   await expect(section.locator("[data-details]")).toHaveCount(1);
   await section.getByRole("button", { name: "Close Crystal Clash details" }).click();
-  await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toBeFocused();
+  await expect(section.getByRole("button", { name: "View project" })).toBeFocused();
 });
 
 test("hover previews the demo without moving focus or opening the reader", async ({ page }) => {
@@ -316,11 +333,11 @@ test("hover previews the demo without moving focus or opening the reader", async
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#projects");
   const section = page.locator("#projects");
-  const card = section.getByRole("button", { name: "Open details for Crystal Clash" });
+  const card = section.getByRole("button", { name: "Open details for Help Agent" });
   await section.getByRole("button", { name: "ALL", exact: true }).focus();
   await card.hover();
   await expect(card.locator("video")).toHaveJSProperty("muted", true);
-  await expect(card.locator("video")).toHaveAttribute("src", /crystal-clash\.mp4/);
+  await expect(card.locator("video")).toHaveAttribute("src", /help-agent\.mp4/);
   await page.waitForTimeout(1100);
   await expect(section.locator("[data-details]")).toHaveCount(0);
   await expect(section.getByRole("button", { name: "ALL", exact: true })).toBeFocused();
@@ -343,17 +360,17 @@ test("Play all advances through matching demos and stops on the current project"
   expect(total).toBeGreaterThan(1);
   const second = await cards.nth(1).getAttribute("data-card");
   await section.getByRole("button", { name: `Play all ${total}` }).click();
-  const video = section.locator("[data-details] video");
+  const video = section.locator("[data-feature] video");
   await expect(video).toHaveJSProperty("loop", false);
   await expect(video).toHaveJSProperty("paused", false);
-  // The smoke server serves whole files. Let the demo end naturally instead of seeking.
-  await expect(page).toHaveURL(new RegExp(`#project-${second}$`), { timeout: 18_000 });
-  await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`2 / ${total}`);
+  // Let the first demo finish naturally. Playback stays in the banner.
+  await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", second!, { timeout: 18_000 });
+  await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`02 / ${String(total).padStart(2, "0")}`);
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   await section.getByRole("button", { name: "Stop tour" }).click();
-  await expect(video).toHaveJSProperty("paused", true);
-  await expect(page).toHaveURL(new RegExp(`#project-${second}$`));
-  await section.getByRole("button", { name: "Grid", exact: true }).click();
+  await expect(video).toHaveCount(0);
+  await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", second!);
+  await expect(page).toHaveURL(/#projects$/);
   await expect(section.locator("[data-details]")).toHaveCount(0);
   await expect(cards).toHaveCount(total);
 });
@@ -366,7 +383,7 @@ test("desktop reader keeps the library alongside the story and returns to the gr
   const section = page.locator("#projects");
   await routeGalleryRequests(page);
   const compact = section.getByRole("button", { name: "Open details for ScummBench" });
-  const open = section.getByRole("button", { name: "Open details for Crystal Clash" });
+  const open = section.getByRole("button", { name: "View project" });
   const initial = await open.boundingBox();
   await open.hover();
   await expect(open.locator("video")).toHaveCount(0);
@@ -380,7 +397,7 @@ test("desktop reader keeps the library alongside the story and returns to the gr
   const neighbor = await compact.boundingBox();
   expect(box!.width).toBeGreaterThan(neighbor!.width * 2);
   expect(box!.x).toBeGreaterThan(neighbor!.x);
-  await expect(open).toHaveAttribute("aria-expanded", "true");
+  await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toHaveAttribute("aria-expanded", "true");
   await expect(right.locator("time")).toHaveText("2018");
   await expect(section.getByText(/(?:pre|post)-agentic age/i)).toHaveCount(0);
   for (const name of ["Platforms", "Technologies"]) {

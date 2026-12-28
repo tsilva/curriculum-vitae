@@ -82,7 +82,11 @@ test("every project has a playable showcase demo and an animated hover fallback"
   const projects = readdirSync(new URL("../../data/projects/", import.meta.url))
     .filter(name => name.endsWith(".md")).map(name => name.slice(0, -3));
   for (const id of [...projects, ...config.webProjects.map((p: Project) => p.id)]) {
-    const { video, card } = config.overrides[id];
+    const { video, image, summary, card } = config.overrides[id];
+    assert.ok(summary?.trim(), id);
+    assert.ok(card.category?.trim(), id);
+    assert.match(image, /^\/showcase\/[a-z0-9-]+\.webp$/);
+    assert.ok(existsSync(new URL(image.slice(1), root)), id);
     assert.match(video, /^\/showcase\/[a-z0-9-]+\.mp4$/);
     assert.ok(existsSync(new URL(video.slice(1), root)), id);
     assert.ok(existsSync(new URL(card.image.slice(1), root)), id);

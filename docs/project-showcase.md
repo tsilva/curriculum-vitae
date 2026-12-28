@@ -2,15 +2,15 @@
 
 Edit [project-showcase.json](../data/project-showcase.json) to change project presentation. Use each [project filename](../data/projects) without the `.md` extension as its ID. Site-only entries such as ScummBench belong in `webProjects` and leave the exported CV and employer history unchanged.
 
-- `libraryOrder` pins cards at the start of the curated grid. Unlisted projects follow by descending year, then title. The other sort options ignore these pins. The legacy `featured` list remains valid but the Projects section has no rotating slideshow.
-- `topics` groups project IDs for the shortcut buttons. Projects can belong to several topics. The filter button opens search, sorting, technology filters, hover preferences, project selection and the combined gallery.
-- `overrides` supplies the display name, summary and media for each project. Use `card.name` for a shorter title and `detailTechnologies` for display labels supported by the project narrative. Keep the CV and search tags in the source files.
+- `libraryOrder` pins cards at the start of the curated grid. Unlisted projects follow by descending year, then title. The other sort options ignore these pins. The banner starts with the first project and the grid previews the next twelve. The slideshow follows the full result set, independent of the legacy `featured` list.
+- `topics` groups project IDs for the shortcut buttons. Projects can belong to several topics. Search is always visible. The filter button opens sorting, technology filters, hover preferences, project selection and the combined gallery.
+- `overrides` supplies the display name, summary and media for each project. Use `card.name` for a shorter title, `card.category` for the short searchable description beside the year and `detailTechnologies` for display labels supported by the project narrative. Keep the CV and search tags in the source files.
 
-Cards show the project name, start year and a right arrow. Select a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects with the previous and next buttons or the desktop sidebar. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
+The initial grid stays still as the banner changes. **View all** expands it in place. Searching, filtering or switching to a different sort order also shows the full result set. Select **View project** in the banner or a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects with the previous and next buttons or the desktop sidebar. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid or banner. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
 
 When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
 
-**Play all** plays each demo once in the current filter and sort order. The counter shows your position in that list. **Stop tour** pauses on the current project. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
+**Play demo** plays the current video in the banner. **Play all** starts at the displayed project and plays one pass through the current results, wrapping to the first project if necessary. The counter shows your position in that list. **Stop tour** returns to the current cover. Leaving the viewport or hiding the tab stops playback. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
 
 ## Loading behavior
 

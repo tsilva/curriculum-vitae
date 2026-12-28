@@ -10,8 +10,9 @@ import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/ssr/SlidersHor
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
-import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
-import { StopIcon } from "@phosphor-icons/react/dist/ssr/Stop";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
+import { ProjectFeature } from "./ProjectFeature";
 import { ProjectStory } from "./ProjectStory";
 import { ProjectCard } from "./ProjectCard";
 import { projectShowcase, overrides, type LibraryOrder } from "@/lib/project-showcase";
@@ -68,17 +69,17 @@ function allowPreviews() {
 
 // Only the chosen artwork moves. The rest of the viewport dissolves in place,
 // including any scroll correction made by the selection layout effect.
-function transitionProject(section: HTMLElement | null, id: string, update: () => void) {
+function transitionProject(section: HTMLElement | null, id: string, update: () => void, feature = false) {
   if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     update();
     return;
   }
 
   const media = () => section.querySelector<HTMLElement>(
-    `.${styles.grid} [data-card="${id}"] .${styles.art}, .${styles.stage}`
+    feature ? `[data-feature="${id}"], .${styles.stage}` : `.${styles.grid} [data-card="${id}"] .${styles.art}, .${styles.stage}`
   );
   const source = media();
-  const preview = source?.closest("[data-card]")?.querySelector("video");
+  const preview = source?.closest("[data-card], [data-feature]")?.querySelector("video");
   const time = preview?.currentTime;
   function swap() {
     flushSync(update);
@@ -113,9 +114,9 @@ function transitionProject(section: HTMLElement | null, id: string, update: () =
 
 export function Projects({ selectedId, setSelectedId }: GridSelection) {
   const [previews, setPreviews] = useState(allowPreviews);
-  const [tourId, setTourId] = useState<string | null>(null);
-  const [playRun, setPlayRun] = useState(0);
-  const navigation = useRef<"manual" | "play" | "advance">("manual");
+  const [featuredId, setFeaturedId] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const fromFeature = useRef(false);
   const [query, setQuery] = useState("");
   const [advanced, setAdvanced] = useState(false);
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
@@ -143,7 +144,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     const results = library[order === "name" ? "curated" : order].filter(project =>
       (!category || category.projects.has(project)) &&
       (!selectedTechs.length || selectedTechs.some(tech => project.technologies.includes(tech))) &&
-      (!term || [project.title, overrides[project.id]?.card?.name, project.client, project.start,
+      (!term || [project.title, overrides[project.id]?.card?.name, overrides[project.id]?.card?.category, project.client, project.start,
         ...project.technologies].join(" ").toLowerCase().includes(term))
     );
     return order === "name" ? results.sort((a, b) => a.title.localeCompare(b.title)) : results;
@@ -152,7 +153,11 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
   const isFiltered = topic !== null || selectedTechs.length > 0 || !!query.trim();
   const current = filtered.findIndex(project => project.id === selectedId);
   const project = filtered[current];
-  const touring = !!project && tourId === project.id;
+  const featureIndex = Math.max(0, filtered.findIndex(item => item.id === featuredId));
+  const feature = filtered[featureIndex];
+  const compact = !isFiltered && order === "curated" && !project && !expanded;
+  // Keep the twelve shortcuts stationary while the tour advances.
+  const cards = compact ? filtered.slice(1, 13) : filtered;
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const origin = useRef<{ id: string; top: number } | null>(null);
@@ -164,12 +169,12 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     setSelectedTechs([]);
   }
 
-  function jump(id: string, mode: "manual" | "play" | "advance" = "manual") {
+  function jump(id: string, viaFeature = false) {
     if (!library.curated.some(item => item.id === id)) return;
-    setTourId(mode === "manual" ? null : id);
-    navigation.current = mode;
+    if (selectedId && fromFeature.current) setFeaturedId(id);
     if (!filtered.some(item => item.id === id)) clearFilters();
     if (!selectedId) {
+      fromFeature.current = viaFeature;
       const card = list.current?.querySelector<HTMLElement>(`[data-card="${id}"]`);
       const box = card?.getBoundingClientRect();
       origin.current = box && box.bottom > 0 && box.top < innerHeight ? { id, top: box.top } : null;
@@ -180,36 +185,8 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
       else window.history.pushState({ projectReader: true }, "", hash);
     }
     setAdvanced(false);
-    if (id === selectedId && mode !== "advance") section.current?.scrollIntoView({ behavior: "instant" });
+    if (id === selectedId) section.current?.scrollIntoView({ behavior: "instant" });
     else setSelectedId(id);
-  }
-
-  function toggleTour() {
-    if (touring) {
-      section.current?.querySelector<HTMLVideoElement>("[data-details] video")?.pause();
-      setTourId(null);
-      return;
-    }
-    const first = filtered[0];
-    if (!first) return;
-    const start = () => {
-      setPlayRun(run => run + 1);
-      jump(first.id, "play");
-    };
-    if (project) start();
-    else transitionProject(section.current, first.id, start);
-  }
-
-  function advanceDemo(video: HTMLVideoElement) {
-    const rect = video.getBoundingClientRect();
-    const next = filtered[current + 1];
-    // Let visitors read or move to another section without pulling them back.
-    if (!next || document.hidden || rect.bottom <= 0 || rect.top >= innerHeight ||
-        galleryModalState || isTechBrowserOpen || advanced) {
-      setTourId(null);
-      return;
-    }
-    jump(next.id, "advance");
   }
 
   useLayoutEffect(() => {
@@ -219,20 +196,18 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     if (!id || !root) return;
     const card = root.querySelector<HTMLElement>(`[data-card="${id}"]`);
     if (selectedId) {
-      if (navigation.current !== "advance") {
-        section.current?.scrollIntoView({ behavior: "instant" });
-      }
-      if (navigation.current === "manual") {
-        section.current?.querySelector<HTMLElement>("[data-details]")?.focus({ preventScroll: true });
-      }
-      navigation.current = "manual";
+      section.current?.scrollIntoView({ behavior: "instant" });
+      section.current?.querySelector<HTMLElement>("[data-details]")?.focus({ preventScroll: true });
       if (card && root.clientHeight) {
         const top = card.getBoundingClientRect().top - root.getBoundingClientRect().top;
         if (top < 0 || top + card.offsetHeight > root.clientHeight) {
           root.scrollTop += top - (root.clientHeight - card.offsetHeight) / 2;
         }
       }
-    } else if (card) {
+    } else if (fromFeature.current || !card) {
+      section.current?.querySelector<HTMLElement>("[data-view-project]")?.focus({ preventScroll: true });
+      section.current?.scrollIntoView({ behavior: "instant" });
+    } else {
       card.focus({ preventScroll: true });
       if (origin.current?.id === id) {
         window.scrollBy({ top: card.getBoundingClientRect().top - origin.current.top, behavior: "instant" });
@@ -242,6 +217,12 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     }
   }, [selectedId]);
 
+  function resetResults() {
+    setFeaturedId(null);
+    setExpanded(false);
+    clearSelection();
+  }
+
   function clearSelection() {
     if (!selectedId) return;
     if (location.hash.startsWith("#project-")) window.history.replaceState(null, "", "#projects");
@@ -250,11 +231,10 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
 
   function closeStory() {
     if (!selectedId) return;
-    setTourId(null);
     returning.current = selectedId;
     if (location.hash.startsWith("#project-") && window.history.state?.projectReader) {
       window.history.back();
-    } else transitionProject(section.current, selectedId, clearSelection);
+    } else transitionProject(section.current, selectedId, clearSelection, fromFeature.current);
   }
 
   const followProject = useEffectEvent(() => {
@@ -262,7 +242,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     else if (selectedId) {
       if (!location.hash || location.hash === "#projects") {
         returning.current = selectedId;
-        transitionProject(section.current, selectedId, () => setSelectedId(null));
+        transitionProject(section.current, selectedId, () => setSelectedId(null), fromFeature.current);
       } else setSelectedId(null);
     }
   });
@@ -274,7 +254,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
   }, []);
 
   const handleTechSelect = (tech: string | null) => {
-    clearSelection();
+    resetResults();
     if (tech === null) {
       setSelectedTechs([]);
     } else {
@@ -296,29 +276,37 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
         <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan uppercase neon-glow-cyan">
           <span aria-hidden="true" className="text-magenta">&gt;</span> Projects
         </h2>
+        {!project && feature && <ProjectFeature
+          key={filtered.map(item => item.id).join(",")}
+          projects={filtered} index={featureIndex} onSelect={setFeaturedId}
+          suspended={!!galleryModalState || !!isTechBrowserOpen || advanced}
+          onOpen={() => transitionProject(section.current, feature.id, () => jump(feature.id, true), true)}
+        />}
+        {!feature && <div className={styles.empty}>No matching projects. Try another search or reset your filters.</div>}
+      </header>
+
+      <div className={styles.toolbar}>
         <div role="group" aria-label="Project categories" className={styles.categories}>
           <button type="button" aria-label="ALL" aria-pressed={!isFiltered}
-            onClick={() => { clearSelection(); clearFilters(); }}>All</button>
+            onClick={() => { resetResults(); clearFilters(); }}>All</button>
           {library.topics.map(({ name }) => (
             <button type="button" key={name} aria-pressed={topic === name}
-              onClick={() => { clearSelection(); setTopic(topic === name ? null : name); }}>{name}</button>
+              onClick={() => { resetResults(); setTopic(topic === name ? null : name); }}>{name}</button>
           ))}
           <button type="button" aria-label="Search and filter projects" aria-expanded={advanced}
             aria-controls="project-filters" onClick={() => setAdvanced(!advanced)}>
             <SlidersHorizontalIcon size={24} aria-hidden="true" />
           </button>
         </div>
-        <button type="button" className={styles.playAll} onClick={toggleTour} disabled={!filtered.length}>
-          {touring ? <><StopIcon weight="fill" aria-hidden="true" /> Stop tour</> :
-            <><PlayIcon weight="fill" aria-hidden="true" /> {filtered.length === 1 ? "Play demo" : `Play all ${filtered.length}`}</>}
-        </button>
-      </header>
-
+        <label className={styles.search}>
+          <MagnifyingGlassIcon aria-hidden="true" size={20} />
+          <input type="search" aria-label="Search projects" placeholder="Find a project" value={query}
+            onChange={event => { resetResults(); setQuery(event.target.value); }} />
+        </label>
+      </div>
       <div id="project-filters" className={styles.filters} hidden={!advanced}>
-        <input type="search" aria-label="Search projects" placeholder="Find a project" value={query}
-          onChange={event => { clearSelection(); setQuery(event.target.value); }} />
         <select aria-label="Sort project library" value={order}
-          onChange={event => { clearSelection(); setOrder(event.target.value as typeof order); }}>
+          onChange={event => { resetResults(); setOrder(event.target.value as typeof order); }}>
           <option value="curated">Curated</option>
           <option value="newest">Newest first</option>
           <option value="name">A to Z</option>
@@ -343,7 +331,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
         </p>
         {selectedTechs.map(tech => <button key={tech} type="button" aria-label={`Remove ${tech} filter`}
           onClick={() => handleTechSelect(tech)}>{tech} ×</button>)}
-        {isFiltered && <button type="button" onClick={() => { clearSelection(); clearFilters(); }}>Reset</button>}
+        {isFiltered && <button type="button" onClick={() => { resetResults(); clearFilters(); }}>Reset</button>}
       </div>
 
       <div className={project ? styles.reading : undefined}>
@@ -351,21 +339,29 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
           {project && <div className={styles.projectNav} role="group" aria-label="Project navigation">
             <button type="button" onClick={closeStory}><ArrowLeftIcon /> Grid</button>
             <button type="button" aria-label="Previous project" disabled={filtered.length < 2}
-              onClick={() => jump(filtered[(current + filtered.length - 1) % filtered.length].id, touring ? "play" : "manual")}><CaretLeftIcon /></button>
+              onClick={() => jump(filtered[(current + filtered.length - 1) % filtered.length].id)}><CaretLeftIcon /></button>
             <span>{current + 1} / {filtered.length}</span>
             <button type="button" aria-label="Next project" disabled={filtered.length < 2}
-              onClick={() => jump(filtered[(current + 1) % filtered.length].id, touring ? "play" : "manual")}><CaretRightIcon /></button>
+              onClick={() => jump(filtered[(current + 1) % filtered.length].id)}><CaretRightIcon /></button>
           </div>}
           <div ref={list} key={project ? "rail" : "grid"} className={project ? styles.rail : styles.grid}>
-            {filtered.map(item => <ProjectCard key={item.id} project={item} selected={item.id === selectedId}
+            {cards.map(item => <ProjectCard key={item.id} project={item} selected={item.id === selectedId}
               previews={previews && !galleryModalState && !isTechBrowserOpen}
               onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
           </div>
         </div>
-        {project && <ProjectStory key={project.id + ":" + playRun} project={project} onClose={closeStory} onJump={jump}
-            tour={touring ? { advance: advanceDemo, stop: () => setTourId(null) } : undefined}
+        {project && <ProjectStory key={project.id} project={project} onClose={closeStory} onJump={jump}
             onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />}
       </div>
+
+      {compact && cards.length < filtered.length - 1 && (
+        <button type="button" className={styles.viewAll} onClick={() => {
+          flushSync(() => setExpanded(true));
+          const next = list.current?.querySelectorAll<HTMLButtonElement>("[data-card]")[cards.length + 1];
+          next?.focus({ preventScroll: true });
+          next?.scrollIntoView({ block: "nearest", behavior: "instant" });
+        }}>View all {filtered.length} projects <ArrowDownIcon /></button>
+      )}
 
       {isTechBrowserOpen !== null && (
         <TechBrowser
