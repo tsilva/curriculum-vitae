@@ -75,7 +75,7 @@ export function ProjectCard({ project, selected, previews, onClick }: {
         {hover && previews && !selected && info?.video && <Preview project={project} src={info.video} />}
       </span>
       <span className={styles.caption}>
-        <strong data-long={title.length > 17}>{title}</strong>
+        <strong>{title}</strong>
         <ProjectDate year={project.start} />
       </span>
     </button>

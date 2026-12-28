@@ -8,6 +8,8 @@ Edit [project-showcase.json](../data/project-showcase.json) to change project pr
 
 Cards show the start year and era. Projects started from 2026 onward display **Post-Agentic Age**. Earlier projects display **Pre-Agentic Age**. Select a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects in the side list on desktop or use the previous and next project controls on mobile. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
 
+When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
+
 ## Loading behavior
 
 `pnpm --dir web run build` includes the initial layout styles in the exported homepage. The full stylesheets load in the background and supply the CDN fonts and remaining utilities. Browsers without JavaScript load the original stylesheets directly. Use the build script when testing first paint so the export step runs.

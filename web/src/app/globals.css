@@ -351,6 +351,44 @@ summary:focus-visible {
   to { opacity: 1; max-height: 2000px; margin-top: 1rem; }
 }
 
+/* Keep the name global so it matches the browser's transition pseudo-elements. */
+#projects [data-project-media] {
+  view-transition-name: project-media;
+}
+
+/* Fade the old labels out before the reader text becomes legible. */
+:root:has([data-project-media])::view-transition-image-pair(root) {
+  background: var(--color-base);
+}
+
+:root:has([data-project-media])::view-transition-old(root) {
+  animation-duration: 190ms;
+}
+
+:root:has([data-project-media])::view-transition-new(root) {
+  animation-delay: 65ms;
+  animation-duration: 260ms;
+  animation-fill-mode: both;
+}
+
+::view-transition-group(project-media) {
+  z-index: 1;
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(.22, .75, .22, 1);
+}
+
+::view-transition-image-pair(project-media) {
+  overflow: hidden;
+  background: black;
+}
+
+::view-transition-old(project-media),
+::view-transition-new(project-media) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: 340ms;
+}
+
 /* ============================================
    ACCESSIBILITY — reduced motion
    ============================================ */

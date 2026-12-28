@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useState, useMemo, useEffect, useRef, useEffectEvent, useLayoutEffect } from "react";
+import { flushSync } from "react-dom";
 import type { Project } from "@/types/cv";
 import { cvData } from "@/lib/cv-data";
 import type { GridSelection } from "./CardGrid";
@@ -61,6 +62,48 @@ function allowPreviews() {
   if (typeof window === "undefined") return false;
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   return !connection?.saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// Only the chosen artwork moves. The rest of the viewport dissolves in place,
+// including any scroll correction made by the selection layout effect.
+function transitionProject(section: HTMLElement | null, id: string, update: () => void) {
+  if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    update();
+    return;
+  }
+
+  const media = () => section.querySelector<HTMLElement>(
+    `.${styles.grid} [data-card="${id}"] .${styles.art}, .${styles.stage}`
+  );
+  const source = media();
+  const preview = source?.closest("[data-card]")?.querySelector("video");
+  const time = preview?.currentTime;
+  function swap() {
+    flushSync(update);
+    const target = media();
+    const player = target?.querySelector("video");
+    if (time && player && player.src === preview?.src) player.currentTime = time;
+    return target;
+  }
+
+  if (!document.startViewTransition) {
+    const target = swap();
+    target?.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 220 });
+    return;
+  }
+
+  const rect = source?.getBoundingClientRect();
+  const visible = rect && rect.bottom > 0 && rect.top < innerHeight;
+  if (visible && source) source.dataset.projectMedia = "";
+  let destination: HTMLElement | null = null;
+  const transition = document.startViewTransition(() => {
+    destination = swap();
+    if (visible && destination) destination.dataset.projectMedia = "";
+  });
+  void transition.finished.finally(() => {
+    source?.removeAttribute("data-project-media");
+    destination?.removeAttribute("data-project-media");
+  });
 }
 
 export function Projects({ selectedId, setSelectedId }: GridSelection) {
@@ -162,17 +205,20 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
   }
 
   function closeStory() {
+    if (!selectedId) return;
     returning.current = selectedId;
     if (location.hash.startsWith("#project-") && window.history.state?.projectReader) {
       window.history.back();
-    } else clearSelection();
+    } else transitionProject(section.current, selectedId, clearSelection);
   }
 
   const followProject = useEffectEvent(() => {
     if (location.hash.startsWith("#project-")) jump(location.hash.slice(9));
     else if (selectedId) {
-      if (!location.hash || location.hash === "#projects") returning.current = selectedId;
-      setSelectedId(null);
+      if (!location.hash || location.hash === "#projects") {
+        returning.current = selectedId;
+        transitionProject(section.current, selectedId, () => setSelectedId(null));
+      } else setSelectedId(null);
     }
   });
 
@@ -202,7 +248,9 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
         else if (project) closeStory();
       }}>
       <header className={styles.header}>
-        <h2><CaretRightIcon weight="bold" aria-hidden="true" />Projects</h2>
+        <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan uppercase neon-glow-cyan">
+          <span aria-hidden="true" className="text-magenta">&gt;</span> Projects
+        </h2>
         <div role="group" aria-label="Project categories" className={styles.categories}>
           <button type="button" aria-label="ALL" aria-pressed={!isFiltered}
             onClick={() => { clearSelection(); clearFilters(); }}>All</button>
@@ -252,7 +300,8 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
       <div className={project ? styles.reading : undefined}>
         <div ref={list} key={project ? "rail" : "grid"} className={project ? styles.rail : styles.grid}>
           {filtered.map(item => <ProjectCard key={item.id} project={item} selected={item.id === selectedId}
-            previews={previews && !galleryModalState && !isTechBrowserOpen} onClick={() => jump(item.id)} />)}
+            previews={previews && !galleryModalState && !isTechBrowserOpen}
+            onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
         </div>
         {project && <>
           <div className={styles.mobileBar}>
