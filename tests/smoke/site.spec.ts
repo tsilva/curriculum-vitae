@@ -133,7 +133,7 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
 
 const projectsById = new Map([...cv.projects_db, ...showcase.webProjects].map(project => [project.id, project]));
 
-test("the project slideshow and curated library follow independent lists", async ({ page }) => {
+test("the project library preserves curated order and filters real projects", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -144,66 +144,19 @@ test("the project slideshow and curated library follow independent lists", async
   for (const [i, id] of showcase.libraryOrder.slice(0, 3).entries()) {
     await expect(cards.nth(i)).toHaveAccessibleName(`Open details for ${projectsById.get(id)!.title}`);
   }
+  await section.getByRole("button", { name: "Search and filter projects" }).click();
   await section.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const latest = Math.max(...Array.from(projectsById.values(), p => Number(p.start)));
   const names = Array.from(projectsById.values()).filter(p => Number(p.start) === latest).map(p => p.title);
   await expect(cards.first()).toHaveAccessibleName(`Open details for ${names.sort((a, b) => a.localeCompare(b))[0]}`);
-  const reel = section.getByRole("region", { name: "Featured projects" });
-  await expect(reel).toHaveCount(showcase.featured.length ? 1 : 0);
-  if (showcase.featured.length < 2) return;
-  await expect(reel.getByRole("button", { name: "Play slideshow" })).toBeVisible();
-  await expect(reel.locator('article[aria-hidden="true"] img')).toHaveCount(0);
-  const segments = reel.getByRole("group", { name: "Jump to project" }).getByRole("button");
-  const total = String(showcase.featured.length).padStart(2, "0");
-  await expect(segments).toHaveCount(showcase.featured.length);
-  expect(await segments.evaluateAll(buttons => buttons.every(button => {
-    const { width, height } = button.getBoundingClientRect();
-    return width >= 24 && height >= 24;
-  }))).toBe(true);
-  await expect(reel.locator('[role="group"] button[tabindex="0"]')).toHaveCount(1);
-  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
-  await expect(reel.getByText(`01 / ${total}`, { exact: true })).toBeVisible();
-  const firstOverride = showcase.overrides[showcase.featured[0] as keyof typeof showcase.overrides];
-  const firstName = firstOverride && "name" in firstOverride
-    ? firstOverride.name : projectsById.get(showcase.featured[0])!.title;
-  await expect(segments.first()).toHaveAccessibleName(firstName);
-  const tooltip = segments.first().getByText(firstName, { exact: true });
-  await expect(tooltip).toBeHidden();
-  await segments.first().hover();
-  await expect(tooltip).toBeVisible();
-  if (firstOverride && "video" in firstOverride) {
-    const preview = reel.locator("video");
-    await expect(reel.getByRole("button", { name: "Play preview" })).toBeVisible();
-    await expect(preview).not.toHaveAttribute("src");
-    await expect(preview).toHaveJSProperty("paused", true);
-    await expect(preview).toHaveJSProperty("muted", true);
-    await expect(reel.locator('article[aria-hidden="false"] img')).toBeVisible();
-  }
-  await segments.last().click();
-  await expect(reel.getByText(`${total} / ${total}`, { exact: true })).toBeVisible();
-  await segments.last().press("ArrowRight");
-  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
-  await expect(segments.first()).toBeFocused();
-  await segments.first().press("End");
-  await expect(segments.last()).toBeFocused();
-  await segments.last().press("Home");
-  await expect(segments.first()).toBeFocused();
-  await reel.getByRole("button", { name: "Previous project" }).click();
-  await expect(segments.last()).toHaveAttribute("aria-pressed", "true");
-  await reel.getByRole("button", { name: "Next project" }).click();
-  await expect(segments.first()).toHaveAttribute("aria-pressed", "true");
-  await reel.getByRole("button", { name: "Enlarge project image" }).click();
-  await page.keyboard.press("Escape");
-  const open = reel.getByRole("button", { name: "View project" });
-  await open.click();
-  const first = projectsById.get(showcase.featured[0])!;
-  const story = section.getByRole("region", { name: `${first.title} details` });
-  await expect(story).toBeFocused();
-  await expect(story).toBeInViewport();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.keyboard.press("Escape");
-  await expect(story).toHaveCount(0);
-  await expect(section.getByRole("button", { name: `Open details for ${first.title}` })).toBeFocused();
+  await expect(cards).toHaveCount(projectsById.size);
+  await expect(section.getByRole("region", { name: "Featured projects" })).toHaveCount(0);
+  const search = section.getByRole("searchbox", { name: "Search projects" });
+  await search.fill(" computer capers ");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAccessibleName("Open details for Computer Capers");
+  await section.getByRole("button", { name: "Reset" }).click();
+  await expect(cards).toHaveCount(projectsById.size);
 });
 
 test("desktop smoke flow covers inline stories, gallery, and R2 assets", async ({ page }) => {
@@ -251,6 +204,7 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(page.locator('img[src*="/showcase/"], img[src*="/project-cards/"]')).toHaveCount(0);
   await work.click();
   await expect(page.locator("section#projects")).toBeInViewport();
+  await page.getByRole("button", { name: "Search and filter projects" }).click();
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
 
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
@@ -263,9 +217,9 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(story.getByRole("link", { name: /Help Agent in Parents page/ })).toHaveAttribute("href", "https://www.tynker.com/parents/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await story.getByRole("button", { name: "Next media for Help Agent" }).click();
-  await expect(story.getByText(/^(Video|Image) 1\//)).toBeVisible();
+  await expect(story.getByText(/^02 \//)).toBeVisible();
   await story.getByRole("button", { name: "Previous media for Help Agent" }).click();
-  await expect(story.getByRole("button", { name: "Play Help Agent demo" })).toBeVisible();
+  await expect(story.locator("video")).toBeVisible();
   const galleryTrigger = story.getByRole("button", { name: "Open Help Agent gallery" });
   const galleryResponse = page.waitForResponse(
     (response) =>
@@ -292,7 +246,8 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(story).toHaveCount(0);
   await expect(projectCard).toBeFocused();
 
-  const browseAllButton = page.getByRole("button", { name: /browse all/i }).first();
+  await page.getByRole("button", { name: "Search and filter projects" }).click();
+  const browseAllButton = page.locator("#projects").getByRole("button", { name: /browse all/i });
   await browseAllButton.focus();
   await browseAllButton.press("Enter");
 
@@ -321,6 +276,7 @@ test("gallery falls back to inline video previews when thumbnails are unavailabl
 
   await page.goto("/#projects");
 
+  await page.getByRole("button", { name: "Search and filter projects" }).click();
   await page.getByRole("combobox", { name: "Sort project library" }).selectOption("newest");
   const projectCard = page.getByRole("button", { name: /open details for help agent/i });
   await projectCard.click();
@@ -344,62 +300,61 @@ test("mobile project links open a single inline story and allow switching", asyn
   const section = page.locator("#projects");
   const story = section.getByRole("region", { name: "Help Agent details" });
   await expect(story).toBeInViewport();
+  await section.getByRole("button", { name: "Previous project" }).click();
+  await expect(section.getByRole("region", { name: /MYSWEAR.*details/i })).toBeVisible();
+  await section.getByRole("button", { name: "Search and filter projects" }).click();
   await section.getByRole("combobox", { name: "Jump to project" }).selectOption("crystal-clash");
   await expect(story).toHaveCount(0);
   await expect(section.getByRole("region", { name: "Crystal Clash details" })).toBeInViewport();
-  await expect(section.locator('[aria-expanded="true"]')).toHaveCount(1);
+  await expect(section.locator("[data-details]")).toHaveCount(1);
   await section.getByRole("button", { name: "Close Crystal Clash details" }).click();
   await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toBeFocused();
 });
 
-test("Crystal Clash requires a continuous second of mouse hover", async ({ page }) => {
+test("hover previews the demo without moving focus or opening the reader", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/#projects");
-  const card = page.getByRole("article", { name: "Crystal Clash", exact: true });
-  const video = card.locator("video");
-  await card.scrollIntoViewIfNeeded();
-  await page.mouse.move(1, 1);
-  await page.clock.install({ time: new Date("2026-01-01T10:00:00Z") });
-  await page.clock.pauseAt(new Date("2026-01-01T10:00:10Z"));
+  const section = page.locator("#projects");
+  const card = section.getByRole("button", { name: "Open details for Crystal Clash" });
+  await section.getByRole("button", { name: "ALL", exact: true }).focus();
   await card.hover();
-  await page.clock.fastForward(999);
-  await expect(video).toHaveCount(0);
+  await expect(card.locator("video")).toHaveJSProperty("muted", true);
+  await expect(card.locator("video")).toHaveAttribute("src", /crystal-clash\.mp4/);
+  await page.waitForTimeout(1100);
+  await expect(section.locator("[data-details]")).toHaveCount(0);
+  await expect(section.getByRole("button", { name: "ALL", exact: true })).toBeFocused();
   await page.mouse.move(1, 1);
-  await page.clock.fastForward(1000);
-  await expect(video).toHaveCount(0);
-  await card.hover();
-  await page.clock.fastForward(1000);
-  await expect(video).toHaveAttribute("autoplay", "");
-  await expect(video).toHaveJSProperty("muted", true);
-  await page.clock.resume();
-  await page.keyboard.press("Escape");
-  await expect(video).toHaveCount(0);
+  await expect(card.locator("video")).toHaveCount(0);
+  await page.route("**/showcase/scummbench.mp4*", route => route.abort());
+  const second = section.getByRole("button", { name: "Open details for ScummBench" });
+  await second.hover();
+  await expect(second.locator('img[src*="preview-scummbench.webp"]')).toBeVisible();
 });
 
-test("one card grows in its row and the grid closes back to its original order", async ({ page }) => {
+test("desktop reader keeps the library alongside the story and returns to the grid", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#projects");
   const section = page.locator("#projects");
   await routeGalleryRequests(page);
-  const compact = section.getByRole("article", { name: "ScummBench", exact: true });
-  const right = section.getByRole("article", { name: "Crystal Clash", exact: true });
-  const open = right.getByRole("button", { name: "Open details for Crystal Clash" });
-  await expect(right.locator("video")).toHaveCount(0);
+  const compact = section.getByRole("button", { name: "Open details for ScummBench" });
+  const open = section.getByRole("button", { name: "Open details for Crystal Clash" });
+  const initial = await open.boundingBox();
+  await open.hover();
+  await expect(open.locator("video")).toHaveCount(0);
   await open.click();
+  const right = section.getByRole("region", { name: "Crystal Clash details" });
   const player = right.locator("video");
   await expect(player).toHaveJSProperty("muted", true);
   await expect(player).toHaveAttribute("src", /\/showcase\/crystal-clash\.mp4/);
-  await expect(right.getByRole("region", { name: "Crystal Clash details" })).toBeFocused();
+  await expect(right).toBeFocused();
   const box = await right.boundingBox();
   const neighbor = await compact.boundingBox();
   expect(box!.width).toBeGreaterThan(neighbor!.width * 2);
   expect(box!.x).toBeGreaterThan(neighbor!.x);
-  expect(Math.abs(box!.y - neighbor!.y)).toBeLessThan(2);
-  expect(box!.height).toBeGreaterThan(neighbor!.height * 2);
+  await expect(open).toHaveAttribute("aria-expanded", "true");
   await expect(right.getByText("Pre-Agentic Age", { exact: true })).toBeVisible();
   for (const name of ["Platforms", "Technologies"]) {
     await expect(right.getByRole("list", { name }).getByRole("listitem")).toHaveCount(2);
@@ -425,7 +380,7 @@ test("one card grows in its row and the grid closes back to its original order",
   await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  expect((await right.boundingBox())!.width).toBeCloseTo(neighbor!.width, 0);
+  expect((await open.boundingBox())!.width).toBeCloseTo(initial!.width, 0);
 });
 
 test("a cold OSS fragment mounts the portfolio and lands on the repository library", async ({ page }) => {
@@ -492,6 +447,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await routeHostedTelemetry(page);
     await routeGalleryRequests(page);
     await page.goto("/#projects");
+    await page.getByRole("button", { name: "Search and filter projects" }).click();
     const trigger = page.getByRole("button", { name: /open gallery with/i });
     await trigger.click();
     const gallery = page.getByRole("dialog", { name: "All Project Galleries", exact: true });
@@ -524,6 +480,7 @@ test("technology search trims spaces and filter controls expose state and matchi
   await page.goto("/#projects");
   const projects = page.locator("#projects");
   const pythonProjects = Array.from(projectsById.values()).filter(p => p.technologies.includes("Python")).length;
+  await projects.getByRole("button", { name: "Search and filter projects" }).click();
   await projects.getByRole("button", { name: /browse all/i }).click();
   const techBrowser = page.getByRole("dialog", { name: /tech_browser\.exe/i });
   await techBrowser.getByRole("textbox", { name: "Search technologies", exact: true }).fill(" Python ");
@@ -558,13 +515,13 @@ test("section navigation stays clear of the project filter controls", async ({ p
   await page.goto("/");
   await page.getByRole("link", { name: "PROJ", exact: true }).click();
   await expect(page.locator("nav").first()).toBeHidden();
-  await expect(page.locator("#projects").getByRole("button", { name: /browse all/i })).toBeInViewport();
+  await expect(page.locator("#projects").getByRole("button", { name: "Search and filter projects" })).toBeInViewport();
 
   await page.setViewportSize({ width: 1920, height: 1080 });
   const sideNav = page.locator("nav").first();
   await expect(sideNav).toBeVisible();
   const navBox = await sideNav.boundingBox();
-  const filterBox = await page.locator("#projects").getByRole("button", { name: /browse all/i }).boundingBox();
+  const filterBox = await page.locator("#projects").getByRole("button", { name: "Search and filter projects" }).boundingBox();
   expect(navBox).not.toBeNull();
   expect(filterBox).not.toBeNull();
   expect(navBox!.x).toBeGreaterThan(filterBox!.x + filterBox!.width);

@@ -1,6 +1,6 @@
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
-import { DemoPlayer } from "./DemoPlayer";
+import styles from "./Projects.module.css";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
@@ -18,6 +18,7 @@ interface ProjectMediaProps {
 export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive }: ProjectMediaProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
   const player = useRef<HTMLVideoElement>(null);
   const hasDemo = !!presentation?.video;
   const count = gallery.length + Number(hasDemo);
@@ -33,43 +34,50 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
   const label = media ? `${title} media ${index + 1 - Number(hasDemo)}` : `${title} demo`;
 
   function step(direction: number) {
+    setUnavailable(false);
     setPlaying(false);
     setIndex((index + direction + count) % count);
   }
 
   if (immersive) {
     return (
-      <div role="group" aria-label={`${title} media`}
-        className="relative aspect-[18/11] bg-black border-b border-[#47617a]"
+      <div role="group" aria-label={`${title} media`} className={styles.viewer}
         onKeyDown={event => {
-          if (event.altKey || event.metaKey || event.ctrlKey || document.fullscreenElement) return;
+          if (event.altKey || event.metaKey || event.ctrlKey || document.fullscreenElement ||
+              event.target instanceof HTMLVideoElement || count < 2) return;
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
             step(event.key === "ArrowLeft" ? -1 : 1);
           }
         }}>
-        {video ? (
-          <DemoPlayer key={video} src={video} poster={cover} label={label} />
-        ) : cover && (
-          <a href={cover} target="_blank" rel="noopener noreferrer" aria-label={`Full size ${label}`}>
-            <Image key={cover} src={cover} alt={label} fill unoptimized className="object-contain" />
-          </a>
-        )}
-        {count > 1 && (
-          <>
-            <span aria-live="polite" aria-atomic="true"
-              className="absolute left-2 top-2 sm:left-4 sm:top-4 bg-black/70 px-2 py-1 font-mono text-xs sm:text-sm text-white">
-              {String(index + 1).padStart(2, "0")} / {count}
-            </span>
-            {[-1, 1].map(direction => (
-              <button key={direction} type="button" aria-label={`${direction < 0 ? "Previous" : "Next"} media for ${title}`}
-                onClick={() => step(direction)}
-                className={`absolute top-1/2 -translate-y-1/2 grid place-items-center size-11 bg-base/80 border border-cyan/70 text-cyan hover:bg-base cursor-pointer ${direction < 0 ? "left-1" : "right-1"}`}>
-                {direction < 0 ? <CaretLeftIcon aria-hidden="true" size={22} /> : <CaretRightIcon aria-hidden="true" size={22} />}
-              </button>
-            ))}
-          </>
-        )}
+        <div className={styles.stage}>
+          {video && unavailable ? (
+            <a className="absolute inset-0 grid place-items-center" href={video} target="_blank" rel="noopener noreferrer">
+              Open original video ↗
+            </a>
+          ) : video ? (
+            <video key={video} onError={() => setUnavailable(true)} ref={player} src={video} poster={cover} aria-label={label}
+              controls playsInline muted autoPlay={typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+              loop={!media} className="size-full object-contain" />
+          ) : cover && (
+            <a href={cover} target="_blank" rel="noopener noreferrer" aria-label={`Full size ${label}`}>
+              <Image key={cover} src={cover} alt={label} fill unoptimized className="object-contain" />
+            </a>
+          )}
+        </div>
+        {count > 1 && <div className={styles.controls}>
+          {onGallery && <button type="button" aria-label={`Open ${title} gallery`} aria-haspopup="dialog"
+            onClick={event => { player.current?.pause(); onGallery(event.currentTarget); }}>Gallery</button>}
+          <button type="button" aria-label={`Previous media for ${title}`} onClick={() => step(-1)}>
+            <CaretLeftIcon aria-hidden="true" size={18} />
+          </button>
+          <span aria-live="polite" aria-atomic="true">
+            {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+          </span>
+          <button type="button" aria-label={`Next media for ${title}`} onClick={() => step(1)}>
+            <CaretRightIcon aria-hidden="true" size={18} />
+          </button>
+        </div>}
       </div>
     );
   }

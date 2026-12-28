@@ -1,95 +1,83 @@
 import Image from "next/image";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
-import { ExpandButton } from "./CardGrid";
-import { ProjectPreview } from "./ProjectPreview";
-import type { Project } from "@/types/cv";
 import { overrides } from "@/lib/project-showcase";
+import type { Project } from "@/types/cv";
 import { ProjectDate } from "./ProjectDate";
+import styles from "./Projects.module.css";
 
-interface ProjectCardProps {
+function Preview({ project, src }: { project: Project; src: string }) {
+  const player = useRef<HTMLVideoElement>(null);
+  const [fallback, setFallback] = useState(false);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video) return;
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      if (video.paused || video.currentTime === 0) setFallback(true);
+    }, 1100);
+    video.defaultMuted = video.muted = true;
+    void video.play().catch(() => { if (active) setFallback(true); });
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+      video.pause();
+    };
+  }, [fallback]);
+
+  if (fallback) {
+    return <Image fill unoptimized alt="" className={styles.fallback}
+      src={versionedAssetPath(`/showcase/preview-${project.id}.webp`)} />;
+  }
+  return <video ref={player} src={versionedAssetPath(src)} muted playsInline loop aria-hidden="true"
+    onError={() => setFallback(true)} onPlaying={event => { event.currentTarget.style.opacity = "1"; }} />;
+}
+
+export function ProjectCard({ project, selected, previews, onClick }: {
   project: Project;
-  children?: ReactNode;
+  selected: boolean;
+  previews: boolean;
   onClick: () => void;
-}
-
-export function ProjectCard({ project, children, onClick }: ProjectCardProps) {
-  const expanded = !!children;
+}) {
   const info = overrides[project.id];
-  if (project.id === "crystal-clash") {
-    return (
-      <DemoCard project={project} onClick={onClick}>
-        {children}
-      </DemoCard>
-    );
-  }
-  const summary = info?.card?.summary ?? info?.summary ?? project.tldr;
+  const title = info?.card?.name ?? info?.name ?? project.title;
+  const cover = project.id === "crystal-clash" ? "/showcase/crystal-clash-poster.webp" : info?.card?.image;
+  const [hover, setHover] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
 
-  return (
-    <ProjectPreview
-      expanded={expanded}
-      title={project.title}
-      card={info?.card}
-      className={`card-glow bg-gradient-to-br from-[#132233] to-[#101926] border p-5 w-full h-full transition-colors focus-within:border-cyan group flex flex-col relative ${expanded ? "border-cyan shadow-[0_0_26px_#00e6e614]" : "border-[#263f54] hover:border-cyan/70"}`}
-      mediaClassName="relative -mx-5 -mt-5 mb-4 aspect-[119/47] bg-[#0b1626]"
-    >
-      {children ?? (
-        <>
-          <div className="mb-2"><ProjectDate year={project.start} /></div>
-          <h3 className="mb-3 font-[family-name:var(--font-display)] text-[17px] font-semibold text-cool-white group-hover:text-cyan [overflow-wrap:anywhere]">
-            {info?.card?.name ?? info?.name ?? project.title}
-          </h3>
-          <p className="text-[15px] leading-[1.52] text-[#bdcfe1] font-sans text-balance mb-4">
-            {summary}
-          </p>
-          <ExpandButton title={project.title} onClick={onClick} className="mt-auto" />
-        </>
-      )}
-    </ProjectPreview>
-  );
-}
-
-function DemoCard({ project, children, onClick }: ProjectCardProps) {
-  const expanded = !!children;
-  const hoverTimer = useRef<number | undefined>(undefined);
-
-  function cancelHover() {
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = undefined;
+  // A click can reflow the shelf under a stationary pointer. Wait for actual movement.
+  function enter(event: React.MouseEvent | React.PointerEvent) {
+    if (!previews || selected || timer.current !== undefined || event.buttons ||
+        ("pointerType" in event && event.pointerType === "touch")) return;
+    const mouse = event.nativeEvent as MouseEvent & { sourceCapabilities?: { firesTouchEvents?: boolean } };
+    if (mouse.sourceCapabilities?.firesTouchEvents) return;
+    const target = event.currentTarget;
+    timer.current = window.setTimeout(() => {
+      if (!document.hidden && target.matches(":hover")) setHover(true);
+    }, 120);
   }
 
-  useEffect(() => cancelHover, [expanded]);
+  function leave() {
+    window.clearTimeout(timer.current);
+    timer.current = undefined;
+    setHover(false);
+  }
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
-    <article aria-label={project.title} data-expanded={expanded}
-      onPointerEnter={event => {
-        if (expanded || event.pointerType !== "mouse" || event.buttons !== 0) return;
-        const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-        if (connection?.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const card = event.currentTarget;
-        cancelHover();
-        hoverTimer.current = window.setTimeout(() => {
-          if (!document.hidden && card.matches(":hover")) onClick();
-        }, 1000);
-      }}
-      onPointerLeave={cancelHover}
-      onPointerCancel={cancelHover}
-      onPointerDown={cancelHover}
-      className={`card-glow relative flex flex-col h-full bg-[#081421] border focus-within:border-cyan ${expanded ? "border-cyan" : "border-[#263f54] hover:border-cyan/70"}`}>
-      {children ?? (
-        <>
-          <div className="relative aspect-[18/11] bg-black">
-            <Image src={versionedAssetPath("/showcase/crystal-clash-poster.webp")} alt="" fill
-              className="object-cover [image-rendering:pixelated]" />
-          </div>
-          <div className="flex flex-1 items-center justify-between flex-wrap gap-2 px-5 py-4">
-            <ProjectDate year={project.start} />
-            <h3 className="font-[family-name:var(--font-display)] font-semibold text-[17px]">{project.title}</h3>
-            <button type="button" data-expand aria-expanded={false} aria-label={`Open details for ${project.title}`}
-              onClick={onClick} className="absolute inset-0 w-full cursor-pointer" />
-          </div>
-        </>
-      )}
-    </article>
+    <button type="button" className={styles.card} data-card={project.id}
+      aria-expanded={selected} aria-label={`Open details for ${project.title}`}
+      onClick={onClick} onPointerMove={enter} onMouseMove={enter}
+      onPointerLeave={leave} onMouseLeave={leave} onPointerCancel={leave}>
+      <span className={styles.art}>
+        <Image fill unoptimized src={versionedAssetPath(cover ?? "/project-cards/placeholder.svg")} alt="" />
+        {hover && previews && !selected && info?.video && <Preview project={project} src={info.video} />}
+      </span>
+      <span className={styles.caption}>
+        <strong data-long={title.length > 17}>{title}</strong>
+        <ProjectDate year={project.start} />
+      </span>
+    </button>
   );
 }

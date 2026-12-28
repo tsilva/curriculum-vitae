@@ -75,3 +75,18 @@ test("only the fallback is public under project-cards and active cards use showc
     }
   }
 });
+
+test("every project has a playable showcase demo and an animated hover fallback", () => {
+  const root = new URL("../../web/public/", import.meta.url);
+  const config = JSON.parse(readFileSync(new URL("../../data/project-showcase.json", import.meta.url), "utf8"));
+  const projects = readdirSync(new URL("../../data/projects/", import.meta.url))
+    .filter(name => name.endsWith(".md")).map(name => name.slice(0, -3));
+  for (const id of [...projects, ...config.webProjects.map((p: Project) => p.id)]) {
+    const { video, card } = config.overrides[id];
+    assert.match(video, /^\/showcase\/[a-z0-9-]+\.mp4$/);
+    assert.ok(existsSync(new URL(video.slice(1), root)), id);
+    assert.ok(existsSync(new URL(card.image.slice(1), root)), id);
+    const fallback = readFileSync(new URL(`showcase/preview-${id}.webp`, root));
+    assert.ok(fallback.includes(Buffer.from("ANMF")), id);
+  }
+});

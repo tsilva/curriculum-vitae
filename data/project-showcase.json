@@ -62,9 +62,9 @@
     "clube-do-paiva"
   ],
   "libraryOrder": [
+    "crystal-clash",
     "scummbench",
     "myswear-online-store",
-    "crystal-clash",
     "help-agent",
     "topshelf",
     "lynker",
@@ -161,7 +161,7 @@
     "crystal-clash": {
       "label": "Tynker · Multiplayer",
       "detailTechnologies": ["Tynker’s block-based language", "Server-side virtual machine"],
-      "summary": "Kids programmed the bots. I built the server-side virtual machine that ran millions of battles.",
+      "summary": "I built the server-side virtual machine that ran players’ bot scripts across millions of matches.",
       "image": "/showcase/crystal-clash.webp",
       "video": "/showcase/crystal-clash.mp4",
       "card": {
