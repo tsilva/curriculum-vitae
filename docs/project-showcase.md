@@ -37,7 +37,9 @@ Run `pnpm --dir web run assemble` and `pnpm --dir web run test:data` to check pr
 
 ## Production media
 
-The shared GitHub Actions build sets `NEXT_R2=true`. Keep showcase MP4 and WebP files in
+The shared GitHub Actions build sets `NEXT_R2=true`. Next.js uses `cv-<full commit SHA>`
+as its build ID so route manifests from different commits have distinct immutable
+R2 keys, even when a deployment ID is set. Keep showcase MP4 and WebP files in
 `web/public/showcase/` with lowercase letters, digits and hyphens in the basename.
 The build hashes the bytes, publishes immutable versions on the CV R2 domain and
 redirects previous same-origin paths. Changing a file creates a new URL.
