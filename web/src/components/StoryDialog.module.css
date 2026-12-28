@@ -1,12 +1,33 @@
 .trigger {
-  color: var(--neon);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   min-height: 44px;
+  padding: 0 20px;
   cursor: pointer;
-  font-weight: 500;
-  text-underline-offset: .35em;
+  font: 500 14px var(--font-mono);
+  color: var(--neon);
+  border: 1px solid currentColor;
+  background: #08151e;
 }
-.trigger > span, .panel h2 span, .reader h3 span { color: var(--hot); margin-right: .4em; }
-.trigger:hover, .reader a:hover { color: white; }
+
+.trigger:hover, .trigger:focus-visible { background: #123036; color: white; }
+.trigger span { color: var(--hot); }
+.panel h2 span, .reader h3 span { color: var(--hot); margin-right: .4em; }
+.reader a:hover { color: white; }
+
+@media (max-width: 610px) {
+  .trigger { font-size: 13px; gap: 7px; padding: 0 13px; }
+}
+
+@media (max-width: 380px) {
+  .trigger { font-size: 12px; padding: 0 10px; }
+}
+
+@media (max-width: 350px) {
+  .trigger span { display: none; }
+}
 
 .dialog {
   position: fixed;
@@ -88,7 +109,7 @@
   height: 1em;
   background: var(--hot);
 }
-.panel footer { border-top-width: 1px; font: 500 15px var(--font-mono); }
+.panel footer { border-top-width: 1px; font: 500 15px var(--font-mono); white-space: nowrap; }
 .panel nav { display: flex; }
 .panel nav button::before {
   content: "";
@@ -113,6 +134,7 @@
   .panel { padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); }
   .panel footer { justify-content: center; gap: 8px; font-size: 13px; }
   .reader h3 { font-size: 14px; letter-spacing: .06em; }
-  .panel nav button { width: min(10vw, 44px); }
+  .panel nav { min-width: 0; }
+  .panel nav button { width: min(10vw, 44px); min-width: 0; }
   .hint { display: none; }
 }

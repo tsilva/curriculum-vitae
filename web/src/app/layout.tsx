@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Orbitron, Fira_Code } from "next/font/google";
+import { Orbitron, Share_Tech_Mono, Fira_Code } from "next/font/google";
 import { ClientServices } from "@/components/ClientServices";
 import { siteUrl } from "@/lib/site-config";
 import { versionedAssetPath } from "@/lib/cache-token";
@@ -21,6 +21,14 @@ const orbitron = Orbitron({
   variable: "--font-display",
   display: "swap",
   preload: true,
+});
+
+const shareTechMono = Share_Tech_Mono({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-body",
+  display: "swap",
+  preload: false,
 });
 
 const firaCode = Fira_Code({
@@ -125,7 +133,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${orbitron.variable} ${firaCode.variable}`}
+      className={`${orbitron.variable} ${shareTechMono.variable} ${firaCode.variable}`}
     >
       <head>
         <link rel="manifest" href={versionedAssetPath("/site.webmanifest")} />
@@ -134,7 +142,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans dot-grid scanlines crt-vignette antialiased">
+      <body className="font-[family-name:var(--font-body)] dot-grid scanlines crt-vignette antialiased">
         {children}
         <ClientServices enableSpeedInsights={ENABLE_SPEED_INSIGHTS} />
       </body>

@@ -2,12 +2,13 @@ import { StoryDialog } from "./StoryDialog";
 
 // Each index starts a chapter in the quoted paragraphs of data/tldr.md.
 const chapters = [
-  { title: "FIRST_CONTACT", start: 0 },
-  { title: "HELLO_WORLD", start: 1 },
-  { title: "GOING_PRO", start: 2 },
-  { title: "EARLY_SYMPTOMS", start: 3 },
-  { title: "THE_PLOT_TWIST", start: 4 },
-  { title: "FULLY_AI_PILLED", start: 6 },
+  { title: "PROLOGUE", start: 0 },
+  { title: "FIRST_CONTACT", start: 1 },
+  { title: "HELLO_WORLD", start: 2 },
+  { title: "GOING_PRO", start: 3 },
+  { title: "EARLY_SYMPTOMS", start: 4 },
+  { title: "THE_PLOT_TWIST", start: 5 },
+  { title: "FULLY_AI_PILLED", start: 7 },
 ];
 
 export function Backstory({ tldr }: { tldr: string }) {

@@ -58,12 +58,13 @@ test("shared projects and repositories have independent HTML, previews and canon
   }
 });
 
-test("employer projects, LinkedIn recommendations and résumé are available without hydration", async ({ request }) => {
+test("employer links remain available and the résumé PDF stays unlisted", async ({ request }) => {
   const html = await (await request.get("/")).text();
   expect(html).toContain('href="/projects/help-agent/"');
   expect(html).toContain('href="/projects/byjus-coding-cup/"');
   expect(html).toContain("details/recommendations/");
-  expect(html).toContain('href="/Tiago-Silva-Resume.pdf"');
+  expect(html).not.toContain('href="/Tiago-Silva-Resume.pdf"');
+  expect(await (await request.get("/llms.txt")).text()).not.toContain("/Tiago-Silva-Resume.pdf");
   const response = await request.get("/Tiago-Silva-Resume.pdf");
   expect(response.ok()).toBe(true);
   expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");

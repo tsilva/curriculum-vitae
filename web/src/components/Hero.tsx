@@ -1,9 +1,8 @@
 import Image from "next/image";
 import { versionedAssetPath } from "@/lib/cache-token";
-import { HiringLinks } from "./HiringLinks";
-import { showHiringCTA, contactUrl } from "@/lib/site-config";
-import { SocialLinks } from "./SocialLinks";
 import { Backstory } from "./Backstory";
+import { contactUrl, showHiringCTA } from "@/lib/site-config";
+import { SocialLinks } from "./SocialLinks";
 import { HeroHud } from "./HeroHud";
 import styles from "./Hero.module.css";
 
@@ -15,34 +14,32 @@ export function Hero({ tldr }: { tldr: string }) {
   return (
     <section id="hero" aria-labelledby="name" className={styles.hero}>
       <SocialLinks className={styles.social} />
-      <div className={styles.profile}>
-        <div className={styles.target}>
-          <div className={styles.portrait}>
-            <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={280} height={280} preload />
-            <div className={styles.scanner} aria-hidden="true" />
-          </div>
+
+      <div className={styles.scanLabel} aria-hidden="true">◈ SCAN COMPLETE ◈</div>
+      <div className={styles.subject} aria-hidden="true">SUBJECT IDENTIFIED</div>
+      <div className={styles.target}>
+        <div className={styles.identity} aria-hidden="true">
+          <strong>■ SCAN ACTIVE</strong>
+          <span>ID: <b>TSV-1984</b></span>
+          <span>CLASS: <em>ENGINEER</em></span>
+          <span>THREAT: <b>NONE</b></span>
         </div>
-        <div className={styles.copy}>
-          <h1 id="name">TIAGO SILVA</h1>
-          <p className={styles.role}>Founding Engineer <span>· Full-Stack &amp; AI</span></p>
-          <p className={styles.intro}>Give me a hard problem. I’ll take it to production.</p>
-          <div className={styles.actions}>
-            {showHiringCTA && (
-              <a href={contactUrl} {...external} aria-label="Let's talk on LinkedIn">
-                Let&apos;s talk <span aria-hidden="true">↗</span>
-              </a>
-            )}
-            <a href="#projects">View projects <span aria-hidden="true">↓</span></a>
-            <Backstory tldr={tldr} />
-          </div>
-          {showHiringCTA && (
-            <p className={styles.location}>
-              <span>Based in Portugal</span> · <span>Open to remote US roles</span>
-            </p>
-          )}
-          <HiringLinks resumeOnly={showHiringCTA} />
+        <div className={styles.portrait}>
+          <Image src={versionedAssetPath("/avatar.webp")} alt="Tiago Silva" width={116} height={116} preload />
+          <div className={styles.scanner} aria-hidden="true" />
+        </div>
+        <div className={styles.coordinates}>
+          <strong aria-hidden="true">REC <i>●</i></strong>
+          <span className={styles.country}>Portugal</span>
+          <span aria-hidden="true">LAT: <b>38.7223</b></span>
+          <span aria-hidden="true">LON: <b>-9.1393</b></span>
         </div>
       </div>
+      <h1 id="name">TIAGO SILVA</h1>
+      <p className={styles.role}>Founding Engineer <span>Full-Stack &amp; AI</span></p>
+      <p className={styles.intro}>
+        Give me a hard problem. <span>I’ll take it to production.</span>
+      </p>
 
       <ul className={styles.stats} aria-label="Career highlights">
         <li><b>20+</b> Years shipping <br />software</li>
@@ -60,6 +57,16 @@ export function Hero({ tldr }: { tldr: string }) {
         </li>
       </ul>
 
+      <div className={styles.actions}>
+        {showHiringCTA && (
+          <a href={contactUrl} {...external} aria-label="Let's talk on LinkedIn">
+            Let&apos;s talk <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <a href="#projects">See what I&apos;ve built <span aria-hidden="true">↓</span></a>
+        <Backstory tldr={tldr} />
+      </div>
+      {showHiringCTA && <p className={styles.location}>Open to remote US roles</p>}
       <HeroHud />
     </section>
   );

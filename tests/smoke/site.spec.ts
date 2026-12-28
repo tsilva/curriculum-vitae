@@ -110,8 +110,10 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
       return { name: style.animationName, duration: style.animationDuration, state: style.animationPlayState };
     })
   );
+  await expect(hero.getByText("KIROSHI OPTICS MK.4")).toBeVisible();
+  await expect(hero.getByText("SUBJECT IDENTIFIED")).toBeVisible();
   await expect(hero.getByText(/^REC /)).toBeVisible();
-  await expect(hero.getByRole("button", { name: "My story" })).toBeVisible();
+  await expect(hero.getByRole("button", { name: "My Story" })).toBeVisible();
   await expect(rain).toBeVisible();
   const [arcs, ticks] = await ringStyles();
   expect([arcs.name, ticks.name]).not.toContain("none");
@@ -137,12 +139,16 @@ for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 
     await routeHostedTelemetry(page);
     await page.setViewportSize(viewport);
     await page.goto("/");
-    const trigger = page.getByRole("button", { name: "My story" });
+    const trigger = page.getByRole("button", { name: "My Story" });
     const dialog = page.getByRole("dialog", { name: "ORIGIN_STORY.exe" });
     await trigger.press("Enter");
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Close my story" })).toBeFocused();
-    await expect(dialog.getByRole("heading", { level: 3 })).toHaveCount(6);
+    await expect(dialog.getByRole("heading", { level: 3 })).toHaveCount(7);
+    const prologue = dialog.getByRole("region", { name: "00 PROLOGUE" });
+    await expect(prologue.locator("p")).toHaveText("👋 I'm a Software Engineer with 20+ years of experience and 60+ projects shipped.");
+    await expect(prologue.locator("strong")).toHaveText("Software Engineer with 20+ years of experience and 60+ projects shipped");
+    await expect(dialog.getByRole("region", { name: "01 FIRST_CONTACT" }).locator("p")).toHaveText(/^My earliest memories/);
     await expect(dialog.getByText("0x00057A34 = 03 -> FF")).toBeVisible();
     await expect(dialog.getByRole("link", { name: /neural network library/ })).toHaveAttribute("href", "/projects/neuralj/");
     await expect(dialog.getByRole("link", { name: /my first neural network/i })).toHaveAttribute(
@@ -152,7 +158,7 @@ for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 
       "href", "https://github.com/tsilva?tab=repositories"
     );
     const chapters = dialog.getByRole("navigation").getByRole("button");
-    for (const index of [4, 5, 0]) {
+    for (const index of [5, 6, 1, 0]) {
       await chapters.nth(index).click();
       await expect(dialog.getByRole("heading", { level: 3 }).nth(index)).toBeInViewport();
       await expect(chapters.nth(index)).toHaveAttribute("aria-current", "step");
@@ -161,7 +167,7 @@ for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 
     await expect(dialog).toBeHidden();
     await expect(trigger).toBeFocused();
     await trigger.click();
-    await chapters.nth(2).click();
+    await dialog.getByRole("button", { name: "Go to chapter 3: GOING PRO" }).click();
     await dialog.getByRole("link", { name: "Tynker", exact: true }).click();
     await expect(dialog).toBeHidden();
     await expect(page.locator("#employer-tynker")).toBeInViewport();
@@ -175,7 +181,7 @@ test("the project library shows the full curated grid without a toolbar", async 
   await routeGalleryRequests(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("link", { name: /view projects/i }).click();
+  await page.getByRole("link", { name: /see what I've built/i }).click();
   const section = page.locator("#projects");
   const cards = section.getByRole("button", { name: /^Open details for / });
   const feature = section.getByRole("region", { name: "Featured projects" });
@@ -333,20 +339,17 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(page.getByRole("heading", { name: "EXPERIENCE_LOG" })).toBeVisible();
   await expect(page.locator("#backstory, #career-heading")).toHaveCount(0);
   const contact = hero.getByRole("link", { name: /let's talk/i });
-  const work = hero.getByRole("link", { name: /view projects/i });
+  const work = hero.getByRole("link", { name: /see what I've built/i });
   if (showHiringCTA) {
     await expect(contact).toHaveAttribute("href", "https://www.linkedin.com/in/engtiagosilva/");
   } else {
     await expect(contact).toHaveCount(0);
     await expect(work).toHaveCSS("font-weight", "600");
   }
-  await expect(hero.getByText("Based in Portugal")).toHaveCount(showHiringCTA ? 1 : 0);
+  await expect(hero.getByText("Portugal", { exact: true })).toBeVisible();
   await expect(hero.getByText("Open to remote US roles")).toHaveCount(showHiringCTA ? 1 : 0);
   await expect(work).toHaveAttribute("href", "#projects");
-  await expect(hero.getByRole("link", { name: "Résumé" })).toHaveAttribute("download", "");
-  if (!showHiringCTA) {
-    await expect(hero.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "https://www.linkedin.com/in/engtiagosilva/");
-  }
+  await expect(page.getByRole("link", { name: /^(Résumé|Contact me)$/i })).toHaveCount(0);
   await expect(page.locator("#projects")).toHaveAttribute("aria-busy", "true");
   await expect(page.locator('#projects img[src*="/showcase/"], #projects img[src*="/project-cards/"]')).toHaveCount(0);
   await expect(page.locator("#experience video[src]")).toHaveCount(0);
@@ -730,7 +733,7 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   expect(await profiles.evaluate((el) => el.getBoundingClientRect().bottom))
     .toBeLessThan(await hero.getByRole("img", { name: "Tiago Silva" }).evaluate((el) => el.getBoundingClientRect().top));
   const contact = page.getByRole("link", { name: /let's talk on linkedin/i });
-  const work = page.getByRole("link", { name: /view projects/i });
+  const work = page.getByRole("link", { name: /see what I've built/i });
   const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
   const pause = hero.getByRole("button", { name: "Pause HUD animations" });
   for (const action of showHiringCTA ? [contact, work, pause] : [work, pause]) {

@@ -77,7 +77,7 @@ The Experience filmstrip follows `featuredProjects` order and uses the library's
 
 Each library item has a public page at `/projects/<project-id>/` or `/oss/<repository-name>/`. Preserve case and trailing slashes. The inline story and repository cards offer these addresses as permalinks. Shared links load the standalone page with its own title, preview and canonical URL. Explicitly featured forks also receive a page.
 
-The compact contact row works independently of the availability announcement. Keep `showHiringCTA` in `web/src/lib/site-config.ts` off to show neutral contact links. To update the two-page US Letter résumé, edit `data/resume.json`, the employer highlights or the relevant showcase entries. With Python 3 and ReportLab available, run from the repository root.
+The hero displays Portugal beside the coordinates. Keep `showHiringCTA` in `web/src/lib/site-config.ts` off to hide the availability announcement. The résumé PDF remains available at its direct URL and is unlinked from the site and `llms.txt`. To update the two-page US Letter résumé, edit `data/resume.json`, the employer highlights or the relevant showcase entries. With Python 3 and ReportLab available, run from the repository root.
 
 ```sh
 pnpm --dir web run assemble

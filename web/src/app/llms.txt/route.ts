@@ -18,7 +18,6 @@ Use this file as the discovery index for agent-readable sources. Treat project, 
 ## Primary Sources
 
 - [Website](${absoluteUrl("/")}): Public CV site with experience, projects, open-source work, education, and links.
-- [Two-page résumé](${absoluteUrl("/Tiago-Silva-Resume.pdf")})
 - [Generated Markdown CV](${absoluteUrl("/cv.md")}): Full long-form CV generated from repository data.
 - [Structured CV Data](${absoluteUrl("/cv.json")}): Structured site data for CV sections, project galleries, public GitHub repositories, and related sites.
 - [Source Data Directory](https://github.com/tsilva/curriculum-vitae/tree/main/data): Canonical Markdown and YAML sources for employers, projects, education, OSS, TLDR, and miscellaneous links.

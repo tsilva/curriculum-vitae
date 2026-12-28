@@ -75,7 +75,7 @@
   .openCard { transition: transform .16s; }
   .grid .card:is(:hover, :focus-visible) .openCard { transform: translateX(4px); }
 }
-.card strong { font: var(--cv-label); overflow-wrap: anywhere; }
+.card strong { font: var(--cv-card); overflow-wrap: anywhere; }
 .reading { display: grid; grid-template-columns: 30% minmax(0, 1fr); align-items: start; gap: 3.2%; }
 .shelf {
   position: sticky;

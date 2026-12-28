@@ -25,7 +25,7 @@ export function StoryDialog({ chapters }: { chapters: Chapter[] }) {
       setCurrent(chapters.length - 1);
       return;
     }
-    const marker = area.getBoundingClientRect().top + area.clientHeight * 0.22;
+    const marker = area.getBoundingClientRect().top + Math.min(area.clientHeight * 0.22, 80);
     const index = Array.from(area.children).findLastIndex(child => child.getBoundingClientRect().top <= marker);
     setCurrent(Math.max(0, index));
   }
@@ -42,7 +42,7 @@ export function StoryDialog({ chapters }: { chapters: Chapter[] }) {
           setCurrent(0);
         }}
       >
-        <span aria-hidden="true">&gt;</span> <u>My story <span aria-hidden="true">↗</span></u>
+        My Story <span aria-hidden="true">&gt;_</span>
       </button>
       <dialog
         ref={dialog}
@@ -70,20 +70,20 @@ export function StoryDialog({ chapters }: { chapters: Chapter[] }) {
           >
             {chapters.map(({ title, content }, i) => (
               <section key={title} tabIndex={-1} aria-labelledby={title}>
-                <h3 id={title}><span>{number(i + 1)}</span> {title}</h3>
+                <h3 id={title}><span>{number(i)}</span> {title}</h3>
                 {content}
               </section>
             ))}
           </div>
           <footer>
-            <span>{number(current + 1)} / {number(chapters.length)}</span>
+            <span>{number(current)} / {number(chapters.length - 1)}</span>
             <nav aria-label="Story chapters">
               {chapters.map(({ title }, i) => (
                 <button
                   type="button"
                   key={title}
                   title={title.replaceAll("_", " ")}
-                  aria-label={`Go to chapter ${i + 1}: ${title.replaceAll("_", " ")}`}
+                  aria-label={i === 0 ? "Go to prologue" : `Go to chapter ${i}: ${title.replaceAll("_", " ")}`}
                   aria-current={current === i ? "step" : undefined}
                   data-read={i <= current}
                   onClick={() => jump(i)}

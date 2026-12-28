@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HiringLinks } from "@/components/HiringLinks";
 import { ProjectNarrative } from "@/components/ProjectNarrative";
 import { ShareWork } from "@/components/ShareWork";
 import { versionedAssetPath } from "@/lib/cache-token";
@@ -46,7 +45,6 @@ export default async function WorkPage({ params }: Props) {
         <a className="font-mono text-sm text-cyan hover:underline" href={project ? "/#projects" : "/#opensource"}>
           ← Tiago Silva / {project ? "Projects" : "Open source"}
         </a>
-        <HiringLinks />
       </header>
       <article className="space-y-6 [overflow-wrap:anywhere]">
         <p className="font-mono uppercase tracking-widest text-kiroshi-yellow text-sm">{label}</p>
@@ -73,7 +71,6 @@ export default async function WorkPage({ params }: Props) {
       </article>
       <footer className="flex flex-wrap items-center justify-between gap-3 mt-10 pt-5 border-t border-cyan/25">
         <ShareWork path={path} standalone />
-        <HiringLinks />
       </footer>
     </main>
   );
