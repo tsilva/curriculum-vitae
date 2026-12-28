@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { projectShowcase } from "../../web/src/lib/project-showcase";
@@ -60,4 +60,18 @@ test("every gallery asset and thumbnail has its own verified release token", () 
     destination: "https://curriculum-vitae-r2.tsilva.eu/galleries/:path*",
     permanent: false,
   });
+});
+
+test("only the fallback is public under project-cards and active cards use showcase media", () => {
+  const root = new URL("../../web/public/", import.meta.url);
+  assert.deepEqual(readdirSync(new URL("project-cards/", root)), ["placeholder.svg"]);
+  const { overrides } = JSON.parse(readFileSync(new URL("../../data/project-showcase.json", import.meta.url), "utf8"));
+  for (const { card } of Object.values(overrides) as { card?: { image: string; video?: string } }[]) {
+    if (!card) continue;
+    for (const path of [card.image, card.video]) {
+      if (!path) continue;
+      assert.match(path, /^\/showcase\/[^/]+\.(webp|mp4)$/);
+      assert.ok(existsSync(new URL(path.slice(1), root)), path);
+    }
+  }
 });

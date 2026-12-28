@@ -101,3 +101,10 @@ when the scope and exclusions match.
 Keep the public asset origin in the HTML response’s preconnect `Link` header.
 Cloudflare can send it in an HTTP 103 response while the page loads. A cached
 response may arrive first.
+
+## Project card media
+
+Keep original previews in `assets/legacy-project-cards/` outside the web root.
+The card configuration uses `/showcase/` files published by the existing CDN
+workflow. Only the fallback SVG belongs in `web/public/project-cards/`.
+Run `pnpm --dir web test:data` before publishing a card change.
