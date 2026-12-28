@@ -792,7 +792,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
 test("section navigation stays clear of the project slideshow controls", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.setViewportSize({ width: 1274, height: 720 });
-  await page.goto("/");
+  // At this width the bottom navigation appears once the hero scrolls away.
+  await page.goto("/#experience");
   await page.getByRole("link", { name: "PROJ", exact: true }).click();
   await expect(page.locator("nav").first()).toBeHidden();
   await expect(page.locator("#projects").getByRole("group", { name: "Project navigation" })).toBeInViewport();
