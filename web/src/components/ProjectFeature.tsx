@@ -14,7 +14,6 @@ interface FeatureProps {
   index: number;
   onSelect: (id: string) => void;
   onOpen: () => void;
-  suspended: boolean;
 }
 
 // Observe the banner, not the video. An offscreen banner should never request its clip.
@@ -65,7 +64,7 @@ function FeatureCopy({ entry }: { entry: LibraryEntry }) {
   </>;
 }
 
-export function ProjectFeature({ projects, kind, index, onSelect, onOpen, suspended }: FeatureProps) {
+export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: FeatureProps) {
   const project = projects[index];
   const info = project.media;
   const repository = kind === "repository";
@@ -81,9 +80,9 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen, suspen
   const { media, visible, automatic } = useAutoplay();
   const [mode, setMode] = useState<"auto" | "play" | "pause" | "stopped">("auto");
   const [failed, setFailed] = useState(false);
-  const showVideo = visible && !suspended && !!info.video && (mode === "auto" ? automatic : mode !== "stopped");
+  const showVideo = visible && !!info.video && (mode === "auto" ? automatic : mode !== "stopped");
   const playing = showVideo && mode !== "pause";
-  // A suspended banner unmounts both videos and loses the captured final frame.
+  // An offscreen banner unmounts both videos and loses the captured final frame.
   if (outgoing && (!playing || !automatic)) setOutgoing(null);
   const toggleLabel = `${playing ? "Pause" : "Play"} ${kind} slideshow`;
 
@@ -158,7 +157,7 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen, suspen
       <button type="button" aria-label={`Next ${kind}`} disabled={count < 2}
         onClick={() => step(1)}><ArrowRightIcon /></button>
       <button type="button" className={styles.playback} aria-label={toggleLabel} title={toggleLabel}
-        disabled={suspended || !info.video}
+        disabled={!info.video}
         onClick={() => {
           setFailed(false);
           setMode(playing ? "pause" : "play");
@@ -201,9 +200,6 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen, suspen
         }) : info.image && <Image fill unoptimized data-clip={project.id} data-preview={project.previewOnly}
           src={versionedAssetPath(info.image)} alt={info.alt ?? title} />}
         {failed && <span role="alert">Video unavailable</span>}
-      </div>
-      <div className={styles.progress} aria-hidden="true">
-        <div style={{ width: ((index + 1) / count * 100) + "%" }} />
       </div>
     </section>
   </>;

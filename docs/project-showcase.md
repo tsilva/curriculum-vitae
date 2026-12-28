@@ -2,19 +2,18 @@
 
 Edit [project-showcase.json](../data/project-showcase.json) to change project presentation. Use each [project filename](../data/projects) without the `.md` extension as its ID. Site-only entries such as ScummBench belong in `webProjects` and leave the exported CV and employer history unchanged.
 
-- `libraryOrder` pins cards at the start of the curated grid. Unlisted projects follow by descending year, then title. The other sort options ignore these pins. The banner starts with the first project and the grid previews the next twelve. The slideshow follows the full result set, independent of the legacy `featured` list.
-- `topics` groups project IDs for the shortcut buttons. Projects can belong to several topics. Search is always visible. The filter button opens sorting, technology filters, hover preferences, project selection and the combined gallery.
-- `overrides` supplies the display name, summary and media for each project. Use `card.name` for a shorter title, `card.category` for the short searchable description beside the year and `detailTechnologies` for display labels supported by the project narrative. Keep the CV and search tags in the source files.
+- `libraryOrder` pins cards at the start of the curated grid. Unlisted projects follow by descending year, then title. The first project appears in both the banner and the grid. The slideshow follows the full grid, independent of the legacy `featured` list.
+- `overrides` supplies the display name, summary and media for each project. Use `card.name` for a shorter title, `card.category` for the short description beside the year and `detailTechnologies` for display labels supported by the project narrative. Keep the CV and technology tags in the source files.
 
-The initial grid stays still as the banner changes. **View all** expands it in place. Searching, filtering or switching to a different sort order also shows the full result set. Select **View project** in the banner or a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects with the previous and next buttons or the desktop sidebar. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid or banner. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
+The grid displays all projects immediately and keeps their order as the banner changes. Select **View project** in the banner or a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects with the previous and next buttons or the desktop sidebar. Media arrows step through the demo and the original gallery in order. **All media** in the project details opens the combined gallery. Close the reader or press Escape inside it to return focus to the grid or banner. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
 
 When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
 
-The Projects and Open Source banners play muted inline videos when at least 40% of the media area is visible. Each clip plays once, then the banner advances through the current results in order. The last item wraps to the first. A single result stops at the end.
+The Projects and Open Source banners play muted inline videos when at least 40% of the media area is visible. Each clip plays once, then the banner advances through the slides in order. The last item wraps to the first. A single result stops at the end.
 
 On automatic advance the outgoing clip holds its final frame while the next video starts. The frames crossfade over 460 ms and the banner eases to the new text height. The previous video is removed after the fade, or after two seconds if loading stalls. Manual navigation and reduced motion skip this transition.
 
-Use the play/pause button beside the counter to pause or resume the slideshow. The arrows change slides without clearing a pause. Leaving the viewport, hiding the tab or opening filters suspends playback. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
+Use the play/pause button beside the counter to pause or resume the slideshow. The arrows change slides without clearing a pause. Leaving the viewport or hiding the tab suspends playback. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
 
 **View project** or **View repository** opens the inline reader. Its demo loops independently so the story stays open until you choose another item or close it.
 
@@ -58,7 +57,7 @@ The Open Source section shares the Projects banner, playback controls, grid and 
 
 The GitHub collector excludes `.github` and `dlab`. To feature a public fork excluded by the sync, set both `forkHomepage` and `start` on its entry. Verify the homepage and the public `tsilva/<repo>` link manually. Its banner uses `action` for the homepage link. Forks appear only in the curated tour, so the tour count can exceed the catalog count.
 
-List GitHub names in `pinned` for the curated grid. The first 12 cards skip the opening slide and stay in place as playback advances. **View all** displays the full catalog. Missing pins are skipped. Unpinned entries follow by latest update. Search, language filters and sorting apply to both the grid and the tour. The sliders button opens additional languages, preview preferences, a repository picker and sorting by recent updates or stars. Repositories without demos play their illustrated clips. Those without any media stay in the grid and skip playback.
+List GitHub names in `pinned` for the curated grid. The grid shows the entire repository catalog and stays in place as playback advances. Missing pins are skipped. Unpinned entries follow by latest update. Repositories without demos play their illustrated clips. Those without any media stay in the grid and skip playback.
 
 Cards link directly to GitHub and the public website when available. Choose **View repository** or a card to see the video, description, language, dates, stars, forks and links. A fragment such as [AgentBridge](/#repo-agentbridge) opens that reader directly.
 

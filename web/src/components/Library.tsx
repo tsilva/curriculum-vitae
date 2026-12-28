@@ -7,7 +7,6 @@ import type { GridSelection } from "./CardGrid";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
-import { ArrowDownIcon } from "@phosphor-icons/react/dist/ssr/ArrowDown";
 import { ProjectFeature } from "./ProjectFeature";
 import { ProjectCard } from "./ProjectCard";
 import styles from "./Projects.module.css";
@@ -67,39 +66,28 @@ interface LibraryOptions extends GridSelection {
   kind: "project" | "repository";
   entries: LibraryEntry[];
   slides?: LibraryEntry[];
-  all: readonly { id: string }[];
-  curated: boolean;
-  clearFilters: () => void;
 }
 
 export function useLibrary({
-  kind, entries, slides = entries, all, curated, clearFilters, selectedId, setSelectedId,
+  kind, entries, slides = entries, selectedId, setSelectedId,
 }: LibraryOptions) {
   const prefix = kind === "project" ? "#project-" : "#repo-";
   const anchor = kind === "project" ? "#projects" : "#opensource";
-  const [advanced, setAdvanced] = useState(false);
-  const [previews, setPreviews] = useState(allowPreviews);
+  const [previews] = useState(allowPreviews);
   const [featuredId, setFeaturedId] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState(false);
   const fromFeature = useRef(false);
   const current = entries.findIndex(entry => entry.id === selectedId);
   const featureIndex = Math.max(0, slides.findIndex(item => item.id === featuredId));
   const feature = slides[featureIndex];
-  const compact = curated && !selectedId && !expanded;
-  // Keep the twelve shortcuts stationary while the tour advances.
-  const shortcuts = entries.filter(entry => entry.id !== slides[0]?.id).slice(0, 12);
-  const cards = compact ? shortcuts : entries;
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const origin = useRef<{ id: string; top: number } | null>(null);
   const returning = useRef<string | null>(null);
 
   function jump(id: string, viaFeature = false) {
-    if (!all.some(item => item.id === id)) return;
-    if (selectedId && (fromFeature.current || !shortcuts.some(item => item.id === id))) setFeaturedId(id);
-    if (!entries.some(item => item.id === id)) clearFilters();
+    if (!entries.some(item => item.id === id)) return;
+    if (selectedId && fromFeature.current) setFeaturedId(id);
     if (!selectedId) {
-      if (!viaFeature && !cards.some(item => item.id === id)) setFeaturedId(id);
       fromFeature.current = viaFeature;
       const card = list.current?.querySelector<HTMLElement>(`[data-card="${id}"]`);
       const box = card?.getBoundingClientRect();
@@ -117,7 +105,6 @@ export function useLibrary({
         window.history.pushState({ projectReader: true }, "", hash);
       }
     }
-    setAdvanced(false);
     if (id === selectedId) section.current?.scrollIntoView({ behavior: "instant" });
     else setSelectedId(id);
   }
@@ -150,12 +137,6 @@ export function useLibrary({
     }
   }, [selectedId]);
 
-  function resetResults() {
-    setFeaturedId(null);
-    setExpanded(false);
-    clearSelection();
-  }
-
   function clearSelection() {
     if (!selectedId) return;
     if (location.hash.startsWith(prefix)) window.history.replaceState(null, "", anchor);
@@ -187,25 +168,15 @@ export function useLibrary({
     return () => window.removeEventListener("hashchange", followEntry);
   }, []);
 
-  const next = compact && entries.find(entry => entry.id !== slides[0]?.id && !shortcuts.includes(entry));
-
-  function showAll() {
-    if (!next) return;
-    flushSync(() => setExpanded(true));
-    const target = list.current?.querySelector<HTMLButtonElement>(`[data-card="${next.id}"]`);
-    target?.focus({ preventScroll: true });
-    target?.scrollIntoView({ block: "nearest", behavior: "instant" });
-  }
-
-  return { kind, entries, slides, section, list, cards, current, selectedId,
-    advanced, setAdvanced, previews, setPreviews, jump, closeStory, resetResults,
-    featureIndex, setFeaturedId, feature, showAll, hasMore: !!next };
+  return { kind, entries, slides, section, list, current, selectedId,
+    previews, jump, closeStory,
+    featureIndex, setFeaturedId, feature };
 }
 
 type Reader = ReturnType<typeof useLibrary>;
 
-export function LibraryHeader({ reader, suspended = false }: { reader: Reader; suspended?: boolean }) {
-  const { kind, slides, section, selectedId, advanced, feature, featureIndex, setFeaturedId, jump } = reader;
+export function LibraryHeader({ reader }: { reader: Reader }) {
+  const { kind, slides, section, selectedId, feature, featureIndex, setFeaturedId, jump } = reader;
   const repositories = kind === "repository";
   return (
     <header className={styles.header}>
@@ -213,12 +184,11 @@ export function LibraryHeader({ reader, suspended = false }: { reader: Reader; s
         <span aria-hidden="true" className="text-magenta">&gt;</span> {repositories ? "Open_Source" : "Projects"}
       </h2>
       {!selectedId && feature && <ProjectFeature
-        kind={kind} key={slides.map(item => item.id).join(",")}
+        kind={kind}
         projects={slides} index={featureIndex} onSelect={setFeaturedId}
-        suspended={suspended || advanced}
         onOpen={() => transitionProject(section.current, feature.id, () => jump(feature.id, true), true)}
       />}
-      {reader.entries.length === 0 && <div className={styles.empty}>No matching {repositories ? "repositories" : "projects"}. Try another search or reset your filters.</div>}
+      {reader.entries.length === 0 && <div className={styles.empty}>No {repositories ? "repositories" : "projects"} available.</div>}
     </header>
   );
 }
@@ -226,9 +196,9 @@ export function LibraryHeader({ reader, suspended = false }: { reader: Reader; s
 export function LibraryGrid({ reader, suspended = false, children }: {
   reader: Reader; suspended?: boolean; children: ReactNode;
 }) {
-  const { kind, entries, section, list, selectedId, current, cards, previews, jump, closeStory, hasMore, showAll } = reader;
+  const { kind, entries, section, list, selectedId, current, previews, jump, closeStory } = reader;
   const reading = current >= 0;
-  return <>
+  return (
     <div className={reading ? styles.reading : undefined}>
       <div className={reading ? styles.shelf : undefined}>
         {reading && <div className={styles.projectNav} role="group" aria-label={kind === "repository" ? "Repository navigation" : "Project navigation"}>
@@ -240,17 +210,12 @@ export function LibraryGrid({ reader, suspended = false, children }: {
             onClick={() => jump(entries[(current + 1) % entries.length].id)}><CaretRightIcon /></button>
         </div>}
         <div ref={list} key={reading ? "rail" : "grid"} className={reading ? styles.rail : styles.grid}>
-          {cards.map(item => <ProjectCard inGrid={!reading} key={item.id} project={item} selected={item.id === selectedId}
+          {entries.map(item => <ProjectCard inGrid={!reading} key={item.id} project={item} selected={item.id === selectedId}
             previews={previews && !suspended}
             onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
         </div>
       </div>
       {children}
     </div>
-    {hasMore && (
-      <button type="button" className={styles.viewAll} onClick={showAll}>
-        View all {entries.length} {kind === "project" ? "projects" : "repositories"} <ArrowDownIcon />
-      </button>
-    )}
-  </>;
+  );
 }
