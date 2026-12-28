@@ -162,9 +162,21 @@
 .actions button { min-height: 42px; gap: 9px; color: var(--accent); font-size: clamp(14px, 1.1vw, 17px); }
 .actions button[data-view-project]:hover { color: white; }
 .featureMedia { position: relative; min-width: 0; }
-.featureMedia img { object-fit: cover; mask-image: linear-gradient(90deg, transparent, black 10%, black 97%, transparent); }
-.featureMedia[data-feature="crystal-clash"] img { object-position: center 27%; }
+.featureMedia :is(img, .bannerLoop) { object-fit: cover; mask-image: linear-gradient(90deg, transparent, black 10%, black 97%, transparent); }
+.featureMedia[data-feature="crystal-clash"] :is(img, .bannerLoop) { object-position: center 27%; }
 .featureMedia video { position: absolute; width: 100%; height: 100%; object-fit: contain; background: black; }
+.pauseLoop {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+  background: #070911cc;
+  border: 1px solid #ffffff66;
+}
 .featureMedia span { position: absolute; inset: auto 0 10%; background: #05060bee; padding: 8px; text-align: center; }
 .progress { position: absolute; bottom: 0; height: 1px; background: var(--accent); width: 100%; pointer-events: none; }
 .progress div { height: 5px; background: var(--accent); transform: translateY(-2px); }
@@ -199,7 +211,7 @@
 @media (max-width: 760px) {
   .feature { grid-template-columns: 100%; }
   .featureMedia { grid-row: 1; aspect-ratio: 2; }
-  .featureMedia img { mask-image: linear-gradient(black 88%, transparent); }
+  .featureMedia :is(img, .bannerLoop) { mask-image: linear-gradient(black 88%, transparent); }
   .featureText { padding: 12px 0 22px; }
   .featureText h3 { margin: 5px 0 9px; }
   .actions { margin-top: 14px; gap: 20px; }

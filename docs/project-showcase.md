@@ -10,7 +10,9 @@ The initial grid stays still as the banner changes. **View all** expands it in p
 
 When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
 
-**Play demo** plays the current video in the banner. **Play all** starts at the displayed project and plays one pass through the current results, wrapping to the first project if necessary. The counter shows your position in that list. **Stop tour** returns to the current cover. Leaving the viewport or hiding the tab stops playback. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
+The Projects and Open Source banners automatically loop the current clip muted and inline when at least 40% of its media area is visible. The preview keeps the cover crop. Pause or resume it with the button on the video. Automatic playback stops when the banner leaves view, the tab is hidden or the filters open. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
+
+**Full demo** or **Play demo** shows the uncropped recording with playback controls. Stopping it leaves the cover in place until the selection changes. **Play all** starts at the displayed project and plays one pass through the current results, wrapping to the first project if necessary. The counter shows your position in that list. **Stop tour** returns to the current cover. Leaving the viewport or hiding the tab stops playback. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
 
 ## Loading behavior
 

@@ -349,6 +349,41 @@ test("hover previews the demo without moving focus or opening the reader", async
   await expect(second.locator('img[src*="preview-scummbench.webp"]')).toBeVisible();
 });
 
+test("featured videos loop in view and respect pause, section changes and reduced motion", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#projects");
+  const projects = page.locator("#projects");
+  const video = projects.locator("[data-feature] video");
+  const oss = page.locator("#opensource [data-feature] video");
+  await expect(video).toHaveJSProperty("muted", true);
+  await expect(video).toHaveJSProperty("playsInline", true);
+  await expect(video).toHaveJSProperty("loop", true);
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
+  await expect(oss).toHaveCount(0);
+  await projects.getByRole("button", { name: "Pause Crystal Clash preview" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await projects.getByRole("button", { name: "Resume Crystal Clash preview" }).click();
+  await expect(video).toHaveJSProperty("paused", false);
+  await projects.getByRole("button", { name: "Next project" }).click();
+  await expect(video).toHaveAttribute("src", /scummbench\.mp4/);
+  await expect(video).toHaveJSProperty("paused", false);
+  await projects.getByRole("button", { name: "Full demo" }).click();
+  await expect(video).toHaveJSProperty("controls", true);
+  await expect(video).toHaveJSProperty("loop", false);
+  await projects.getByRole("button", { name: "Stop demo" }).click();
+  await expect(video).toHaveCount(0);
+  await projects.getByRole("button", { name: "Previous project" }).click();
+  await expect(video).toHaveJSProperty("paused", false);
+  await page.locator("#opensource [data-feature]").scrollIntoViewIfNeeded();
+  await expect(oss).toHaveJSProperty("muted", true);
+  await expect(oss).toHaveJSProperty("paused", false);
+  await expect(video).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(oss).toHaveCount(0);
+  await expect(page.locator("#opensource").getByRole("button", { name: "Play demo" })).toBeVisible();
+});
+
 test("Play all advances through matching demos and stops on the current project", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
