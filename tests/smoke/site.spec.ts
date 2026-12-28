@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import githubRepos from "../../web/src/data/github-data.json";
+import oss from "../../data/oss-showcase.json";
 import { showHiringCTA } from "../../web/src/lib/site-config";
 import cv from "../../web/src/data/cv-data.json";
 import showcase from "../../data/project-showcase.json";
@@ -299,7 +300,11 @@ test("mobile project links open a single inline story and allow switching", asyn
   await expect(section.getByRole("region", { name: "Crystal Clash details" })).toBeInViewport();
   await expect(section.locator("[data-details]")).toHaveCount(1);
   await section.getByRole("button", { name: "Close Crystal Clash details" }).click();
-  await expect(section.getByRole("button", { name: "Open details for Crystal Clash" })).toBeFocused();
+  const card = section.getByRole("button", { name: "Open details for Crystal Clash" });
+  await expect(card).toBeFocused();
+  await expect(card).toHaveAttribute("data-viewed", "true");
+  await expect(card.getByText("Programmable bot battles")).toBeVisible();
+  await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", "crystal-clash");
 });
 
 test("hover previews the demo without moving focus or opening the reader", async ({ page }) => {
@@ -311,6 +316,7 @@ test("hover previews the demo without moving focus or opening the reader", async
   await section.getByRole("button", { name: "View project", exact: true }).focus();
   await card.hover();
   await expect(card.locator("video")).toHaveJSProperty("muted", true);
+  await expect(card.locator("video")).toHaveCSS("opacity", "1");
   await expect(card.locator("video")).toHaveAttribute("src", /help-agent\.mp4/);
   await page.waitForTimeout(1100);
   await expect(section.locator("[data-details]")).toHaveCount(0);
@@ -390,6 +396,8 @@ test("OSS autoplay advances to the next repository when the clip finishes", asyn
   await expect(feature).toHaveAttribute("data-feature", "gradlab");
   await expect(feature.locator("video[aria-label]")).toHaveJSProperty("loop", false);
   await expect(feature).toHaveAttribute("data-feature", "agentdesk", { timeout: 18_000 });
+  await expect(section.locator("[data-playing]")).toHaveAttribute("data-card", "agentdesk");
+  await expect(section.locator("[data-viewed]")).toHaveCount(0);
   await expect(feature.locator("video[aria-label]")).toHaveJSProperty("paused", false);
   await expect(page).toHaveURL(/#opensource$/);
 });
@@ -414,6 +422,7 @@ test("project autoplay advances through the curated demos and pauses on the curr
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   await section.getByRole("button", { name: "Pause project slideshow" }).click();
   await expect(video).toHaveJSProperty("paused", true);
+  await expect(section.locator("[data-playing]")).toHaveCount(0);
   await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", second!);
   await expect(page).toHaveURL(/#projects$/);
   await expect(section.locator("[data-details]")).toHaveCount(0);
@@ -488,7 +497,10 @@ test("desktop reader keeps the library alongside the story and returns to the gr
   expect((await open.boundingBox())!.width).toBeCloseTo(initial!.width, 0);
 });
 
-const repositoryCount = githubRepos.filter(repo => !/^(template|sandbox)-/.test(repo.name)).length;
+const repositoryCount = new Set([
+  ...githubRepos.filter(repo => !/^(template|sandbox)-/.test(repo.name)).map(repo => repo.name),
+  ...oss.featured.filter(f => f.forkHomepage && f.start).map(f => f.repo),
+]).size;
 
 test("a cold OSS fragment mounts the portfolio and lands on the repository library", async ({ page }) => {
   await routeHostedTelemetry(page);
@@ -502,6 +514,30 @@ test("a cold OSS fragment mounts the portfolio and lands on the repository libra
   await expect(page.locator("#projects").getByRole("status")).toContainText(`${projectsById.size} projects`);
   const repo = section.getByRole("article", { name: "agentbridge", exact: true });
   await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toHaveAttribute("href", "https://github.com/tsilva/agentbridge");
+});
+
+test("OSS cards and reader keep the slideshow order and remember only opened entries", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#opensource");
+  const section = page.locator("#opensource");
+  const cards = section.locator("[data-card]");
+  const second = cards.nth(1);
+  await expect(second).toHaveAttribute("data-card", "agentdesk");
+  await expect(second.getByText("AI coding dashboard")).toBeVisible();
+  await second.click();
+  await expect(section.getByRole("group", { name: "Repository navigation" })).toContainText(`2 / ${repositoryCount}`);
+  await section.getByRole("button", { name: "Grid", exact: true }).click();
+  await expect(second).toBeFocused();
+  await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", "agentdesk");
+  await expect(section.locator("[data-viewed]")).toHaveAttribute("data-card", "agentdesk");
+  await page.reload();
+  await expect(second).toHaveAttribute("data-viewed", "true");
+  await section.getByRole("button", { name: "Open details for ViZDoom Turbo" }).click();
+  const story = section.getByRole("region", { name: "ViZDoom Turbo details" });
+  await expect(story.getByRole("link", { name: /on GitHub/ })).toHaveAttribute("href", "https://github.com/tsilva/env-ViZDoom-turbo");
+  await expect(story.getByText("Stars")).toHaveCount(0);
 });
 
 test("the OSS tour and reader lead directly to the repository grid", async ({ page }) => {

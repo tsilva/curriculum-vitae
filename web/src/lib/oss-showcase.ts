@@ -8,6 +8,7 @@ export type RepositoryOrder = "curated" | "recent" | "stars";
 
 const pins = new Map(settings.pinned.map((name, index) => [name, index]));
 const homepages = new Map(Object.entries(settings.homepageOverrides));
+const captions = new Map(Object.entries(settings.captions));
 const prints = new Set(settings.prints);
 
 export function repositoryCard(name: string) {
@@ -62,14 +63,17 @@ export function featuredRepositories(repos: readonly GitHubRepo[], features = se
   });
 }
 
-const features = featuredRepositories(publicGithubRepos);
-const byId = new Map(features.map(feature => [feature.id, feature]));
+export interface RepositoryEntry extends LibraryEntry {
+  repo?: GitHubRepo;
+  links: { source: string; homepage: string | null; action?: string };
+}
 
-export function repositoryEntry(repo: GitHubRepo): LibraryEntry {
-  const feature = byId.get(repo.id);
+function repositoryEntry(repo: GitHubRepo, feature?: ReturnType<typeof featuredRepositories>[number]): RepositoryEntry {
   const card = repositoryCard(repo.name);
   return {
+    repo,
     id: repo.id,
+    caption: captions.get(repo.name) ?? (repo.description || repo.language || "Open source"),
     title: repo.name,
     start: feature?.start ?? repo.createdAt.slice(0, 4),
     label: feature?.label ?? repo.language ?? "Open source",
@@ -78,29 +82,29 @@ export function repositoryEntry(repo: GitHubRepo): LibraryEntry {
     links: { source: repo.url, homepage: normalizeHttpUrl(repo.homepageUrl) },
     media: {
       ...(feature ?? card),
-      card: card && { ...card, category: repo.language ?? undefined },
+      card,
     },
   };
 }
 
-// A featured fork is a slide with real external links, never a fabricated GitHub record.
-export function repositoryTour(entries: LibraryEntry[], curated: boolean): LibraryEntry[] {
-  const playable = entries.filter(entry => entry.media.video);
-  if (!curated) return playable;
-  const byName = new Map(playable.map(item => [item.id, item]));
-  const slides: LibraryEntry[] = [];
-  for (const feature of features) {
-    const item = byName.get(feature.id);
+// Keep the banner, grid and reader on a single sequence, including curated
+// forks for which the GitHub collector supplies no repository statistics.
+export function repositoryLibrary(repos: readonly GitHubRepo[]): RepositoryEntry[] {
+  const remaining = new Map(repos.map(repo => [repo.id, repo]));
+  const entries: RepositoryEntry[] = [];
+  for (const feature of featuredRepositories(repos)) {
+    const item = remaining.get(feature.id);
     if (item) {
-      slides.push(item);
-      byName.delete(feature.id);
+      entries.push(repositoryEntry(item, feature));
+      remaining.delete(feature.id);
     } else if (feature.forkHomepage && feature.homepage) {
-      slides.push({
+      entries.push({
         id: feature.id, title: feature.name, start: feature.start, label: feature.label,
+        caption: captions.get(feature.repo) ?? feature.label,
         summary: feature.summary, media: feature,
-        external: { homepage: feature.homepage, source: feature.source, action: feature.action },
+        links: { homepage: feature.homepage, source: feature.source, action: feature.action },
       });
     }
   }
-  return [...slides, ...byName.values()];
+  return [...entries, ...Array.from(remaining.values(), repo => repositoryEntry(repo))];
 }

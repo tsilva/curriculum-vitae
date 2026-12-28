@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import settings from "../../data/oss-showcase.json";
-import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites, repositoryCard, repositoryEntry, repositoryTour } from "../../web/src/lib/oss-showcase";
+import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites, repositoryCard, repositoryLibrary } from "../../web/src/lib/oss-showcase";
 
 test("each registered repository print has its own still and hover clip", () => {
   const paths = new Set<string>();
@@ -77,7 +77,7 @@ test("the banner follows feature order, skips missing repositories and uses publ
   assert.deepEqual(featuredRepositories([]), []);
 });
 
-test("a featured fork needs an explicit homepage and year and stays out of the library", () => {
+test("a featured fork needs an explicit homepage and year and leaves the GitHub snapshot unchanged", () => {
   const fork = { ...settings.featured[0], repo: "example-fork", start: "2026", forkHomepage: "https://example.org/" };
   const catalog = [repo("one", 2024, 3)];
   const [slide] = featuredRepositories(catalog, [fork]);
@@ -89,22 +89,33 @@ test("a featured fork needs an explicit homepage and year and stays out of the l
   assert.deepEqual(featuredRepositories(catalog, [{ ...fork, forkHomepage: undefined }]), []);
 });
 
-test("the curated OSS tour keeps the featured order and includes illustrated repositories once", () => {
-  const entries = publicGithubRepos.map(repositoryEntry);
-  const slides = repositoryTour(entries, true);
+test("the shared OSS order includes each repository and featured fork once", () => {
+  const entries = repositoryLibrary(publicGithubRepos);
   const featured = featuredRepositories(publicGithubRepos);
-  assert.deepEqual(slides.slice(0, featured.length).map(s => s.id), featured.map(s => s.id));
-  assert.equal(new Set(slides.map(s => s.id)).size, slides.length);
+  const ids = entries.map(e => e.id);
+  assert.deepEqual(ids.slice(0, featured.length), featured.map(s => s.id));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.deepEqual(new Set(ids), new Set([...publicGithubRepos, ...featured].map(r => r.id)));
   for (const entry of entries) {
-    assert.equal(slides.includes(entry), !!entry.media.video, entry.id);
+    assert.ok(entry.caption.trim(), entry.id);
+    if (!entry.repo) {
+      assert.ok(entry.links.homepage);
+      assert.equal(entry.links.source, "https://github.com/tsilva/" + entry.id);
+    } else {
+      assert.equal(entry.repo.id, entry.id);
+    }
     if (entry.previewOnly) assert.equal(entry.media.video, entry.media.card?.video);
-  }
-  for (const slide of slides) {
-    for (const path of [slide.media.video, slide.media.image]) {
-      assert.ok(path && existsSync(new URL("../../web/public" + path, import.meta.url)), slide.id);
+    if (!entry.media.video && entry.previewOnly) continue;
+    for (const path of [entry.media.video, entry.media.image]) {
+      assert.ok(path && existsSync(new URL("../../web/public" + path, import.meta.url)), entry.id);
     }
   }
-  const filtered = entries.filter(e => e.media.card?.category === "Python").reverse();
-  assert.deepEqual(repositoryTour(filtered, false), filtered.filter(e => e.media.video));
-  assert.deepEqual(repositoryTour([], false), []);
+  assert.deepEqual(repositoryLibrary([]), []);
+});
+
+test("a new repository without art retains its place and uses its description", () => {
+  const fresh = { ...repo("fresh", 2026, 0), description: "Test new code" };
+  const entry = repositoryLibrary([fresh]).find(item => item.id === fresh.id);
+  assert.equal(entry?.caption, fresh.description);
+  assert.equal(entry?.media.video, undefined);
 });

@@ -65,20 +65,28 @@ function transitionProject(section: HTMLElement | null, id: string, update: () =
 interface LibraryOptions extends GridSelection {
   kind: "project" | "repository";
   entries: LibraryEntry[];
-  slides?: LibraryEntry[];
 }
 
 export function useLibrary({
-  kind, entries, slides = entries, selectedId, setSelectedId,
+  kind, entries, selectedId, setSelectedId,
 }: LibraryOptions) {
   const prefix = kind === "project" ? "#project-" : "#repo-";
   const anchor = kind === "project" ? "#projects" : "#opensource";
   const [previews] = useState(allowPreviews);
   const [featuredId, setFeaturedId] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
+  const historyKey = `cv:viewed:${kind}`;
+  const [viewed, setViewed] = useState(() => {
+    try {
+      return new Set<string>(JSON.parse(sessionStorage.getItem(historyKey) ?? "[]"));
+    } catch {
+      return new Set<string>();
+    }
+  });
   const fromFeature = useRef(false);
   const current = entries.findIndex(entry => entry.id === selectedId);
-  const featureIndex = Math.max(0, slides.findIndex(item => item.id === featuredId));
-  const feature = slides[featureIndex];
+  const featureIndex = Math.max(0, entries.findIndex(item => item.id === featuredId));
+  const feature = entries[featureIndex];
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const origin = useRef<{ id: string; top: number } | null>(null);
@@ -86,7 +94,16 @@ export function useLibrary({
 
   function jump(id: string, viaFeature = false) {
     if (!entries.some(item => item.id === id)) return;
-    if (selectedId && fromFeature.current) setFeaturedId(id);
+    setFeaturedId(id);
+    if (!viewed.has(id)) {
+      const updated = new Set(viewed).add(id);
+      setViewed(updated);
+      try {
+        sessionStorage.setItem(historyKey, JSON.stringify([...updated]));
+      } catch {
+        // Keep the in-memory history when storage is disabled.
+      }
+    }
     if (!selectedId) {
       fromFeature.current = viaFeature;
       const card = list.current?.querySelector<HTMLElement>(`[data-card="${id}"]`);
@@ -135,6 +152,13 @@ export function useLibrary({
         card.scrollIntoView({ block: "center", behavior: "instant" });
       }
     }
+    if (!selectedId && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const target = fromFeature.current ? section.current?.querySelector("[data-feature]") : card;
+      target?.animate([
+        { boxShadow: "0 0 0 2px var(--color-cyan), 0 0 18px #00fff04d" },
+        { boxShadow: "0 0 0 2px transparent, 0 0 18px transparent" },
+      ], { delay: 250, duration: 1100, easing: "ease-out" });
+    }
   }, [selectedId]);
 
   function clearSelection() {
@@ -168,7 +192,7 @@ export function useLibrary({
     return () => window.removeEventListener("hashchange", followEntry);
   }, []);
 
-  return { kind, entries, slides, section, list, current, selectedId,
+  return { kind, entries, viewed, playingId, setPlayingId, section, list, current, selectedId,
     previews, jump, closeStory,
     featureIndex, setFeaturedId, feature };
 }
@@ -176,7 +200,7 @@ export function useLibrary({
 type Reader = ReturnType<typeof useLibrary>;
 
 export function LibraryHeader({ reader }: { reader: Reader }) {
-  const { kind, slides, section, selectedId, feature, featureIndex, setFeaturedId, jump } = reader;
+  const { kind, entries, section, selectedId, feature, featureIndex, setFeaturedId, jump } = reader;
   const repositories = kind === "repository";
   return (
     <header className={styles.header}>
@@ -185,7 +209,7 @@ export function LibraryHeader({ reader }: { reader: Reader }) {
       </h2>
       {!selectedId && feature && <ProjectFeature
         kind={kind}
-        projects={slides} index={featureIndex} onSelect={setFeaturedId}
+        projects={entries} onPlayback={reader.setPlayingId} index={featureIndex} onSelect={setFeaturedId}
         onOpen={() => transitionProject(section.current, feature.id, () => jump(feature.id, true), true)}
       />}
       {reader.entries.length === 0 && <div className={styles.empty}>No {repositories ? "repositories" : "projects"} available.</div>}
@@ -211,6 +235,8 @@ export function LibraryGrid({ reader, suspended = false, children }: {
         </div>}
         <div ref={list} key={reading ? "rail" : "grid"} className={reading ? styles.rail : styles.grid}>
           {entries.map(item => <ProjectCard inGrid={!reading} key={item.id} project={item} selected={item.id === selectedId}
+            playing={!reading && item.id === reader.playingId && item.id === reader.feature.id}
+            viewed={reader.viewed.has(item.id)}
             previews={previews && !suspended}
             onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
         </div>

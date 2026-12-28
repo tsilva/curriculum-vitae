@@ -1,29 +1,28 @@
 "use client";
 
-import { publicGithubRepos as repos, repositoryEntry, repositoryTour } from "@/lib/oss-showcase";
+import { publicGithubRepos as repos, repositoryLibrary } from "@/lib/oss-showcase";
 import type { GridSelection } from "./CardGrid";
 import { LibraryGrid, LibraryHeader, useLibrary } from "./Library";
 import { RepoStory } from "./RepoStory";
 import styles from "./Projects.module.css";
 
-const entries = repos.map(repositoryEntry);
-const slides = repositoryTour(entries, true);
+const entries = repositoryLibrary(repos);
 
 export function OpenSource(selection: GridSelection) {
   const reader = useLibrary({
-    ...selection, kind: "repository", entries, slides,
+    ...selection, kind: "repository", entries,
   });
   const { section, current, closeStory } = reader;
-  const repo = repos[current];
+  const entry = entries[current];
 
   return (
     <section id="opensource" ref={section} className={styles.library} onKeyDown={event => {
-      if (event.key === "Escape" && !event.defaultPrevented && !document.fullscreenElement && repo) closeStory();
+      if (event.key === "Escape" && !event.defaultPrevented && !document.fullscreenElement && entry) closeStory();
     }}>
       <LibraryHeader reader={reader} />
-      <p className="sr-only" role="status">{repos.length} repositories</p>
+      <p className="sr-only" role="status">{entries.length} repositories</p>
       <LibraryGrid reader={reader}>
-        {repo && <RepoStory key={repo.id} repo={repo} entry={entries[current]} onClose={closeStory} />}
+        {entry && <RepoStory key={entry.id} entry={entry} onClose={closeStory} />}
       </LibraryGrid>
     </section>
   );

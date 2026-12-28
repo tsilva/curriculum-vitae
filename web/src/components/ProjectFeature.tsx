@@ -14,6 +14,7 @@ interface FeatureProps {
   index: number;
   onSelect: (id: string) => void;
   onOpen: () => void;
+  onPlayback: (id: string | null) => void;
 }
 
 // Observe the banner, not the video. An offscreen banner should never request its clip.
@@ -64,7 +65,7 @@ function FeatureCopy({ entry }: { entry: LibraryEntry }) {
   </>;
 }
 
-export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: FeatureProps) {
+export function ProjectFeature({ projects, kind, index, onSelect, onOpen, onPlayback }: FeatureProps) {
   const project = projects[index];
   const info = project.media;
   const repository = kind === "repository";
@@ -97,9 +98,10 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
     });
     return () => {
       cancelled = true;
+      onPlayback(null);
       video.pause();
     };
-  }, [playing, project.id]);
+  }, [playing, project.id, onPlayback]);
 
   // Measure only when advancing. Different line counts can move both the
   // centered description and its button, even if the banner height stays fixed.
@@ -130,6 +132,12 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
   }, [outgoing]);
 
   function step(direction: number, automaticAdvance = false) {
+    let next = (index + direction + count) % count;
+    if (automaticAdvance) {
+      // Unillustrated repositories still have a card and a manual slide.
+      while (next !== index && !projects[next].media.video) next = (next + direction + count) % count;
+      if (next === index) { setMode("stopped"); return; }
+    }
     const section = banner.current;
     const buttonRow = actions.current;
     const text = copy.current;
@@ -146,7 +154,7 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
     setReady(false);
     setFailed(false);
     if (mode === "stopped") setMode("auto");
-    onSelect(projects[(index + direction + count) % count].id);
+    onSelect(projects[next].id);
   }
 
   return <>
@@ -173,10 +181,7 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
           {outgoing && <div aria-hidden="true"><FeatureCopy entry={outgoing} /></div>}
         </div>
         <div ref={actions} className={styles.actions}>
-          {project.external ? <>
-            <a href={project.external.homepage} target="_blank" rel="noopener noreferrer">{project.external.action} ↗</a>
-            <a href={project.external.source} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </> : <button type="button" data-view-project onClick={onOpen}>View {kind} <ArrowRightIcon /></button>}
+          <button type="button" data-view-project onClick={onOpen}>View {kind} <ArrowRightIcon /></button>
         </div>
       </div>
       <div ref={media} data-feature={project.id} className={styles.featureMedia}>
@@ -189,7 +194,12 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
             data-clip={entry.id} data-preview={entry.previewOnly} data-fading={!current && ready}
             src={versionedAssetPath(video)} poster={image && versionedAssetPath(image)}
             muted playsInline preload="none"
-            onPlaying={current && outgoing ? () => setReady(true) : undefined}
+            onPlaying={current ? () => {
+              if (playing) onPlayback(project.id);
+              if (outgoing) setReady(true);
+            } : undefined}
+            onWaiting={current ? () => onPlayback(null) : undefined}
+            onPause={current ? () => onPlayback(null) : undefined}
             onAnimationEnd={current ? undefined : () => setOutgoing(null)}
             onError={current ? () => { setOutgoing(null); setMode("stopped"); setFailed(true); } : undefined}
             onEnded={current ? () => {
@@ -197,8 +207,8 @@ export function ProjectFeature({ projects, kind, index, onSelect, onOpen }: Feat
               if (count > 1) step(1, true);
               else setMode("stopped");
             } : undefined} />;
-        }) : info.image && <Image fill unoptimized data-clip={project.id} data-preview={project.previewOnly}
-          src={versionedAssetPath(info.image)} alt={info.alt ?? title} />}
+        }) : <Image fill unoptimized data-clip={project.id} data-preview={project.previewOnly}
+          src={versionedAssetPath(info.image ?? "/project-cards/placeholder.svg")} alt={info.alt ?? title} />}
         {failed && <span role="alert">Video unavailable</span>}
       </div>
     </section>
