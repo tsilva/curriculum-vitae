@@ -419,9 +419,10 @@ test("desktop reader keeps the library alongside the story and returns to the gr
   await trigger.click();
   await expect(open).toBeVisible();
   await expect(player).toHaveCount(0);
-  await expect(repo.getByRole("region", { name: "agentbridge details" })).toBeFocused();
-  await expect(repo.getByRole("button", { name: "Play agentbridge demo" })).toBeVisible();
-  await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toBeVisible();
+  const details = page.locator("#opensource").getByRole("region", { name: "agentbridge details" });
+  await expect(details).toBeFocused();
+  await expect(details.locator("video")).toHaveAttribute("src", /agentbridge\.mp4/);
+  await expect(details.getByRole("link", { name: "Open agentbridge on GitHub" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   expect((await open.boundingBox())!.width).toBeCloseTo(initial!.width, 0);
@@ -433,11 +434,47 @@ test("a cold OSS fragment mounts the portfolio and lands on the repository libra
   await page.goto("/#opensource");
   const section = page.locator("#opensource");
   await expect(section).toBeInViewport();
-  await expect(section.getByRole("combobox", { name: "Sort open source repositories" })).toBeVisible();
+  await expect(section.getByRole("region", { name: "Featured repositories" })).toBeVisible();
+  await expect(section.getByRole("article")).toHaveCount(12);
   await expect.poll(() => section.evaluate(el => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(3);
   await expect(page.locator("#projects").getByRole("status")).toContainText(`${projectsById.size} projects`);
   const repo = section.getByRole("article", { name: "agentbridge", exact: true });
   await expect(repo.getByRole("link", { name: "Open agentbridge on GitHub" })).toHaveAttribute("href", "https://github.com/tsilva/agentbridge");
+});
+
+test("the OSS tour, reader and search share the repository library", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#opensource");
+  const section = page.locator("#opensource");
+  const total = githubRepos.filter(repo => !/^(template|sandbox)-/.test(repo.name)).length;
+  const banner = section.getByRole("region", { name: "Featured repositories" });
+  const button = (name: string) => section.getByRole("button", { name, exact: true });
+  await expect(banner.getByRole("heading", { name: "GradLab" })).toBeVisible();
+  await expect(section.locator('[data-card="gradlab"]')).toHaveCount(0);
+  await button("Next repository").click();
+  await expect(banner.getByRole("heading", { name: "AgentDesk" })).toBeVisible();
+  await button("Previous repository").click();
+  await button("Play demo").click();
+  await expect(banner.locator("video")).toHaveJSProperty("muted", true);
+  await button("Stop demo").click();
+  await button("View repository").click();
+  await expect(page).toHaveURL(/#repo-gradlab$/);
+  await expect(section.getByRole("region", { name: "gradlab details" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(button("View repository")).toBeFocused();
+  await button(`View all ${total} repositories`).click();
+  await expect(section.getByRole("article")).toHaveCount(total);
+  const search = section.getByRole("searchbox", { name: "Search repositories" });
+  await search.fill("agentbridge");
+  await expect(banner.getByRole("heading", { name: "AgentBridge" })).toBeVisible();
+  await search.fill("no-such-repository-xyz");
+  await expect(section.getByRole("article")).toHaveCount(0);
+  await expect(banner).toHaveCount(0);
+  await button("Reset").click();
+  await button("Search and filter repositories").click();
+  await section.getByRole("combobox", { name: "Sort open source repositories" }).selectOption("stars");
+  await expect(section.getByRole("article")).toHaveCount(total);
 });
 
 test("mobile navigation reaches education from a fresh homepage", async ({ browser }) => {

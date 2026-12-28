@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
 import settings from "../../data/oss-showcase.json";
-import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites, repositoryCard } from "../../web/src/lib/oss-showcase";
+import { featuredRepositories, orderRepositories, publicGithubRepos, relatedSites, repositoryCard, repositoryEntry, repositoryTour } from "../../web/src/lib/oss-showcase";
 
 test("each registered repository print has its own still and hover clip", () => {
   const paths = new Set<string>();
@@ -87,4 +87,24 @@ test("a featured fork needs an explicit homepage and year and stays out of the l
   assert.deepEqual(catalog.map(project => project.name), ["one"]);
   assert.deepEqual(featuredRepositories(catalog, [{ ...fork, start: undefined }]), []);
   assert.deepEqual(featuredRepositories(catalog, [{ ...fork, forkHomepage: undefined }]), []);
+});
+
+test("the curated OSS tour keeps the featured order and includes illustrated repositories once", () => {
+  const entries = publicGithubRepos.map(repositoryEntry);
+  const slides = repositoryTour(entries, true);
+  const featured = featuredRepositories(publicGithubRepos);
+  assert.deepEqual(slides.slice(0, featured.length).map(s => s.id), featured.map(s => s.id));
+  assert.equal(new Set(slides.map(s => s.id)).size, slides.length);
+  for (const entry of entries) {
+    assert.equal(slides.includes(entry), !!entry.media.video, entry.id);
+    if (entry.previewOnly) assert.equal(entry.media.video, entry.media.card?.video);
+  }
+  for (const slide of slides) {
+    for (const path of [slide.media.video, slide.media.image]) {
+      assert.ok(path && existsSync(new URL("../../web/public" + path, import.meta.url)), slide.id);
+    }
+  }
+  const filtered = entries.filter(e => e.media.card?.category === "Python").reverse();
+  assert.deepEqual(repositoryTour(filtered, false), filtered.filter(e => e.media.video));
+  assert.deepEqual(repositoryTour([], false), []);
 });

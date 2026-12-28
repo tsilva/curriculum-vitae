@@ -234,7 +234,7 @@
   .links { gap: 12px; }
   .filters select { width: 100%; }
 }
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .pager { width: 100%; }
   .pager .playAll { margin-left: auto; }
   .categories button:last-child { padding: 0 2px 0 6px; }
@@ -242,4 +242,30 @@
 }
 @media (max-width: 365px) {
   .grid { grid-template-columns: 1fr; }
+}
+
+.moreLanguages { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+.moreLanguages button { padding: 0 12px; }
+.moreLanguages button[aria-pressed=true] { color: var(--color-base); background: var(--accent); }
+.actions a { color: var(--accent); }
+.actions a:hover { color: white; text-decoration: underline; }
+.featureMedia[data-preview=true] :is(img, video) { object-fit: contain; image-rendering: pixelated; }
+.repository { min-width: 0; position: relative; }
+.repository .card { width: 100%; height: 100%; }
+.repository .caption { flex: 1; grid-template-rows: 1fr auto; }
+.repository .openCard { grid-row: 1; }
+.repository .meta { grid-column: 1 / -1; padding-right: 64px; }
+.quickLinks { position: absolute; bottom: 1px; right: 6px; display: flex; }
+.quickLinks a { display: grid; place-items: center; width: 34px; height: 36px; color: #b6cadd; }
+.quickLinks a:hover { color: var(--accent); }
+@media (max-width: 760px) {
+  .repository .openCard { grid-row: 2; }
+  .repository .caption { gap: 12px 4px; }
+  .repository .meta { grid-row: 2; grid-column: 1; padding-right: 60px; }
+  .quickLinks { right: 31px; }
+  .quickLinks a { width: 30px; }
+}
+@media (max-width: 380px) {
+  .categories { flex-wrap: wrap; }
+  .repository .meta { padding-right: 0; }
 }

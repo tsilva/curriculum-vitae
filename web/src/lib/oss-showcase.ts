@@ -1,3 +1,4 @@
+import type { LibraryEntry } from "./library-entry";
 import settings from "../../../data/oss-showcase.json";
 import githubRepos from "../data/github-data.json";
 import type { GitHubRepo } from "../types/cv";
@@ -59,4 +60,47 @@ export function featuredRepositories(repos: readonly GitHubRepo[], features = se
       source: repo?.url ?? `https://github.com/tsilva/${feature.repo}`,
     }];
   });
+}
+
+const features = featuredRepositories(publicGithubRepos);
+const byId = new Map(features.map(feature => [feature.id, feature]));
+
+export function repositoryEntry(repo: GitHubRepo): LibraryEntry {
+  const feature = byId.get(repo.id);
+  const card = repositoryCard(repo.name);
+  return {
+    id: repo.id,
+    title: repo.name,
+    start: feature?.start ?? repo.createdAt.slice(0, 4),
+    label: feature?.label ?? repo.language ?? "Open source",
+    summary: feature?.summary || repo.description || repo.name,
+    previewOnly: !feature,
+    links: { source: repo.url, homepage: normalizeHttpUrl(repo.homepageUrl) },
+    media: {
+      ...(feature ?? card),
+      card: card && { ...card, category: repo.language ?? undefined },
+    },
+  };
+}
+
+// A featured fork is a slide with real external links, never a fabricated GitHub record.
+export function repositoryTour(entries: LibraryEntry[], curated: boolean): LibraryEntry[] {
+  const playable = entries.filter(entry => entry.media.video);
+  if (!curated) return playable;
+  const byName = new Map(playable.map(item => [item.id, item]));
+  const slides: LibraryEntry[] = [];
+  for (const feature of features) {
+    const item = byName.get(feature.id);
+    if (item) {
+      slides.push(item);
+      byName.delete(feature.id);
+    } else if (feature.forkHomepage && feature.homepage) {
+      slides.push({
+        id: feature.id, title: feature.name, start: feature.start, label: feature.label,
+        summary: feature.summary, media: feature,
+        external: { homepage: feature.homepage, source: feature.source, action: feature.action },
+      });
+    }
+  }
+  return [...slides, ...byName.values()];
 }

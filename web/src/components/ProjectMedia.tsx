@@ -10,12 +10,13 @@ import type { Project } from "@/types/cv";
 interface ProjectMediaProps {
   title: string;
   immersive?: boolean;
+  previewOnly?: boolean;
   gallery?: Project["gallery"];
   presentation?: Presentation;
   onGallery?: (button: HTMLButtonElement) => void;
 }
 
-export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive }: ProjectMediaProps) {
+export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive, previewOnly }: ProjectMediaProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -31,7 +32,7 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
   const cover = media
     ? media.type === "image" ? media.path : media.thumbnail
     : presentation?.image && versionedAssetPath(presentation.image);
-  const label = media ? `${title} media ${index + 1 - Number(hasDemo)}` : `${title} demo`;
+  const label = media ? `${title} media ${index + 1 - Number(hasDemo)}` : `${title} ${previewOnly ? "preview" : "demo"}`;
 
   function step(direction: number) {
     setUnavailable(false);

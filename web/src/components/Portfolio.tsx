@@ -17,10 +17,7 @@ export default function Portfolio() {
       />
       <OpenSource
         selectedId={active?.library === "oss" ? active.id : null}
-        setSelectedId={id => {
-          if (id && location.hash.startsWith("#project-")) window.history.replaceState(null, "", "#opensource");
-          setActive(id ? { library: "oss", id } : null);
-        }}
+        setSelectedId={id => setActive(id ? { library: "oss", id } : null)}
       />
       <Education />
     </ScrollRevealProvider>

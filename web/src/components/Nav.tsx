@@ -90,11 +90,13 @@ export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) 
   }, [onRequestPortfolio]);
 
   useEffect(() => {
-    const followFragment = () => {
+    const followFragment = (event?: HashChangeEvent) => {
       const id = window.location.hash.slice(1);
+      // The inline reader restores the exact card position when returning to the grid.
+      if (id === "opensource" && event && new URL(event.oldURL).hash.startsWith("#repo-")) return;
       if (id === "opensource" || id === "education") scrollToSection(id, true);
       // The hero link can use native scrolling to the stable projects anchor.
-      else if (id === "projects" || id.startsWith("project-")) onRequestPortfolio();
+      else if (id === "projects" || id.startsWith("project-") || id.startsWith("repo-")) onRequestPortfolio();
     };
     followFragment();
     window.addEventListener("hashchange", followFragment);

@@ -5,21 +5,23 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
 import { StopIcon } from "@phosphor-icons/react/dist/ssr/Stop";
 import { versionedAssetPath } from "@/lib/cache-token";
-import { overrides } from "@/lib/project-showcase";
-import type { Project } from "@/types/cv";
+import type { LibraryEntry } from "@/lib/library-entry";
 import styles from "./Projects.module.css";
 
 interface FeatureProps {
-  projects: Project[];
+  projects: LibraryEntry[];
+  kind: "project" | "repository";
   index: number;
   onSelect: (id: string) => void;
   onOpen: () => void;
   suspended: boolean;
 }
 
-export function ProjectFeature({ projects, index, onSelect, onOpen, suspended }: FeatureProps) {
+export function ProjectFeature({ projects, kind, index, onSelect, onOpen, suspended }: FeatureProps) {
   const project = projects[index];
-  const info = overrides[project.id];
+  const info = project.media;
+  const repository = kind === "repository";
+  const clip = project.previewOnly ? "preview" : "demo";
   const title = info.card?.name ?? info.name ?? project.title;
   const count = projects.length;
   const player = useRef<HTMLVideoElement>(null);
@@ -61,11 +63,11 @@ export function ProjectFeature({ projects, index, onSelect, onOpen, suspended }:
   }
 
   return <>
-    <div role="group" aria-label="Project navigation" className={styles.pager}>
-      <button type="button" aria-label="Previous project" disabled={count < 2}
+    <div role="group" aria-label={repository ? "Repository navigation" : "Project navigation"} className={styles.pager}>
+      <button type="button" aria-label={`Previous ${kind}`} disabled={count < 2}
         onClick={() => step(-1)}><ArrowLeftIcon /></button>
       <span>{String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}</span>
-      <button type="button" aria-label="Next project" disabled={count < 2}
+      <button type="button" aria-label={`Next ${kind}`} disabled={count < 2}
         onClick={() => step(1)}><ArrowRightIcon /></button>
       {count > 1 && <button type="button" className={styles.playAll}
         onClick={() => {
@@ -79,26 +81,29 @@ export function ProjectFeature({ projects, index, onSelect, onOpen, suspended }:
         {touring ? <><StopIcon weight="fill" /> Stop tour</> : <><PlayIcon weight="fill" /> Play all {count}</>}
       </button>}
     </div>
-    <section className={styles.feature} aria-label="Featured projects">
+    <section className={styles.feature} aria-label={repository ? "Featured repositories" : "Featured projects"}>
       <div className={styles.featureText}>
         <div aria-live="polite" aria-atomic="true">
-          <span>{info.label?.split(" · ")[0] ?? project.client} / {project.start}</span>
+          <span>{project.label} / {project.start}</span>
           <h3 data-long={title.length > 15}>{title}</h3>
-          <p>{info.summary ?? project.tldr}</p>
+          <p>{project.summary}</p>
         </div>
         <div className={styles.actions}>
           {!touring && <button type="button" className={styles.playAll} onClick={() => {
             if (active) stop();
             else { setFailed(false); setDemo(true); }
           }}>
-            {active ? <><StopIcon weight="fill" /> Stop demo</> : <><PlayIcon weight="fill" /> Play demo</>}
+            {active ? <><StopIcon weight="fill" /> Stop {clip}</> : <><PlayIcon weight="fill" /> Play {clip}</>}
           </button>}
-          <button type="button" data-view-project onClick={onOpen}>View project <ArrowRightIcon /></button>
+          {project.external ? <>
+            <a href={project.external.homepage} target="_blank" rel="noopener noreferrer">{project.external.action} ↗</a>
+            <a href={project.external.source} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </> : <button type="button" data-view-project onClick={onOpen}>View {kind} <ArrowRightIcon /></button>}
         </div>
       </div>
-      <div key={project.id} data-feature={project.id} className={styles.featureMedia}>
+      <div key={project.id} data-feature={project.id} className={styles.featureMedia} data-preview={project.previewOnly}>
         {active && info.video ? (
-          <video ref={player} key={touring ? "tour" : "demo"} aria-label={title + " demo"}
+          <video ref={player} key={touring ? "tour" : "demo"} aria-label={title + " " + clip}
             src={versionedAssetPath(info.video)} poster={info.image && versionedAssetPath(info.image)}
             autoPlay muted controls playsInline
             onError={() => { stop(); setFailed(true); }}
@@ -107,7 +112,7 @@ export function ProjectFeature({ projects, index, onSelect, onOpen, suspended }:
               else { setRemaining(remaining - 1); step(1); }
             }} />
         ) : info.image && <Image fill unoptimized src={versionedAssetPath(info.image)} alt={info.alt ?? title} />}
-        {failed && <span role="alert">Demo unavailable</span>}
+        {failed && <span role="alert">Video unavailable</span>}
       </div>
       <div className={styles.progress} aria-hidden="true">
         <div style={{ width: ((index + 1) / count * 100) + "%" }} />

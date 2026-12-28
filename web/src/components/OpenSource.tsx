@@ -1,113 +1,114 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { featuredRepositories, orderRepositories, publicGithubRepos as repos, type RepositoryOrder } from "@/lib/oss-showcase";
-import { RepositoryShowcase } from "./ProjectShowcase";
-import { RepoCard } from "./RepoCard";
-import { CardCell, gridClass, useCardGrid, type GridSelection } from "./CardGrid";
-import { FilterBar } from "./FilterBar";
-import { useInfiniteScroll } from "@/hooks/useInfiniteScroll";
+import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/ssr/SlidersHorizontal";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import {
+  orderRepositories, publicGithubRepos as repos, repositoryEntry, repositoryTour, type RepositoryOrder,
+} from "@/lib/oss-showcase";
+import type { GridSelection } from "./CardGrid";
+import { LibraryGrid, LibraryHeader, useLibrary } from "./Library";
+import { RepoStory } from "./RepoStory";
+import styles from "./Projects.module.css";
 
-const featured = featuredRepositories(repos);
+const languages = [...new Set(repos.map(repo => repo.language).filter((lang): lang is string => !!lang))]
+  .map(name => ({ name, count: repos.filter(repo => repo.language === name).length }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
 export function OpenSource(selection: GridSelection) {
-  const { grid, toolbar, selectedId, select, reset } = useCardGrid(selection);
   const [order, setOrder] = useState<RepositoryOrder>("curated");
-  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const isFiltered = selected.length > 0 || !!term;
+  const curated = !isFiltered && order === "curated";
 
-  const languages = useMemo(() => {
-    const langMap: Record<string, number> = {};
-    for (const repo of repos) {
-      if (repo.language) {
-        langMap[repo.language] = (langMap[repo.language] || 0) + 1;
-      }
-    }
-    return Object.entries(langMap)
-      .map(([name, count]) => ({ name, count }))
-      .sort((a, b) => b.count - a.count);
-  }, []);
-
-  const filteredRepos = useMemo(() => {
+  const filtered = useMemo(() => {
     const sorted = order === "curated" ? repos : orderRepositories(repos, order);
-    if (selectedLanguages.length === 0) return sorted;
-    return sorted.filter((repo) =>
-      selectedLanguages.some((lang) => repo.language === lang)
-    );
-  }, [order, selectedLanguages]);
+    return sorted.filter(repo => {
+      if (selected.length && (!repo.language || !selected.includes(repo.language))) return false;
+      if (!term) return true;
+      const item = repositoryEntry(repo);
+      return [repo.name, repo.description, repo.language, item.media.name, item.label, item.summary, item.start]
+        .join(" ").toLowerCase().includes(term);
+    });
+  }, [order, selected, term]);
 
-  const { visible, remaining, loadMoreRef } = useInfiniteScroll(filteredRepos, [selectedLanguages, order]);
+  function clearFilters() {
+    setQuery("");
+    setSelected([]);
+  }
 
-  const handleLanguageSelect = (lang: string | null) => {
-    reset();
-    if (lang === null) {
-      setSelectedLanguages([]);
-    } else {
-      setSelectedLanguages((prev) =>
-        prev.includes(lang) ? prev.filter((l) => l !== lang) : [...prev, lang]
-      );
-    }
-  };
+  const entries = filtered.map(repositoryEntry);
+  const reader = useLibrary({
+    ...selection, kind: "repository", all: repos, entries, slides: repositoryTour(entries, curated),
+    curated, clearFilters,
+  });
+  const { section, current, advanced, setAdvanced, previews, setPreviews, resetResults, jump, closeStory } = reader;
+  const repo = filtered[current];
+
+  function toggleLanguage(name: string) {
+    resetResults();
+    setSelected(prev => prev.includes(name) ? prev.filter(lang => lang !== name) : [...prev, name]);
+  }
+
+  function languageButton({ name, count }: typeof languages[number]) {
+    return <button type="button" key={name} aria-label={`${name} [${count}]`}
+      aria-pressed={selected.includes(name)} onClick={() => toggleLanguage(name)}>{name}</button>;
+  }
 
   return (
-    <section id="opensource" className="max-w-6xl mx-auto px-6 py-20">
-      <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan mb-10 reveal neon-glow-cyan">
-        <span className="text-magenta">&gt;</span> OPEN_SOURCE
-      </h2>
-
-      {featured.length > 0 && <RepositoryShowcase repositories={featured} suspended={false} />}
-
-      <FilterBar
-        barRef={toolbar}
-        technologies={languages}
-        selected={selectedLanguages}
-        onSelect={handleLanguageSelect}
-        sort={
-          <label className="ml-auto flex items-center gap-2 max-sm:basis-full max-sm:justify-between font-[family-name:var(--font-mono)] text-xs text-steel-dim">
-            <span className="sm:max-lg:hidden">Sort by</span>
-            <select
-              aria-label="Sort open source repositories"
-              className="border border-cyan/25 bg-surface text-cool-white cursor-pointer px-2 h-[30px]"
-              value={order}
-              onChange={event => { reset(); setOrder(event.target.value as RepositoryOrder); }}
-            >
-              <option value="curated">Curated</option>
-              <option value="recent">Recently updated</option>
-              <option value="stars">Most starred</option>
-            </select>
-          </label>
-        }
-      />
-
-      <div role="status" className="mt-6 font-[family-name:var(--font-mono)] text-sm text-steel">
-        <span className="text-steel-dim">{"//"}</span> Displaying {visible.length}{" "}
-        of {filteredRepos.length} {selectedLanguages.length > 0 ? "matching repositories" : "repositories"}
-        {selectedLanguages.length > 0 && (
-          <span className="text-cyan ml-2">
-            ({repos.length} total)
-          </span>
-        )}
-        {remaining > 0 && (
-          <span className="text-steel-dim ml-2">
-            — {remaining} more below
-          </span>
-        )}
-      </div>
-
-      <div className={`${gridClass} mt-8`} ref={grid}>
-        {visible.map((repo, index) => (
-          <CardCell key={repo.id} id={repo.id} index={index} expanded={selectedId === repo.id}>
-            <RepoCard repo={repo} expanded={selectedId === repo.id} onSelect={select} />
-          </CardCell>
-        ))}
-      </div>
-
-      {remaining > 0 && (
-        <div ref={loadMoreRef} className="mt-8 py-8 text-center">
-          <div className="font-[family-name:var(--font-mono)] text-sm text-steel-dim animate-pulse">
-            <span className="text-cyan">...</span> Loading more repositories <span className="text-cyan">...</span>
-          </div>
+    <section id="opensource" ref={section} className={styles.library} onKeyDown={event => {
+      if (event.key !== "Escape" || event.defaultPrevented || document.fullscreenElement) return;
+      if (advanced) setAdvanced(false);
+      else if (repo) closeStory();
+    }}>
+      <LibraryHeader reader={reader} />
+      <div className={styles.toolbar}>
+        <div role="group" aria-label="Repository languages" className={styles.categories}>
+          <button type="button" aria-pressed={!isFiltered} onClick={() => { resetResults(); clearFilters(); }}>All</button>
+          {languages.slice(0, 3).map(languageButton)}
+          <button type="button" aria-label="Search and filter repositories" aria-expanded={advanced}
+            aria-controls="repository-filters" onClick={() => setAdvanced(!advanced)}>
+            <SlidersHorizontalIcon size={24} aria-hidden="true" />
+          </button>
         </div>
-      )}
+        <label className={styles.search}>
+          <MagnifyingGlassIcon aria-hidden="true" size={20} />
+          <input type="search" aria-label="Search repositories" placeholder="Find a repository" value={query}
+            onChange={event => { resetResults(); setQuery(event.target.value); }} />
+        </label>
+      </div>
+      <div id="repository-filters" className={styles.filters} hidden={!advanced}>
+        <select aria-label="Sort open source repositories" value={order}
+          onChange={event => { resetResults(); setOrder(event.target.value as RepositoryOrder); }}>
+          <option value="curated">Curated</option>
+          <option value="recent">Recently updated</option>
+          <option value="stars">Most starred</option>
+        </select>
+        <button type="button" aria-pressed={previews} onClick={() => setPreviews(!previews)}>
+          {previews ? "Disable" : "Enable"} hover previews
+        </button>
+        <select aria-label="Jump to repository" value="" disabled={!filtered.length} onChange={event => jump(event.target.value)}>
+          <option value="" disabled>Jump to…</option>
+          {filtered.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+        <div className={styles.moreLanguages} role="group" aria-label="More languages">
+          {languages.slice(3).map(languageButton)}
+        </div>
+      </div>
+      <div className={isFiltered ? styles.matches : "sr-only"}>
+        <p role="status">Displaying {reader.cards.length} of {filtered.length} {isFiltered ? "matching repositories" : "repositories"}
+          {isFiltered && <span> ({repos.length} total)</span>}
+        </p>
+        {selected.map(lang => <button key={lang} type="button" aria-label={`Remove ${lang} filter`}
+          onClick={() => toggleLanguage(lang)}>{lang} ×</button>)}
+        {isFiltered && <button type="button" onClick={() => { resetResults(); clearFilters(); }}>Reset</button>}
+      </div>
+
+      <LibraryGrid reader={reader}>
+        {repo && <RepoStory key={repo.id} repo={repo} entry={entries[current]} onClose={closeStory} />}
+      </LibraryGrid>
     </section>
   );
 }

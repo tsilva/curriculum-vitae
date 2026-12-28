@@ -1,13 +1,14 @@
 import Image from "next/image";
+import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr/GithubLogo";
+import { GlobeIcon } from "@phosphor-icons/react/dist/ssr/Globe";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { useEffect, useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
-import { overrides } from "@/lib/project-showcase";
-import type { Project } from "@/types/cv";
+import type { LibraryEntry } from "@/lib/library-entry";
 import { ProjectDate } from "./ProjectDate";
 import styles from "./Projects.module.css";
 
-function Preview({ project, src }: { project: Project; src: string }) {
+function Preview({ project, src }: { project: LibraryEntry; src: string }) {
   const player = useRef<HTMLVideoElement>(null);
   const [fallback, setFallback] = useState(false);
 
@@ -28,20 +29,22 @@ function Preview({ project, src }: { project: Project; src: string }) {
   }, [fallback]);
 
   if (fallback) {
+    if (!project.fallback) return null;
     return <Image fill unoptimized alt="" className={styles.fallback}
-      src={versionedAssetPath(`/showcase/preview-${project.id}.webp`)} />;
+      src={versionedAssetPath(project.fallback)} />;
   }
   return <video ref={player} src={versionedAssetPath(src)} muted playsInline loop aria-hidden="true"
     onError={() => setFallback(true)} onPlaying={event => { event.currentTarget.style.opacity = "1"; }} />;
 }
 
-export function ProjectCard({ project, selected, previews, onClick }: {
-  project: Project;
+export function ProjectCard({ project, selected, previews, onClick, inGrid }: {
+  project: LibraryEntry;
   selected: boolean;
+  inGrid: boolean;
   previews: boolean;
   onClick: () => void;
 }) {
-  const info = overrides[project.id];
+  const info = project.media;
   const title = info?.card?.name ?? info?.name ?? project.title;
   const cover = project.id === "crystal-clash" ? "/showcase/crystal-clash-poster.webp" : info?.card?.image;
   const [hover, setHover] = useState(false);
@@ -66,7 +69,7 @@ export function ProjectCard({ project, selected, previews, onClick }: {
   }
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  return (
+  const card = (
     <button type="button" className={styles.card} data-card={project.id}
       aria-expanded={selected} aria-label={`Open details for ${project.title}`}
       onClick={onClick} onPointerMove={enter} onMouseMove={enter}
@@ -84,5 +87,22 @@ export function ProjectCard({ project, selected, previews, onClick }: {
         <ArrowRightIcon className={styles.openCard} aria-hidden="true" size={22} />
       </span>
     </button>
+  );
+
+  if (!inGrid || !project.links) return card;
+  return (
+    <article aria-label={project.title} className={styles.repository}>
+      {card}
+      <div className={styles.quickLinks}>
+        <a href={project.links.source} target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${project.title} on GitHub`} title="GitHub">
+          <GithubLogoIcon size={18} aria-hidden="true" />
+        </a>
+        {project.links.homepage && <a href={project.links.homepage} target="_blank" rel="noopener noreferrer"
+          aria-label={`Open ${project.title} website`} title="Website">
+          <GlobeIcon size={18} aria-hidden="true" />
+        </a>}
+      </div>
+    </article>
   );
 }

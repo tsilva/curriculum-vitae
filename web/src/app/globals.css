@@ -352,7 +352,7 @@ summary:focus-visible {
 }
 
 /* Keep the name global so it matches the browser's transition pseudo-elements. */
-#projects [data-project-media] {
+:is(#projects, #opensource) [data-project-media] {
   view-transition-name: project-media;
 }
 
