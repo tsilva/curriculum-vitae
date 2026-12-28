@@ -10,6 +10,8 @@ import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/ssr/SlidersHor
 import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/ssr/CaretLeft";
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play";
+import { StopIcon } from "@phosphor-icons/react/dist/ssr/Stop";
 import { ProjectStory } from "./ProjectStory";
 import { ProjectCard } from "./ProjectCard";
 import { projectShowcase, overrides, type LibraryOrder } from "@/lib/project-showcase";
@@ -100,6 +102,9 @@ function transitionProject(section: HTMLElement | null, id: string, update: () =
     destination = swap();
     if (visible && destination) destination.dataset.projectMedia = "";
   });
+  // A resize, interruption or timeout can skip the animation. The finished
+  // promise below still reports any failure in the actual DOM update.
+  void transition.ready.catch(() => undefined);
   void transition.finished.finally(() => {
     source?.removeAttribute("data-project-media");
     destination?.removeAttribute("data-project-media");
@@ -108,6 +113,9 @@ function transitionProject(section: HTMLElement | null, id: string, update: () =
 
 export function Projects({ selectedId, setSelectedId }: GridSelection) {
   const [previews, setPreviews] = useState(allowPreviews);
+  const [tourId, setTourId] = useState<string | null>(null);
+  const [playRun, setPlayRun] = useState(0);
+  const navigation = useRef<"manual" | "play" | "advance">("manual");
   const [query, setQuery] = useState("");
   const [advanced, setAdvanced] = useState(false);
   const [selectedTechs, setSelectedTechs] = useState<string[]>([]);
@@ -144,6 +152,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
   const isFiltered = topic !== null || selectedTechs.length > 0 || !!query.trim();
   const current = filtered.findIndex(project => project.id === selectedId);
   const project = filtered[current];
+  const touring = !!project && tourId === project.id;
   const section = useRef<HTMLElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const origin = useRef<{ id: string; top: number } | null>(null);
@@ -155,8 +164,10 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     setSelectedTechs([]);
   }
 
-  function jump(id: string) {
+  function jump(id: string, mode: "manual" | "play" | "advance" = "manual") {
     if (!library.curated.some(item => item.id === id)) return;
+    setTourId(mode === "manual" ? null : id);
+    navigation.current = mode;
     if (!filtered.some(item => item.id === id)) clearFilters();
     if (!selectedId) {
       const card = list.current?.querySelector<HTMLElement>(`[data-card="${id}"]`);
@@ -169,8 +180,36 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
       else window.history.pushState({ projectReader: true }, "", hash);
     }
     setAdvanced(false);
-    if (id === selectedId) section.current?.scrollIntoView({ behavior: "instant" });
+    if (id === selectedId && mode !== "advance") section.current?.scrollIntoView({ behavior: "instant" });
     else setSelectedId(id);
+  }
+
+  function toggleTour() {
+    if (touring) {
+      section.current?.querySelector<HTMLVideoElement>("[data-details] video")?.pause();
+      setTourId(null);
+      return;
+    }
+    const first = filtered[0];
+    if (!first) return;
+    const start = () => {
+      setPlayRun(run => run + 1);
+      jump(first.id, "play");
+    };
+    if (project) start();
+    else transitionProject(section.current, first.id, start);
+  }
+
+  function advanceDemo(video: HTMLVideoElement) {
+    const rect = video.getBoundingClientRect();
+    const next = filtered[current + 1];
+    // Let visitors read or move to another section without pulling them back.
+    if (!next || document.hidden || rect.bottom <= 0 || rect.top >= innerHeight ||
+        galleryModalState || isTechBrowserOpen || advanced) {
+      setTourId(null);
+      return;
+    }
+    jump(next.id, "advance");
   }
 
   useLayoutEffect(() => {
@@ -180,8 +219,13 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
     if (!id || !root) return;
     const card = root.querySelector<HTMLElement>(`[data-card="${id}"]`);
     if (selectedId) {
-      section.current?.scrollIntoView({ behavior: "instant" });
-      section.current?.querySelector<HTMLElement>("[data-details]")?.focus({ preventScroll: true });
+      if (navigation.current !== "advance") {
+        section.current?.scrollIntoView({ behavior: "instant" });
+      }
+      if (navigation.current === "manual") {
+        section.current?.querySelector<HTMLElement>("[data-details]")?.focus({ preventScroll: true });
+      }
+      navigation.current = "manual";
       if (card && root.clientHeight) {
         const top = card.getBoundingClientRect().top - root.getBoundingClientRect().top;
         if (top < 0 || top + card.offsetHeight > root.clientHeight) {
@@ -206,6 +250,7 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
 
   function closeStory() {
     if (!selectedId) return;
+    setTourId(null);
     returning.current = selectedId;
     if (location.hash.startsWith("#project-") && window.history.state?.projectReader) {
       window.history.back();
@@ -263,6 +308,10 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
             <SlidersHorizontalIcon size={24} aria-hidden="true" />
           </button>
         </div>
+        <button type="button" className={styles.playAll} onClick={toggleTour} disabled={!filtered.length}>
+          {touring ? <><StopIcon weight="fill" aria-hidden="true" /> Stop tour</> :
+            <><PlayIcon weight="fill" aria-hidden="true" /> {filtered.length === 1 ? "Play demo" : `Play all ${filtered.length}`}</>}
+        </button>
       </header>
 
       <div id="project-filters" className={styles.filters} hidden={!advanced}>
@@ -298,23 +347,24 @@ export function Projects({ selectedId, setSelectedId }: GridSelection) {
       </div>
 
       <div className={project ? styles.reading : undefined}>
-        <div ref={list} key={project ? "rail" : "grid"} className={project ? styles.rail : styles.grid}>
-          {filtered.map(item => <ProjectCard key={item.id} project={item} selected={item.id === selectedId}
-            previews={previews && !galleryModalState && !isTechBrowserOpen}
-            onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
-        </div>
-        {project && <>
-          <div className={styles.mobileBar}>
-            <button type="button" onClick={closeStory}><ArrowLeftIcon /> Projects</button>
-            <button type="button" aria-label="Previous project"
-              onClick={() => jump(filtered[(current + filtered.length - 1) % filtered.length].id)}><CaretLeftIcon /></button>
+        <div className={project ? styles.shelf : undefined}>
+          {project && <div className={styles.projectNav} role="group" aria-label="Project navigation">
+            <button type="button" onClick={closeStory}><ArrowLeftIcon /> Grid</button>
+            <button type="button" aria-label="Previous project" disabled={filtered.length < 2}
+              onClick={() => jump(filtered[(current + filtered.length - 1) % filtered.length].id, touring ? "play" : "manual")}><CaretLeftIcon /></button>
             <span>{current + 1} / {filtered.length}</span>
-            <button type="button" aria-label="Next project"
-              onClick={() => jump(filtered[(current + 1) % filtered.length].id)}><CaretRightIcon /></button>
+            <button type="button" aria-label="Next project" disabled={filtered.length < 2}
+              onClick={() => jump(filtered[(current + 1) % filtered.length].id, touring ? "play" : "manual")}><CaretRightIcon /></button>
+          </div>}
+          <div ref={list} key={project ? "rail" : "grid"} className={project ? styles.rail : styles.grid}>
+            {filtered.map(item => <ProjectCard key={item.id} project={item} selected={item.id === selectedId}
+              previews={previews && !galleryModalState && !isTechBrowserOpen}
+              onClick={() => selectedId ? jump(item.id) : transitionProject(section.current, item.id, () => jump(item.id))} />)}
           </div>
-          <ProjectStory key={project.id} project={project} onClose={closeStory} onJump={jump}
-            onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />
-        </>}
+        </div>
+        {project && <ProjectStory key={project.id + ":" + playRun} project={project} onClose={closeStory} onJump={jump}
+            tour={touring ? { advance: advanceDemo, stop: () => setTourId(null) } : undefined}
+            onGallery={returnFocusTo => setGalleryModalState({ project, returnFocusTo })} />}
       </div>
 
       {isTechBrowserOpen !== null && (

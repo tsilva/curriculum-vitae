@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { useEffect, useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
 import { overrides } from "@/lib/project-showcase";
@@ -77,6 +78,7 @@ export function ProjectCard({ project, selected, previews, onClick }: {
       <span className={styles.caption}>
         <strong>{title}</strong>
         <ProjectDate year={project.start} />
+        <ArrowRightIcon className={styles.openCard} aria-hidden="true" size={22} />
       </span>
     </button>
   );

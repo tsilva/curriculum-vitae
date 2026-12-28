@@ -6,7 +6,6 @@ import { versionedAssetPath } from "@/lib/cache-token";
 import type { featuredRepositories } from "@/lib/oss-showcase";
 import { overrides, type Presentation } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
-import { ProjectEraBadge } from "./ProjectDate";
 import styles from "./ProjectShowcase.module.css";
 
 function PlaybackIcon({ playing }: { playing: boolean }) {
@@ -261,7 +260,6 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
                     )}
                   </Cover>
                 )}
-                <div className={styles.era}><ProjectEraBadge year={project.start} /></div>
                 <div className={styles.summary}>
                   <div className={styles.label}>
                     <span>{project.label}{" ·\u00a0"}<time dateTime={project.start}>{project.start}</time></span>

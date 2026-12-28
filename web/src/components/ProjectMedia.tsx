@@ -7,15 +7,21 @@ import { versionedAssetPath } from "@/lib/cache-token";
 import type { Presentation } from "@/lib/project-showcase";
 import type { Project } from "@/types/cv";
 
+export interface DemoTour {
+  advance: (video: HTMLVideoElement) => void;
+  stop: () => void;
+}
+
 interface ProjectMediaProps {
   title: string;
+  tour?: DemoTour;
   immersive?: boolean;
   gallery?: Project["gallery"];
   presentation?: Presentation;
   onGallery?: (button: HTMLButtonElement) => void;
 }
 
-export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive }: ProjectMediaProps) {
+export function ProjectMedia({ title, gallery = [], presentation, onGallery, immersive, tour }: ProjectMediaProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
@@ -34,6 +40,7 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
   const label = media ? `${title} media ${index + 1 - Number(hasDemo)}` : `${title} demo`;
 
   function step(direction: number) {
+    tour?.stop();
     setUnavailable(false);
     setPlaying(false);
     setIndex((index + direction + count) % count);
@@ -56,9 +63,10 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
               Open original video ↗
             </a>
           ) : video ? (
-            <video key={video} onError={() => setUnavailable(true)} ref={player} src={video} poster={cover} aria-label={label}
-              controls playsInline muted autoPlay={typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches}
-              loop={!media} className="size-full object-contain" />
+            <video key={video} onError={() => { tour?.stop(); setUnavailable(true); }} ref={player} src={video} poster={cover} aria-label={label}
+              controls playsInline muted autoPlay={!!tour || (typeof window !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
+              onEnded={event => tour?.advance(event.currentTarget)}
+              loop={!media && !tour} className="size-full object-contain" />
           ) : cover && (
             <a href={cover} target="_blank" rel="noopener noreferrer" aria-label={`Full size ${label}`}>
               <Image key={cover} src={cover} alt={label} fill unoptimized className="object-contain" />
@@ -67,7 +75,7 @@ export function ProjectMedia({ title, gallery = [], presentation, onGallery, imm
         </div>
         {count > 1 && <div className={styles.controls}>
           {onGallery && <button type="button" aria-label={`Open ${title} gallery`} aria-haspopup="dialog"
-            onClick={event => { player.current?.pause(); onGallery(event.currentTarget); }}>Gallery</button>}
+            onClick={event => { tour?.stop(); player.current?.pause(); onGallery(event.currentTarget); }}>Gallery</button>}
           <button type="button" aria-label={`Previous media for ${title}`} onClick={() => step(-1)}>
             <CaretLeftIcon aria-hidden="true" size={18} />
           </button>

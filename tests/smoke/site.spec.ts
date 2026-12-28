@@ -332,6 +332,31 @@ test("hover previews the demo without moving focus or opening the reader", async
   await expect(second.locator('img[src*="preview-scummbench.webp"]')).toBeVisible();
 });
 
+test("Play all advances through matching demos and stops on the current project", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await routeGalleryRequests(page);
+  await page.goto("/#projects");
+  const section = page.locator("#projects");
+  const cards = section.locator("[data-card]");
+  await section.getByRole("button", { name: "Games", exact: true }).click();
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(1);
+  const second = await cards.nth(1).getAttribute("data-card");
+  await section.getByRole("button", { name: `Play all ${total}` }).click();
+  const video = section.locator("[data-details] video");
+  await expect(video).toHaveJSProperty("loop", false);
+  await expect(video).toHaveJSProperty("paused", false);
+  await video.evaluate((el: HTMLVideoElement) => { el.currentTime = el.duration - 0.1; });
+  await expect(page).toHaveURL(new RegExp(`#project-${second}$`));
+  await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`2 / ${total}`);
+  await section.getByRole("button", { name: "Stop tour" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await expect(page).toHaveURL(new RegExp(`#project-${second}$`));
+  await section.getByRole("button", { name: "Grid", exact: true }).click();
+  await expect(section.locator("[data-details]")).toHaveCount(0);
+  await expect(cards).toHaveCount(total);
+});
+
 test("desktop reader keeps the library alongside the story and returns to the grid", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -355,7 +380,8 @@ test("desktop reader keeps the library alongside the story and returns to the gr
   expect(box!.width).toBeGreaterThan(neighbor!.width * 2);
   expect(box!.x).toBeGreaterThan(neighbor!.x);
   await expect(open).toHaveAttribute("aria-expanded", "true");
-  await expect(right.getByText("Pre-Agentic Age", { exact: true })).toBeVisible();
+  await expect(right.locator("time")).toHaveText("2018");
+  await expect(section.getByText(/(?:pre|post)-agentic age/i)).toHaveCount(0);
   for (const name of ["Platforms", "Technologies"]) {
     await expect(right.getByRole("list", { name }).getByRole("listitem")).toHaveCount(2);
   }

@@ -6,9 +6,11 @@ Edit [project-showcase.json](../data/project-showcase.json) to change project pr
 - `topics` groups project IDs for the shortcut buttons. Projects can belong to several topics. The filter button opens search, sorting, technology filters, hover preferences, project selection and the combined gallery.
 - `overrides` supplies the display name, summary and media for each project. Use `card.name` for a shorter title and `detailTechnologies` for display labels supported by the project narrative. Keep the CV and search tags in the source files.
 
-Cards show the start year and era. Projects started from 2026 onward display **Post-Agentic Age**. Earlier projects display **Pre-Agentic Age**. Select a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects in the side list on desktop or use the previous and next project controls on mobile. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
+Cards show the project name, start year and a right arrow. Select a card to open its demo, narrative, facts, technology lists and links on the page. Switch projects with the previous and next buttons or the desktop sidebar. Media arrows step through the demo and the original gallery in order. Close the reader or press Escape inside it to return focus to the grid. A link such as [Crystal Clash](/#project-crystal-clash) opens the reader directly.
 
 When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
+
+**Play all** plays each demo once in the current filter and sort order. The counter shows your position in that list. **Stop tour** pauses on the current project. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
 
 ## Loading behavior
 
@@ -46,7 +48,7 @@ changing delivery configuration. Routine releases verify every object in storage
 
 ## Open source
 
-For a project that predates its GitHub repository, set `"start": "2005"` on the featured entry to display the original year and era. This only affects the banner.
+For a project that predates its GitHub repository, set `"start": "2005"` on the featured entry to display the original year. This only affects the banner.
 
 The `featured` array in [oss-showcase.json](../data/oss-showcase.json) controls the OSS banner. Copy the ScummWEB entry for another feature, set `repo` to the exact repository name, and replace the copy and media. Use files in `web/public/showcase/` as described above. The banner gets the year, GitHub link and homepage from the public repository list. The `action` label opens the homepage. Without a homepage, the banner links directly to GitHub.
 

@@ -17,7 +17,7 @@ import { overrides } from "@/lib/project-showcase";
 import { versionedAssetPath } from "@/lib/cache-token";
 import type { Project } from "@/types/cv";
 import { ProjectDate } from "./ProjectDate";
-import { ProjectMedia } from "./ProjectMedia";
+import { ProjectMedia, type DemoTour } from "./ProjectMedia";
 import styles from "./Projects.module.css";
 
 function iconFor(item: string) {
@@ -45,8 +45,9 @@ function DetailList({ label, items }: { label: string; items?: string[] }) {
   </div>;
 }
 
-export function ProjectStory({ project, onGallery, onJump, onClose, children }: {
+export function ProjectStory({ project, onGallery, onJump, onClose, children, tour }: {
   project: Project;
+  tour?: DemoTour;
   onGallery: (button: HTMLButtonElement) => void;
   onJump: (id: string) => void;
   onClose: () => void;
@@ -67,7 +68,7 @@ export function ProjectStory({ project, onGallery, onJump, onClose, children }: 
 
   return (
     <section className={styles.story} data-details tabIndex={-1} aria-label={`${project.title} details`}>
-      <ProjectMedia title={project.title} gallery={project.gallery} presentation={info} immersive onGallery={onGallery} />
+      <ProjectMedia title={project.title} gallery={project.gallery} presentation={info} immersive onGallery={onGallery} tour={tour} />
       <div className={styles.title}>
         <h3>{info?.card?.name ?? info?.name ?? project.title}</h3>
         <ProjectDate year={project.start} />
