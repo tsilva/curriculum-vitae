@@ -1,0 +1,16 @@
+{
+  "name": "Tiago Silva",
+  "headline": "Senior Full-Stack Engineer | Applied AI",
+  "location": "Portugal",
+  "summary": "20+ years shipping software, including 10+ years working remotely with US teams. Co-founded a SaaS and consulting company, then spent nearly eight years building products at Tynker. Shipped a production AI assistant and built the engine behind millions of coding competition matches.",
+  "skills": [
+    "Python, TypeScript, JavaScript, React, Next.js, PHP, Flask, MongoDB, PostgreSQL",
+    "AI agents, retrieval-augmented generation (RAG), reranking, reinforcement learning"
+  ],
+  "featured": ["gradlab", "agentdesk", "runbox"],
+  "links": {
+    "www.tsilva.eu": "https://www.tsilva.eu/",
+    "linkedin.com/in/engtiagosilva": "https://www.linkedin.com/in/engtiagosilva/",
+    "github.com/tsilva": "https://github.com/tsilva"
+  }
+}

@@ -139,7 +139,7 @@ async function generateReposData() {
 // Imports expose only the pure mapping. Hosted execution retains its gh flow.
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isMain) {
-  if (process.platform === "linux" && process.env.CV_GITHUB_TRANSPORT !== "agent-vault-public" &&
+  if (process.platform === "linux" && !process.env.CV_GITHUB_TRANSPORT &&
       (process.env.GITHUB_ACTIONS === "true" || process.env.VERCEL === "1")) {
     generateReposData().catch((error) => {
       console.error(error.message);

@@ -272,6 +272,8 @@ Use this skill when authoring or updating exported CV markdown. Edit `data/**/*.
 ### sentry-setup
 Use this skill when enabling, repairing, or validating Sentry in this repository. The canonical slash-command trigger is `/sentry-setup`.
 
+Search Sentry issues for `tsilva/curriculum-vitae` with the shared `Runbox_Sentry_MCP`.
+
 ### visual-inspection
 **Use this skill to verify visual changes before committing.** Capture screenshots of the CV web app to check layout, styling, and content. Always capture the **full page** to verify all sections render correctly.
 

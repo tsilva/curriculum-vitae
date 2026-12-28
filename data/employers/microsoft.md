@@ -5,8 +5,9 @@ url: https://www.microsoft.com/
 duration: Mar 2007 - Feb 2008 · 1 year
 role: Software Development Engineer in Test (Full-time)
 location: Copenhagen, Denmark
-projectIds:
-  - windows-dev-center-app-middleware-partners
+highlights:
+  - "I extended Dynamics AX test tooling to measure code coverage across customization layers. I also built a database anonymization tool so teams in different countries could share test data."
+projectIds: []
 links:
   - label: Microsoft Dynamics AX
     url: https://dynamics.microsoft.com/en-us/ax/

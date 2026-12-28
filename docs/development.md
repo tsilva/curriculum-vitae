@@ -32,6 +32,8 @@ pnpm run verify                # lint, build, and run smoke tests
 
 - [Choose the featured slides and library order](project-showcase.md) in `data/project-showcase.json`.
 - `data/` is the source of truth for CV content. Edit the relevant file under `data/projects/`, `data/employers/`, `data/education/`, `data/oss/`, `data/tldr.md`, or `data/misc.yaml`.
+- The hero opens **My story** in a six-chapter dialog. Its paragraphs come from the blockquote in `data/tldr.md`. Keep one paragraph per quoted line and update the chapter start indexes in `Backstory.tsx` if you add, remove or reorder paragraphs.
+- The Experience Log at `#experience` uses employer dates, highlights and featured projects. Story links to employers close the dialog and jump to their `#employer-{id}` entries.
 - `CV.md`, `web/src/data/cv-data.json`, and `web/src/data/github-data.json` are generated outputs. Regenerate them instead of hand-editing them.
 - Production serves [gallery and showcase media](project-showcase.md#production-media) and Next.js static assets directly from Cloudflare R2.
 - Browser metadata uses `NEXT_PUBLIC_SITE_URL`; analytics and Sentry use the variables documented in `web/.env.example`.

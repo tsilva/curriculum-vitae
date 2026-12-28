@@ -5,6 +5,15 @@ url: https://www.tynker.com/
 duration: Sep 2016 - May 2024
 role: Lead Software Engineer (Full-time)
 location: Mountain View, California · Remote 🌍
+highlights:
+  - "I joined Tynker early and worked remotely with the California team through acquisition and beyond. The platform grew from 30M to 100M+ students."
+  - "In 2023, I built and ran an AI assistant for parents and schools, including retrieval, reranking and support tools."
+  - "I wrote the simulation engine behind millions of Coding Cup matches. We shipped on web, iOS and Android in six months, in time for the World Cup."
+  - "I rebuilt the block editor around independent extensions and gave game designers tools to create reusable templates."
+featuredProjects:
+  - byjus-coding-cup
+  - help-agent
+  - block-ide-version-30
 projectIds:
   - help-agent
   - block-ide-arcade-maker

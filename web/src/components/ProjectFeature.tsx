@@ -60,7 +60,7 @@ function FeatureCopy({ entry }: { entry: LibraryEntry }) {
   const title = featureTitle(entry);
   return <>
     <span>{entry.label} / {entry.start}</span>
-    <h3 data-long={title.length > 15}>{title}</h3>
+    <h3>{title}</h3>
     <p>{entry.summary}</p>
   </>;
 }

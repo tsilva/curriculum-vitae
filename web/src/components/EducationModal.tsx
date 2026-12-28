@@ -156,7 +156,7 @@ export function EducationModal({ education, onClose }: EducationModalProps) {
                 Study Log
               </span>
             </div>
-            <div className="text-cool-white/90 leading-relaxed text-base space-y-4 pl-4 border-l-2 border-kiroshi-yellow/20">
+            <div className="text-cool-white/90 cv-copy space-y-4 pl-4 border-l-2 border-kiroshi-yellow/20">
               {paragraphs.map((paragraph, index) => (
                 <p
                   key={index}

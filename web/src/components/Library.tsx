@@ -62,16 +62,21 @@ function transitionProject(section: HTMLElement | null, id: string, update: () =
   });
 }
 
+function isReaderHash(hash: string) {
+  return /^#(?:project-|repo-|projects\/[^/]+\/)/.test(hash);
+}
+
 interface LibraryOptions extends GridSelection {
   kind: "project" | "repository";
   entries: LibraryEntry[];
+  anchor?: string;
 }
 
 export function useLibrary({
-  kind, entries, selectedId, setSelectedId,
+  kind, entries, selectedId, setSelectedId, anchor = kind === "project" ? "#projects" : "#opensource",
 }: LibraryOptions) {
-  const prefix = kind === "project" ? "#project-" : "#repo-";
-  const anchor = kind === "project" ? "#projects" : "#opensource";
+  const filtered = anchor.startsWith("#projects/");
+  const prefix = filtered ? anchor + "/" : kind === "project" ? "#project-" : "#repo-";
   const [previews] = useState(allowPreviews);
   const [featuredId, setFeaturedId] = useState<string | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -84,6 +89,7 @@ export function useLibrary({
     }
   });
   const fromFeature = useRef(false);
+  const nativeScroll = useRef(false);
   const current = entries.findIndex(entry => entry.id === selectedId);
   const featureIndex = Math.max(0, entries.findIndex(item => item.id === featuredId));
   const feature = entries[featureIndex];
@@ -111,10 +117,13 @@ export function useLibrary({
       origin.current = box && box.bottom > 0 && box.top < innerHeight ? { id, top: box.top } : null;
     }
     const hash = prefix + id;
+    // Experience links already scroll to a fragment above the lazy library.
+    // Let that scroll finish even if the reader mounts partway through it.
+    nativeScroll.current = location.hash === hash && !!document.getElementById(hash.slice(1));
     if (location.hash !== hash) {
       // Switching readers replaces the previous detail. Closing then restores
       // the new library directly, without replaying the old section's scroll.
-      if (!selectedId && /^#(project|repo)-/.test(location.hash)) {
+      if (!selectedId && isReaderHash(location.hash)) {
         window.history.replaceState(null, "", hash);
       } else if (selectedId) {
         window.history.replaceState({ projectReader: window.history.state?.projectReader }, "", hash);
@@ -122,8 +131,8 @@ export function useLibrary({
         window.history.pushState({ projectReader: true }, "", hash);
       }
     }
-    if (id === selectedId) section.current?.scrollIntoView({ behavior: "instant" });
-    else setSelectedId(id);
+    if (id !== selectedId) setSelectedId(id);
+    else if (!nativeScroll.current) section.current?.scrollIntoView({ behavior: "instant" });
   }
 
   useLayoutEffect(() => {
@@ -133,7 +142,7 @@ export function useLibrary({
     if (!id || !root) return;
     const card = root.querySelector<HTMLElement>(`[data-card="${id}"]`);
     if (selectedId) {
-      section.current?.scrollIntoView({ behavior: "instant" });
+      if (!nativeScroll.current) section.current?.scrollIntoView({ behavior: "instant" });
       section.current?.querySelector<HTMLElement>("[data-details]")?.focus({ preventScroll: true });
       if (card && root.clientHeight) {
         const top = card.getBoundingClientRect().top - root.getBoundingClientRect().top;
@@ -176,8 +185,8 @@ export function useLibrary({
   }
 
   const followEntry = useEffectEvent(() => {
-    if (location.hash.startsWith(prefix)) jump(location.hash.slice(prefix.length));
-    else if (/^#(project|repo)-/.test(location.hash)) return;
+    if (location.hash.startsWith(prefix)) jump(location.hash.slice(prefix.length), filtered);
+    else if (isReaderHash(location.hash)) return;
     else if (selectedId) {
       if (!location.hash || location.hash === anchor) {
         returning.current = selectedId;
@@ -187,10 +196,12 @@ export function useLibrary({
   });
 
   useEffect(() => {
-    followEntry();
+    // A company link can change the filter and the open project in one click.
+    // Resolve the detail once the new company's entries are available.
+    if (location.hash.startsWith(prefix)) followEntry();
     window.addEventListener("hashchange", followEntry);
     return () => window.removeEventListener("hashchange", followEntry);
-  }, []);
+  }, [prefix]);
 
   return { kind, entries, viewed, playingId, setPlayingId, section, list, current, selectedId,
     previews, jump, closeStory,
@@ -199,14 +210,15 @@ export function useLibrary({
 
 type Reader = ReturnType<typeof useLibrary>;
 
-export function LibraryHeader({ reader }: { reader: Reader }) {
+export function LibraryHeader({ reader, children }: { reader: Reader; children?: ReactNode }) {
   const { kind, entries, section, selectedId, feature, featureIndex, setFeaturedId, jump } = reader;
   const repositories = kind === "repository";
   return (
     <header className={styles.header}>
-      <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan uppercase neon-glow-cyan">
-        <span aria-hidden="true" className="text-magenta">&gt;</span> {repositories ? "Open_Source" : "Projects"}
+      <h2 className="cv-heading">
+        <span aria-hidden="true">&gt;</span> {repositories ? "Open_Source" : "Projects"}
       </h2>
+      {children}
       {!selectedId && feature && <ProjectFeature
         kind={kind}
         projects={entries} onPlayback={reader.setPlayingId} index={featureIndex} onSelect={setFeaturedId}

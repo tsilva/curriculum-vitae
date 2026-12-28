@@ -6,37 +6,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { versionedAssetPath } from "@/lib/cache-token";
 import type { LibraryEntry } from "@/lib/library-entry";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
+import { ProjectPreview } from "./ProjectPreview";
 import styles from "./Projects.module.css";
-
-function Preview({ project, src, leaving }: { project: LibraryEntry; src: string; leaving: boolean }) {
-  const player = useRef<HTMLVideoElement>(null);
-  const [fallback, setFallback] = useState(false);
-
-  useEffect(() => {
-    const video = player.current;
-    if (!video || leaving) return;
-    let active = true;
-    const timeout = window.setTimeout(() => {
-      if (video.paused || video.currentTime === 0) setFallback(true);
-    }, 1100);
-    video.defaultMuted = video.muted = true;
-    void video.play().catch(() => { if (active) setFallback(true); });
-    return () => {
-      active = false;
-      window.clearTimeout(timeout);
-      video.pause();
-    };
-  }, [fallback, leaving]);
-
-  if (fallback) {
-    if (!project.fallback) return null;
-    return <Image fill unoptimized alt="" className={styles.fallback} data-leaving={leaving}
-      onLoad={event => { event.currentTarget.dataset.ready = "true"; }}
-      src={versionedAssetPath(project.fallback)} />;
-  }
-  return <video ref={player} src={versionedAssetPath(src)} data-leaving={leaving} muted playsInline loop aria-hidden="true"
-    onError={() => setFallback(true)} onPlaying={event => { event.currentTarget.dataset.ready = "true"; }} />;
-}
 
 export function ProjectCard({ project, selected, previews, onClick, inGrid, playing, viewed }: {
   project: LibraryEntry;
@@ -97,7 +68,7 @@ export function ProjectCard({ project, selected, previews, onClick, inGrid, play
       <span className={styles.art}>
         <Image fill unoptimized src={versionedAssetPath(cover ?? "/project-cards/placeholder.svg")} alt="" />
         {preview !== "off" && previews && !selected && info.video &&
-          <Preview project={project} src={info.video} leaving={preview === "leaving"} />}
+          <ProjectPreview fallback={project.fallback} src={info.video} leaving={preview === "leaving"} />}
         {playing && <span className={styles.playing} aria-hidden="true" title="Now playing"><i /><i /><i /></span>}
         {viewed && <span className={styles.viewed} aria-hidden="true" title="Viewed"><CheckIcon size={15} weight="bold" /></span>}
       </span>

@@ -54,6 +54,7 @@ function Preview({ src, playing, onChange }: {
 }
 
 interface Slide {
+  path: string;
   id: string;
   name: string;
   label: string;
@@ -94,6 +95,7 @@ export const ProjectShowcase = memo(function ProjectShowcase({ projects, onOpen,
   const slides: Slide[] = projects.map(project => {
     const info = overrides[project.id] ?? {};
     return {
+      path: `/projects/${project.id}/`,
       id: project.id,
       name: info.name ?? project.title,
       start: project.start,
@@ -118,6 +120,7 @@ export const RepositoryShowcase = memo(function RepositoryShowcase({ repositorie
   suspended: boolean;
 }) {
   const slides: Slide[] = repositories.map(repo => ({
+    path: `/oss/${repo.repo}/`,
     id: repo.id,
     name: repo.name,
     label: repo.label,
@@ -264,7 +267,9 @@ function Showcase({ projects, label, suspended }: { projects: Slide[]; label: st
                   <div className={styles.label}>
                     <span>{project.label}{" ·\u00a0"}<time dateTime={project.start}>{project.start}</time></span>
                   </div>
-                  <h3 data-long={title.length >= 18}>{title}</h3>
+                  <h3 data-long={title.length >= 18}>
+                    <a href={project.path} className="hover:text-cyan">{title}</a>
+                  </h3>
                   {project.description}
                   {project.actions(() => setPlaying(false))}
                 </div>

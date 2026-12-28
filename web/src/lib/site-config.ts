@@ -8,3 +8,6 @@ export const siteUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL || DEFA
 
 // Restore the LinkedIn button, secondary Projects link and availability line together.
 export const showHiringCTA = false;
+
+export const contactUrl = "https://www.linkedin.com/in/engtiagosilva/";
+export const resumeUrl = "/Tiago-Silva-Resume.pdf";

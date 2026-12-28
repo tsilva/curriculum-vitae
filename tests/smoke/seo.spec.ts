@@ -44,3 +44,27 @@ test("robots.txt points to the same canonical sitemap origin", async ({ request 
   expect(robots).toContain("Sitemap: https://www.tsilva.eu/sitemap.xml");
   expect(robots).not.toContain("curriculum-vitae-r2.tsilva.eu");
 });
+
+test("shared projects and repositories have independent HTML, previews and canonical URLs", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const [path, title] of [["/projects/help-agent/", "Help Agent"], ["/oss/gradlab/", "GradLab"]]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    const html = await response.text();
+    expect(html).toContain(`<title>${title} | Tiago Silva</title>`);
+    expect(html).toContain(`rel="canonical" href="https://www.tsilva.eu${path}"`);
+    expect(html).toContain("<video");
+    expect(sitemap).toContain(`<loc>https://www.tsilva.eu${path}</loc>`);
+  }
+});
+
+test("employer projects, LinkedIn recommendations and résumé are available without hydration", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toContain('href="/projects/help-agent/"');
+  expect(html).toContain('href="/projects/byjus-coding-cup/"');
+  expect(html).toContain("details/recommendations/");
+  expect(html).toContain('href="/Tiago-Silva-Resume.pdf"');
+  const response = await request.get("/Tiago-Silva-Resume.pdf");
+  expect(response.ok()).toBe(true);
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});

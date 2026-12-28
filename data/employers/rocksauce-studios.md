@@ -4,6 +4,11 @@ name: Rocksauce Studios
 duration: 2013 - 2015 · 2 years
 role: Senior iOS Developer (Full-time)
 location: Austin, Texas · Remote 🌍
+highlights:
+  - "Through Toptal, I worked remotely with this Austin studio on 18 client projects. I built TopShelf’s iOS app and backend from scratch, connecting payments to delivery dispatch."
+featuredProjects:
+  - topshelf
+  - map-my-fitness-challenges
 projectIds:
   - speakwrite
   - details-pal

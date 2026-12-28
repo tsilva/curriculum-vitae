@@ -10,15 +10,15 @@ const PRIVATE_ENV = ["GITHUB_TOKEN", "GH_TOKEN", "GITHUB_ENTERPRISE_TOKEN", "GH_
 export function installSession(base, env = process.env) {
   const origin = new URL(base);
   const proxy = new URL(env.HTTP_PROXY);
-  if (env.CV_GITHUB_TRANSPORT !== "agent-vault-public" || env.CV_GITHUB_API_BASE !== base ||
+  if (env.CV_GITHUB_TRANSPORT !== "runvault-public" || env.CV_GITHUB_API_BASE !== base ||
       origin.username || origin.password || origin.search || origin.hash || origin.pathname !== "/" ||
       !["http:", "https:"].includes(origin.protocol) ||
       proxy.href !== new URL(env.HTTPS_PROXY).href || proxy.protocol !== "http:" ||
-      proxy.host !== "127.0.0.1:8283" || !proxy.password ||
+      proxy.host !== "127.0.0.1:18315" || proxy.username !== "x-agent-vault" || !proxy.password ||
       env.NO_PROXY || env.no_proxy || env.NODE_USE_ENV_PROXY !== "1" ||
       env.NODE_TLS_REJECT_UNAUTHORIZED === "0" || PRIVATE_ENV.some(name => env[name]) ||
       ["http_proxy", "https_proxy"].some(name => env[name] && new URL(env[name]).href !== proxy.href)) {
-    throw new Error("Expected the reviewed credential-free GitHub Vault session");
+    throw new Error("Expected the reviewed credential-free GitHub Runvault session");
   }
   const original = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
@@ -115,7 +115,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (process.argv.length !== 3) throw new Error("No scope overrides");
     process.env.CV_GITHUB_API_BASE ??= "https://api.github.com";
     process.env.CV_GITHUB_OUTPUT ??= fileURLToPath(new URL("../web/src/data/github-data.json", import.meta.url));
-    if (process.env.CV_GITHUB_TRANSPORT === "agent-vault-public") installSession(process.env.CV_GITHUB_API_BASE);
+    if (process.env.CV_GITHUB_TRANSPORT === "runvault-public") installSession(process.env.CV_GITHUB_API_BASE);
     else if (process.env.CV_GITHUB_TRANSPORT || PRIVATE_ENV.some(name => process.env[name])) throw new Error("Public collection accepts no credentials or transport override");
     const result = await run(process.argv[2]);
     console.log(JSON.stringify(process.argv[2] === "check"

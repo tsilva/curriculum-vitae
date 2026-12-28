@@ -5,6 +5,12 @@ url: https://www.platforme.com/
 duration: 2016 · 1 year
 role: Lead Software Engineer (Full-time)
 location: Porto, Portugal · Remote 🌍
+highlights:
+  - "I led the team building Karl Lagerfeld’s sneaker customizer. I set priorities, assigned work, reviewed code and built core features."
+  - "I adapted the MYSWEAR customizer for a holographic display at Harrods in London."
+featuredProjects:
+  - karl-kustomize
+  - myswear-harrods-holographic-pyramid
 projectIds:
   - karl-kustomize
   - myswear-harrods-holographic-pyramid

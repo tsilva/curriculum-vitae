@@ -1,6 +1,6 @@
 .year {
   flex-shrink: 0;
   color: #b6cadd;
-  font: 500 12px/1.2 var(--font-mono);
+  font: var(--cv-meta);
   font-variant-numeric: tabular-nums;
 }

@@ -16,8 +16,8 @@ export function Education() {
 
   return (
     <section id="education" className="max-w-6xl mx-auto px-6 pt-8 pb-32">
-      <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan mb-10 reveal neon-glow-cyan">
-        <span className="text-magenta">&gt;</span> TRAINING_MODULES
+      <h2 className="cv-heading mb-6 reveal">
+        <span aria-hidden="true">&gt;</span> TRAINING_MODULES
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -31,7 +31,7 @@ export function Education() {
             <div className="flex items-start gap-3 mb-3">
               <span className="text-2xl">{entry.emoji}</span>
               <div className="min-w-0">
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-cool-white group-hover:text-cyan transition-colors">
+                <h3 className="cv-title text-cool-white group-hover:text-cyan transition-colors">
                   {entry.url ? (
                     <a
                       href={entry.url}
@@ -45,13 +45,13 @@ export function Education() {
                     entry.institution
                   )}
                 </h3>
-                <div className="font-[family-name:var(--font-mono)] text-sm text-magenta mt-1">
+                <div className="cv-label text-cyan mt-1">
                   {entry.degree}
                 </div>
               </div>
             </div>
 
-            <div className="font-[family-name:var(--font-mono)] text-sm text-steel space-y-1">
+            <div className="cv-meta text-[#bacfe0] space-y-1">
               <div>{entry.duration}</div>
               <div>Grade: {entry.grade}</div>
               <div>{entry.location}</div>
@@ -59,7 +59,7 @@ export function Education() {
 
             {entry.description && (
               <div
-                className="text-sm text-cool-white/80 mt-4 leading-[1.7] line-clamp-4 [&_a]:relative [&_a]:z-10 [&_a]:text-cyan [&_a]:hover:underline"
+                className="cv-copy text-[#d8e1eb] mt-4 line-clamp-4 [&_a]:relative [&_a]:z-10 [&_a]:text-cyan [&_a]:hover:underline"
                 dangerouslySetInnerHTML={{ __html: entry.description.split("\n")[0] }}
               />
             )}
@@ -68,7 +68,7 @@ export function Education() {
               type="button"
               onClick={() => setModalEducation(entry)}
               aria-haspopup="dialog"
-              className="mt-4 pt-3 border-t border-cyan/10 w-full cursor-pointer after:absolute after:inset-0 flex items-center gap-2 text-xs font-[family-name:var(--font-mono)] text-steel-dim group-hover:text-cyan transition-colors">
+              className="mt-4 pt-3 border-t border-cyan/10 w-full cursor-pointer after:absolute after:inset-0 flex items-center gap-2 cv-label text-steel-dim group-hover:text-cyan transition-colors">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>

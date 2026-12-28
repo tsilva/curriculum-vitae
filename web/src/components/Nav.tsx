@@ -95,8 +95,9 @@ export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) 
       // The inline reader restores the exact card position when returning to the grid.
       if (id === "opensource" && event && new URL(event.oldURL).hash.startsWith("#repo-")) return;
       if (id === "opensource" || id === "education") scrollToSection(id, true);
-      // The hero link can use native scrolling to the stable projects anchor.
-      else if (id === "projects" || id.startsWith("project-") || id.startsWith("repo-")) onRequestPortfolio();
+      // Keep the filter and heading visible while a deep-linked reader mounts.
+      else if (!event && id.startsWith("projects/")) scrollToSection("projects", true);
+      else if (id === "projects" || id.startsWith("projects/") || id.startsWith("project-") || id.startsWith("repo-")) onRequestPortfolio();
     };
     followFragment();
     window.addEventListener("hashchange", followFragment);
@@ -160,7 +161,7 @@ export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) 
             href={`#${section.id}`}
             aria-current={active === section.id ? "page" : undefined}
             tabIndex={active === "hero" ? -1 : undefined}
-            onClick={(event) => {
+            onClick={section.id === "projects" ? undefined : (event) => {
               event.preventDefault();
               scrollToSection(section.id);
             }}
@@ -182,14 +183,14 @@ export function Nav({ onRequestPortfolio }: { onRequestPortfolio: () => void }) 
       </nav>
 
       {/* Mobile: bottom bar */}
-      <nav aria-label="Section navigation" className="fixed bottom-0 left-0 right-0 z-40 2xl:hidden bg-base-light/95 backdrop-blur border-t border-cyan/20 shadow-[0_-2px_15px_rgba(0,230,230,0.1)]">
+      <nav aria-label="Section navigation" className={`fixed bottom-0 left-0 right-0 z-40 2xl:hidden bg-base-light/95 backdrop-blur border-t border-cyan/20 shadow-[0_-2px_15px_rgba(0,230,230,0.1)] ${active === "hero" ? "md:hidden" : ""}`}>
         <div className="flex justify-around py-3 px-2">
           {sections.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
               aria-current={active === section.id ? "page" : undefined}
-              onClick={(event) => {
+              onClick={section.id === "projects" ? undefined : (event) => {
                 event.preventDefault();
                 scrollToSection(section.id);
               }}

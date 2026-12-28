@@ -1,8 +1,7 @@
 import { relatedSites } from "@/lib/oss-showcase";
 import { cvData } from "@/lib/cv-data";
-import { CareerIntro, Hero } from "@/components/Hero";
+import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-import { Backstory } from "@/components/Backstory";
 import { Experience } from "@/components/Experience";
 import { LazySections } from "@/components/LazySections";
 import { ScrollRevealProvider } from "@/components/ScrollRevealProvider";
@@ -11,10 +10,8 @@ export default function Home() {
   return (
     <>
       <LazySections>
-        <Hero />
-        <CareerIntro />
+        <Hero tldr={cvData.tldr} />
         <ScrollRevealProvider>
-          <Backstory tldr={cvData.tldr} />
           <Experience employers={cvData.employers} />
         </ScrollRevealProvider>
         <aside aria-label="RELATED_SITES" className="sr-only">
@@ -27,6 +24,13 @@ export default function Home() {
             ))}
           </ul>
         </aside>
+        {/* Native fragment targets work before the library loads and on repeated clicks. */}
+        {cvData.employers.filter(employer => employer.projectIds.length).flatMap(employer => {
+          const anchor = `projects/${employer.id}`;
+          return [anchor, ...(employer.featuredProjects ?? []).map(id => `${anchor}/${id}`)].map(id => (
+            <span key={id} id={id} aria-hidden="true" className="block h-0" />
+          ));
+        })}
       </LazySections>
       <Footer />
     </>

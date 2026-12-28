@@ -3,8 +3,13 @@ emoji: 🌍
 name: Toptal
 url: https://www.toptal.com/
 duration: Apr 2012 - Present
-role: Senior Software Engineer
+role: Senior Software Engineer (Part-time)
 location: Remote 🌍
+highlights:
+  - "I delivered 23 client projects through Toptal, including the 18 with Rocksauce. For Rocklobby I owned the frontend, backend and client communication, and coordinated the design work."
+featuredProjects:
+  - rocklobby
+  - fresh-deck-poker
 projectIds:
   - speakwrite
   - details-pal

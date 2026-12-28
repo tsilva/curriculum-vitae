@@ -9,8 +9,8 @@ import { processRepos } from "./fetch-github.ts";
 import { installSession, normalizePublicRepositories, run, QUERY, MAX_PAGES } from "./github-public.mjs";
 
 const rows = JSON.parse(readFileSync(new URL("./fixtures/github_public_data.json", import.meta.url)));
-const env = { CV_GITHUB_TRANSPORT: "agent-vault-public", CV_GITHUB_API_BASE: "https://api.github.com",
-  HTTP_PROXY: "http://agent:synthetic-cap@127.0.0.1:8283", HTTPS_PROXY: "http://agent:synthetic-cap@127.0.0.1:8283",
+const env = { CV_GITHUB_TRANSPORT: "runvault-public", CV_GITHUB_API_BASE: "https://api.github.com",
+  HTTP_PROXY: "http://x-agent-vault:synthetic-cap@127.0.0.1:18315", HTTPS_PROXY: "http://x-agent-vault:synthetic-cap@127.0.0.1:18315",
   NODE_USE_ENV_PROXY: "1", NO_PROXY: "", no_proxy: "" };
 
 test("REST mapping preserves the original output fields, filters and ordering", () => {

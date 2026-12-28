@@ -1,3 +1,4 @@
+import { HiringLinks } from "./HiringLinks";
 import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
@@ -5,6 +6,7 @@ export function Footer() {
     <footer className="border-t border-cyan/20 bg-base-light/30 py-12 pb-24 lg:pb-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex flex-col items-center gap-4">
+          <HiringLinks />
           <SocialLinks className="flex flex-wrap justify-center gap-2" />
 
           {/* Decorative element */}

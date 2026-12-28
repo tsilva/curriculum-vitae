@@ -1,3 +1,4 @@
+import { Recommendations } from "./Recommendations";
 import type { Employer } from "@/types/cv";
 import { TimelineItem } from "./TimelineItem";
 
@@ -27,16 +28,17 @@ export function Experience({ employers }: ExperienceProps) {
   });
 
   return (
-    <section id="experience" className="max-w-6xl mx-auto px-6 py-20">
-      <h2 className="font-[family-name:var(--font-display)] text-[clamp(16px,5.9vw,30px)] md:text-4xl font-bold text-cyan mb-16 reveal neon-glow-cyan">
-        <span className="text-magenta">&gt;</span> EXPERIENCE_LOG
+    <section id="experience" aria-labelledby="experience-title" className="max-w-5xl mx-auto px-5 sm:px-8 pt-8 pb-16">
+      <h2 id="experience-title" className="cv-heading">
+        <span aria-hidden="true">&gt;</span> EXPERIENCE_LOG
       </h2>
 
-      <div className="space-y-6">
+      <div className="relative pl-6 sm:pl-10 divide-y divide-[#374958] before:absolute before:left-[6px] before:inset-y-2 before:w-px before:bg-linear-to-b before:from-[#7792a5] before:to-[#334257]">
         {sortedEmployers.map((employer) => (
           <TimelineItem key={employer.id} employer={employer} />
         ))}
       </div>
+      <Recommendations />
     </section>
   );
 }

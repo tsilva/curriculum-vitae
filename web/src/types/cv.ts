@@ -63,6 +63,8 @@ export interface Employer {
   role: string;
   location: string;
   description: string;
+  highlights?: string[];
+  featuredProjects?: string[];
   projectIds: string[];
   links: LinkEntry[];
 }

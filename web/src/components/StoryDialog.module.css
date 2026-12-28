@@ -1,0 +1,118 @@
+.trigger {
+  color: var(--neon);
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 500;
+  text-underline-offset: .35em;
+}
+.trigger > span, .panel h2 span, .reader h3 span { color: var(--hot); margin-right: .4em; }
+.trigger:hover, .reader a:hover { color: white; }
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 1px;
+  width: min(94vw, 880px);
+  height: min(90dvh, 830px);
+  max-width: none;
+  max-height: none;
+  background: #89a0b7;
+  color: #e6edf7;
+  text-align: left;
+  font: var(--cv-copy);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+}
+
+.dialog::backdrop {
+  background: #010410aa;
+  backdrop-filter: blur(6px);
+}
+
+.panel {
+  --edge: linear-gradient(var(--hot), var(--hot));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  clip-path: inherit;
+  background:
+    var(--edge) left 11px top 11px, var(--edge) left 11px top 11px,
+    var(--edge) right 11px top 11px, var(--edge) right 11px top 11px,
+    var(--edge) left 11px bottom 11px, var(--edge) left 11px bottom 11px,
+    #070b15;
+  background-repeat: no-repeat;
+  background-size: 15px 2px, 2px 15px;
+}
+
+.panel header, .panel footer {
+  display: flex;
+  align-items: center;
+  margin: 0 3%;
+  padding: 10px 2%;
+  gap: 16px;
+  border-color: #506077;
+}
+
+.panel header { justify-content: space-between; border-bottom-width: 1px; }
+.panel h2 { font: 600 clamp(15px, 3.5vw, 23px) var(--font-display); letter-spacing: .04em; }
+.panel button { width: 44px; height: 44px; cursor: pointer; }
+.panel header button { font: 400 30px/1 system-ui; }
+.panel header button:hover { color: var(--hot); }
+
+.reader {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--neon) #192638;
+  scrollbar-width: thin;
+  margin: 10px 1.5%;
+  padding: 0 5%;
+  overflow-wrap: anywhere;
+}
+.reader section { padding: 20px 0 14px; outline: none; }
+/* Let each of the two short closing chapters have a distinct scroll position. */
+.reader section:nth-last-child(-n+2) { min-height: 52%; }
+.reader h3 {
+  color: var(--neon);
+  font: 650 1em/1.5 var(--font-display);
+  letter-spacing: .1em;
+}
+.reader h3 span { font-family: var(--font-mono); margin-right: 1em; }
+.reader p { margin-top: 12px; }
+.reader a { text-decoration: underline var(--neon); text-underline-offset: .22em; }
+.reader code { display: inline-block; max-width: 100%; color: #ffeb36; font: 500 .94em var(--font-mono); }
+.reader section:last-child p:last-child::after {
+  content: "";
+  display: inline-block;
+  vertical-align: -.1em;
+  width: .55em;
+  height: 1em;
+  background: var(--hot);
+}
+.panel footer { border-top-width: 1px; font: 500 15px var(--font-mono); }
+.panel nav { display: flex; }
+.panel nav button::before {
+  content: "";
+  display: block;
+  margin: 0 5px;
+  height: 5px;
+  border-radius: 4px;
+  background: #455972;
+}
+.panel nav [data-read="true"]::before { background: var(--hot); }
+.panel nav button:hover::before { background: var(--neon); }
+.hint { color: #c2cede; margin-left: auto; }
+.hint kbd { border: 1px solid; padding: 2px 8px; border-radius: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] { animation: boot .18s ease-out; }
+  @keyframes boot { from { opacity: 0; transform: translateY(8px); } }
+}
+
+@media (max-width: 640px) {
+  .dialog { width: 100%; height: 100dvh; clip-path: none; }
+  .panel { padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom); }
+  .panel footer { justify-content: center; gap: 8px; font-size: 13px; }
+  .reader h3 { font-size: 14px; letter-spacing: .06em; }
+  .panel nav button { width: min(10vw, 44px); }
+  .hint { display: none; }
+}

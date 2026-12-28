@@ -9,22 +9,22 @@ This CV is detailed and comprehensive—it's more suited for running through you
 
 >👋 I'm a **Software Engineer with 20+ years of experience and 60+ projects shipped**. My earliest memories are of playing on a <a href="https://www.youtube.com/watch?v=V0EfycbDhiw" target="_blank">Sinclair ZX Spectrum 48k</a> (`LOAD "" [ENTER]` anyone? 🎮) and later learning English by trial and error while navigating graphical adventure games like <a href="https://www.youtube.com/watch?v=RBeYlClQRgQ" target="_blank">The Secret of Monkey Island</a> on the <a href="https://en.wikipedia.org/wiki/Amiga_500" target="_blank">Commodore Amiga 500</a>. My home became the go-to spot for neighborhood friends to binge on video games for hours 🎮🕹, and when we got stuck, I would trace where game variables were stored in RAM to patch them for infinite lives (`0x00057A34 = 03 -> FF` 💻🔧😈).<br>
 ><br>At age 8, I received a <a href="https://en.wikipedia.org/wiki/Casio_FX-850P" target="_blank">Casio FX-850P calculator</a>, my first portable computer, and began coding text adventures on it to share with friends. By age 12, I had submitted <a href="https://photos.app.goo.gl/uMKFMcYurDnpCged8" target="_blank">my first game</a> to <a href="https://en.wikipedia.org/wiki/Amiga_Format" target="_blank">Amiga Format magazine</a>, and the <a href="https://photos.app.goo.gl/usD9rmawFdXKwFcH8" target="_blank">positive feedback</a> from the reviewer encouraged me to pursue Software Engineering.<br>
-><br>🚀 Over the past two decades, I’ve worked at <a href="#-microsoft">Microsoft</a>, co-founded <a href="#-hive-solutions">Hive Solutions</a> 🐝, and spent nearly eight years as a Lead Software Engineer at <a href="#-tynker">Tynker</a> 💡. There, I developed several core products for a platform that reached over **100 million students across 150,000+ schools** 🏫. After the <a href="https://techcrunch.com/2021/09/16/byjus-acquires-coding-platform-tynker-for-200-million-in-us-expansion-push/" target="_blank">$200 million acquisition by BYJU's in 2021</a> 💰, I stayed on until May 2024, riding that rollercoaster down 🎢⬇️ as <a href="https://techcrunch.com/2024/10/17/byjus-founder-says-his-edtech-startup-once-worth-22b-is-now-worth-zero/" target="_blank">BYJU's went through its very public downfall</a> 💸.<br>
+><br>🚀 Over the past two decades, I’ve worked at <a href="#-microsoft">Microsoft</a>, co-founded <a href="#-hive-solutions">Hive Solutions</a> 🐝, and spent nearly eight years as a Lead Software Engineer at <a href="#-tynker">Tynker</a> 💡. There, I developed several core products for a platform that reached over **100 million students across 150,000+ schools** 🏫. After the <a href="https://techcrunch.com/2021/09/16/byjus-acquires-coding-platform-tynker-for-200-million-in-us-expansion-push/" target="_blank">$200 million acquisition by BYJU's in 2021</a> 💰, I continued building products at Tynker until May 2024.<br>
 ><br>🧠 My interest in artificial intelligence goes back much further. In 2005, I was already experimenting with neural networks and building <a href="#-neuralj">my own little neural network library in Java</a> as a hobby. I was convinced that machines would eventually develop increasingly general intelligence, but I expected it to happen from the bottom up. I imagined agents learning to interact with increasingly complex simulated environments, such as video games 🎮, with language eventually emerging as a higher-level capability.<br>
 ><br>🤖 Then <a href="https://openai.com/index/chatgpt/" target="_blank">ChatGPT</a> came along.<br>
 ><br>The fact that we could get so far by starting with language caught me completely off guard. It radically changed my expectations of how quickly AI would progress, and I spent the better part of a month losing sleep over the implications 😅.<br>
-><br>🌊 By the time I left Tynker, I had decided to take a step back from conventional employment and dedicate myself to exploring AI full-time. I wanted the freedom to broaden my knowledge, follow my curiosity and experiment across different areas of the field without being constrained by any single company's product roadmap.<br>
-><br>These days, I spend my time building <a href="https://github.com/tsilva?tab=repositories" target="_blank">AI tools and applications</a>, studying <a href="https://github.com/tsilva/aiml-notebooks" target="_blank">deep learning</a> and experimenting with reinforcement learning, including training agents to play some of the very games I grew up playing. 🎮🤖<br>
+><br>🌊 After nearly eight years at Tynker, I shifted my focus to applied AI and deep learning research.<br>
+><br>These days, I build <a href="https://github.com/tsilva?tab=repositories" target="_blank">AI tools and applications</a>, study <a href="https://github.com/tsilva/aiml-notebooks" target="_blank">deep learning</a> and experiment with reinforcement learning, including training agents to play some of the very games I grew up playing. 🎮🤖<br>
 
 # 🧑‍💻 Experience
 
 ## 🔐 VaultHaus
 
 - **Duration:** May 2024 - Present · 2 years and 7 months
-- **Role:** AI Research Engineer (Full-time)
+- **Role:** AI Research Engineer
 - **Location:** Porto, Portugal · Onsite 🏢
 
-I build AI agents, LLM-powered applications and machine learning infrastructure, and conduct research in deep learning and reinforcement learning.
+I build LLM applications and train reinforcement learning agents in simulated environments. I develop the infrastructure to run experiments, replay agent decisions and compare performance across training checkpoints.
 
 ## 🏫 <a href="https://www.tynker.com/" target="_blank">Tynker</a>
 
@@ -70,7 +70,7 @@ Through Toptal, I worked on 18 client projects for Rocksauce Studios, an Austin-
 ## 🌍 <a href="https://www.toptal.com/" target="_blank">Toptal</a>
 
 - **Duration:** Apr 2012 - Present · 14 years and 8 months
-- **Role:** Senior Software Engineer
+- **Role:** Senior Software Engineer (Part-time)
 - **Location:** Remote 🌍
 
 Through Toptal, I worked on 23 projects spanning full-stack web development, iOS and Apple Watch apps, and embedded software for wearables. My responsibilities ranged from bug fixing to leading development teams and owning entire projects from design through deployment.

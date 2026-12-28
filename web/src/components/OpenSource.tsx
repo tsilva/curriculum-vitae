@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareWork } from "./ShareWork";
 import { publicGithubRepos as repos, repositoryLibrary } from "@/lib/oss-showcase";
 import type { GridSelection } from "./CardGrid";
 import { LibraryGrid, LibraryHeader, useLibrary } from "./Library";
@@ -22,7 +23,9 @@ export function OpenSource(selection: GridSelection) {
       <LibraryHeader reader={reader} />
       <p className="sr-only" role="status">{entries.length} repositories</p>
       <LibraryGrid reader={reader}>
-        {entry && <RepoStory key={entry.id} entry={entry} onClose={closeStory} />}
+        {entry && <RepoStory key={entry.id} entry={entry} onClose={closeStory}>
+          {entry.repo && <ShareWork path={`/oss/${entry.id}/`} />}
+        </RepoStory>}
       </LibraryGrid>
     </section>
   );

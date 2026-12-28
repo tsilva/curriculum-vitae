@@ -4,6 +4,7 @@ import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { GitHubRepo } from "@/types/cv";
 import { normalizeHttpUrl } from "@/lib/url-utils";
+import { ShareWork } from "./ShareWork";
 import { useModal } from "@/hooks/useModal";
 
 interface RepoModalProps {
@@ -99,6 +100,7 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
         </div>
 
         <div className="overflow-y-auto overscroll-y-contain px-4 py-4 md:px-6 md:py-6 space-y-6">
+          <ShareWork path={`/oss/${repo.id}/`} />
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-2">
               <span className="text-cyan text-base">■</span>
@@ -132,7 +134,7 @@ export function RepoModal({ repo, onClose }: RepoModalProps) {
                 Repository Notes
               </span>
             </div>
-            <div className="text-cool-white/90 leading-relaxed text-base space-y-4 pl-4 border-l-2 border-kiroshi-yellow/20">
+            <div className="text-cool-white/90 leading-relaxed text-[16px] space-y-4 pl-4 border-l-2 border-kiroshi-yellow/20">
               <p>{repo.description || "No description available."}</p>
             </div>
           </div>

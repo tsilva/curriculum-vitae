@@ -66,3 +66,20 @@ Cards link directly to GitHub and the public website when available. Choose **Vi
 To illustrate a repository card, add its exact GitHub name to `prints` and place a matching `oss-<slug>.webp` and `oss-<slug>.mp4` in `web/public/showcase/`. Lowercase the name and replace each character outside `a-z`, `0-9` and hyphens with a hyphen. For example, `tsilva.eu` uses `oss-tsilva-eu.webp` and `oss-tsilva-eu.mp4`. Use the project card dimensions and playback format above. The grid uses the shared placeholder for newly discovered repositories until their artwork is registered.
 
 Use `homepageOverrides` for public demo URLs when GitHub lists an outdated homepage. Set a repository's override to `null` to hide a sign-in-only demo and keep its GitHub link. These overrides apply to the banner, cards, related sites and `/cv.json` across GitHub data refreshes. Remove an override when the upstream homepage is corrected.
+
+## Experience, sharing and résumé
+
+Employer frontmatter in `data/employers/` accepts `highlights` (an opening sentence followed by optional bullets) and `featuredProjects` (an ordered subset of that employer's `projectIds`). Selecting a timeline card opens its inline reader at `#projects/<employer-id>/<project-id>`. The previous and next controls stay within that company. Closing the reader returns to the filtered grid. **Role highlights** reveals the remaining bullets. **All N projects** links to `#projects/<employer-id>` and limits the slideshow, cards, reader and combined gallery to that employer’s project IDs in library order. A project can belong to both an agency and its client. The banner shows the selected employer. **Back to** scrolls to the employer in the Experience Log from either the reader or grid. The adjacent × clears the filter and returns to `#projects`. Keep the Markdown narrative for the full CV. Use exact, attributed LinkedIn excerpts in `data/recommendations.json`.
+
+The Experience filmstrip follows `featuredProjects` order and uses the library's `card.image`, full `video` demo and `card.summary` from `data/project-showcase.json`. Hover or keyboard focus selects the caption and loads the muted preview on demand. Reduced motion and data saver disable automatic playback. Touch users can tap the play control to preview the demo or tap the artwork or title to open the project. The browser scrolls smoothly to Projects while the reader loads. Visitors who prefer reduced motion get an immediate transition.
+
+Each library item has a public page at `/projects/<project-id>/` or `/oss/<repository-name>/`. Preserve case and trailing slashes. The inline story and repository cards offer these addresses as permalinks. Shared links load the standalone page with its own title, preview and canonical URL. Explicitly featured forks also receive a page.
+
+The compact contact row works independently of the availability announcement. Keep `showHiringCTA` in `web/src/lib/site-config.ts` off to show neutral contact links. To update the two-page US Letter résumé, edit `data/resume.json`, the employer highlights or the relevant showcase entries. With Python 3 and ReportLab available, run from the repository root.
+
+```sh
+pnpm --dir web run assemble
+python3 scripts/generate-resume.py
+```
+
+Check both pages, extracted text and links, then include `web/public/Tiago-Silva-Resume.pdf` with the source changes. The normal static build serves the checked-in PDF and needs no Python dependencies.

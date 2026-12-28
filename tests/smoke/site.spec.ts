@@ -110,8 +110,8 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
       return { name: style.animationName, duration: style.animationDuration, state: style.animationPlayState };
     })
   );
-  await expect(hero.getByText("KIROSHI OPTICS MK.4")).toBeVisible();
-  await expect(hero.getByText("SUBJECT IDENTIFIED")).toBeVisible();
+  await expect(hero.getByText(/^REC /)).toBeVisible();
+  await expect(hero.getByRole("button", { name: "My story" })).toBeVisible();
   await expect(rain).toBeVisible();
   const [arcs, ticks] = await ringStyles();
   expect([arcs.name, ticks.name]).not.toContain("none");
@@ -132,6 +132,42 @@ test("the hero HUD can pause and respects reduced motion", async ({ page }) => {
   await expect(hero.getByRole("heading", { name: /tiago silva/i })).toBeVisible();
 });
 
+for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 }]) {
+  test(`My story chapters, focus and employer navigation at ${viewport.width}px`, async ({ page }) => {
+    await routeHostedTelemetry(page);
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "My story" });
+    const dialog = page.getByRole("dialog", { name: "ORIGIN_STORY.exe" });
+    await trigger.press("Enter");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Close my story" })).toBeFocused();
+    await expect(dialog.getByRole("heading", { level: 3 })).toHaveCount(6);
+    await expect(dialog.getByText("0x00057A34 = 03 -> FF")).toBeVisible();
+    await expect(dialog.getByRole("link", { name: /neural network library/ })).toHaveAttribute("href", "/projects/neuralj/");
+    await expect(dialog.getByRole("link", { name: /my first neural network/i })).toHaveAttribute(
+      "href", "https://github.com/tsilva/college-cerebro"
+    );
+    await expect(dialog.getByRole("link", { name: "AI tools and applications" })).toHaveAttribute(
+      "href", "https://github.com/tsilva?tab=repositories"
+    );
+    const chapters = dialog.getByRole("navigation").getByRole("button");
+    for (const index of [4, 5, 0]) {
+      await chapters.nth(index).click();
+      await expect(dialog.getByRole("heading", { level: 3 }).nth(index)).toBeInViewport();
+      await expect(chapters.nth(index)).toHaveAttribute("aria-current", "step");
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await chapters.nth(2).click();
+    await dialog.getByRole("link", { name: "Tynker", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.locator("#employer-tynker")).toBeInViewport();
+  });
+}
+
 const projectsById = new Map([...cv.projects_db, ...showcase.webProjects].map(project => [project.id, project]));
 
 test("the project library shows the full curated grid without a toolbar", async ({ page }) => {
@@ -139,7 +175,7 @@ test("the project library shows the full curated grid without a toolbar", async 
   await routeGalleryRequests(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("link", { name: /see what I've built/i }).click();
+  await page.getByRole("link", { name: /view projects/i }).click();
   const section = page.locator("#projects");
   const cards = section.getByRole("button", { name: /^Open details for / });
   const feature = section.getByRole("region", { name: "Featured projects" });
@@ -166,6 +202,112 @@ test("the project library shows the full curated grid without a toolbar", async 
   await expect(section.getByRole("combobox")).toHaveCount(0);
 });
 
+test("company links filter the slideshow, grid and reader in library order", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.goto("/#experience");
+  const section = page.locator("#projects");
+  const cards = section.locator("[data-card]");
+  for (const id of ["tynker", "ripe-productions"]) {
+    const company = cv.employers.find(employer => employer.id === id)!;
+    const membership = new Set<string>(company.projectIds);
+    const ids = showcase.libraryOrder.filter(project => membership.has(project));
+    await page.locator(`#employer-${id}`).getByRole("link", { name: /^All \d+ projects/ }).click();
+    await expect(page).toHaveURL(new RegExp(`#projects/${id}$`));
+    await expect(section.getByRole("heading", { name: /^projects$/i })).toBeInViewport();
+    await expect(cards).toHaveCount(company.projectIds.length);
+    expect(await cards.evaluateAll(items => items.map(item => item.getAttribute("data-card")))).toEqual(ids);
+    await expect(section.getByRole("region", { name: "Featured projects" })).toContainText(company.name);
+    await section.getByRole("button", { name: "View project" }).click();
+    await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`/ ${ids.length}`);
+    await section.getByRole("button", { name: "Grid", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`#projects/${id}$`));
+    await expect(cards).toHaveCount(ids.length);
+  }
+  await section.getByRole("link", { name: /clear .* filter/i }).click();
+  await expect(cards).toHaveCount(projectsById.size);
+});
+
+test("experience cards open the selected project inside the employer filter", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#experience");
+  const section = page.locator("#projects");
+  const heading = section.getByRole("heading", { name: /^projects$/i });
+  const selected = section.locator("[data-card][aria-expanded=true]");
+  const cards = section.locator("[data-card]");
+  const help = page.locator("#employer-tynker").getByRole("article", { name: "Help Agent" });
+  await help.click({ position: { x: 15, y: 15 } });
+  await expect(page).toHaveURL(/#projects\/tynker\/help-agent$/);
+  await expect(heading).toBeInViewport();
+  await expect(selected).toHaveAttribute("data-card", "help-agent");
+  await expect(cards).toHaveCount(14);
+  await expect(section.locator("[data-details]")).toBeFocused();
+  await section.getByRole("link", { name: /Back to Tynker/ }).click();
+  await expect(page).toHaveURL(/#employer-tynker$/);
+  await expect(page.locator("#employer-tynker").getByRole("heading")).toBeInViewport();
+
+  await page.locator("#employer-ripe-productions").getByRole("link", { name: "Karl Kustomize" }).click();
+  await expect(selected).toHaveAttribute("data-card", "karl-kustomize");
+  // The warm reader should open without cutting the native scroll short.
+  await expect.poll(() => section.evaluate(async element => {
+    const before = element.getBoundingClientRect().top;
+    await new Promise(requestAnimationFrame);
+    const after = element.getBoundingClientRect().top;
+    return after > 2 && after < before;
+  }), { intervals: [25, 50] }).toBe(true);
+  await expect(heading).toBeInViewport();
+  await expect(cards).toHaveCount(3);
+  await section.getByRole("button", { name: "Next project" }).click();
+  await expect(page).toHaveURL(/#projects\/ripe-productions\/myswear-online-store$/);
+  await page.reload();
+  await expect(selected).toHaveAttribute("data-card", "myswear-online-store");
+  await expect(heading).toBeInViewport();
+  await section.getByRole("button", { name: "Grid", exact: true }).click();
+  await expect(page).toHaveURL(/#projects\/ripe-productions$/);
+  await expect(section.getByRole("link", { name: /Clear RIPE Productions filter/ })).toBeVisible();
+  await expect(cards).toHaveCount(3);
+  await section.getByRole("link", { name: /Back to RIPE Productions/ }).click();
+  await expect(page.locator("#employer-ripe-productions").getByRole("heading")).toBeInViewport();
+});
+
+test("a short experience caption uses only one line of vertical space", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.goto("/#experience");
+  const employer = page.locator("#employer-ripe-productions");
+  await employer.getByRole("link", { name: "Karl Kustomize" }).hover();
+  const caption = employer.getByText(showcase.overrides["karl-kustomize"].card.summary);
+  await expect(caption).toBeVisible();
+  const lines = await caption.evaluate(element =>
+    element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight)
+  );
+  expect(lines).toBeCloseTo(1, 1);
+});
+
+test("experience previews load on interaction and respect reduced motion", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.goto("/#experience");
+  const employer = page.locator("#employer-tynker");
+  const preview = employer.locator("article").filter({
+    has: page.getByRole("link", { name: "Help Agent", exact: true }),
+  });
+  const link = preview.getByRole("link");
+  const video = preview.locator("video");
+  await expect(employer.locator("video[src]")).toHaveCount(0);
+  await link.hover();
+  await expect(video).toHaveAttribute("src", /showcase\/help-agent\.mp4/);
+  await expect(video).toHaveJSProperty("muted", true);
+  await expect(video).toHaveCSS("opacity", "1");
+  await expect(employer.getByText(showcase.overrides["help-agent"].card.summary)).toBeVisible();
+  await employer.getByRole("heading").hover();
+  await expect(video).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await link.hover();
+  await expect(video).toHaveCount(0);
+  await preview.getByRole("button", { name: /play animation/i }).click();
+  await expect(video).toHaveCSS("opacity", "1");
+});
+
 test("desktop smoke flow covers inline stories, gallery, and R2 assets", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
@@ -188,16 +330,10 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("aria-label"))))
     .toEqual(["GitHub", "X", "LinkedIn", "Hugging Face", "YouTube"]);
   await expect(profiles).toHaveCSS("flex-direction", "column");
-  const backstory = page.getByRole("region", { name: /backstory/i });
-  await expect(backstory).not.toBeInViewport();
-  await expect(backstory.getByRole("link", { name: /early symptoms/i })).toHaveAttribute(
-    "href", "https://github.com/tsilva/college-cerebro"
-  );
-  await expect(backstory.getByRole("link", { name: /coding agents/i })).toHaveAttribute(
-    "href", "https://github.com/tsilva?tab=repositories"
-  );
+  await expect(page.getByRole("heading", { name: "EXPERIENCE_LOG" })).toBeVisible();
+  await expect(page.locator("#backstory, #career-heading")).toHaveCount(0);
   const contact = hero.getByRole("link", { name: /let's talk/i });
-  const work = hero.getByRole("link", { name: /see what I've built/i });
+  const work = hero.getByRole("link", { name: /view projects/i });
   if (showHiringCTA) {
     await expect(contact).toHaveAttribute("href", "https://www.linkedin.com/in/engtiagosilva/");
   } else {
@@ -207,8 +343,13 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(hero.getByText("Based in Portugal")).toHaveCount(showHiringCTA ? 1 : 0);
   await expect(hero.getByText("Open to remote US roles")).toHaveCount(showHiringCTA ? 1 : 0);
   await expect(work).toHaveAttribute("href", "#projects");
+  await expect(hero.getByRole("link", { name: "Résumé" })).toHaveAttribute("download", "");
+  if (!showHiringCTA) {
+    await expect(hero.getByRole("link", { name: "Contact me" })).toHaveAttribute("href", "https://www.linkedin.com/in/engtiagosilva/");
+  }
   await expect(page.locator("#projects")).toHaveAttribute("aria-busy", "true");
-  await expect(page.locator('img[src*="/showcase/"], img[src*="/project-cards/"]')).toHaveCount(0);
+  await expect(page.locator('#projects img[src*="/showcase/"], #projects img[src*="/project-cards/"]')).toHaveCount(0);
+  await expect(page.locator("#experience video[src]")).toHaveCount(0);
   await work.click();
   await expect(page.locator("section#projects")).toBeInViewport();
 
@@ -218,6 +359,8 @@ test("desktop smoke flow covers inline stories, gallery, and R2 assets", async (
   await expect(projectCard).toHaveAttribute("aria-expanded", "false");
   await projectCard.press("Enter");
   await expect(story).toBeFocused();
+  await expect(page).toHaveURL(/#project-help-agent$/);
+  await expect(story.getByRole("link", { name: /permalink/i })).toHaveAttribute("href", "/projects/help-agent/");
   await expect(story.getByText(/I built the retrieval pipeline/)).toBeVisible();
   await expect(story.getByRole("link", { name: /Help Agent in Parents page/ })).toHaveAttribute("href", "https://www.tynker.com/parents/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -587,7 +730,7 @@ test("mobile navigation reaches education from a fresh homepage", async ({ brows
   expect(await profiles.evaluate((el) => el.getBoundingClientRect().bottom))
     .toBeLessThan(await hero.getByRole("img", { name: "Tiago Silva" }).evaluate((el) => el.getBoundingClientRect().top));
   const contact = page.getByRole("link", { name: /let's talk on linkedin/i });
-  const work = page.getByRole("link", { name: /see what I've built/i });
+  const work = page.getByRole("link", { name: /view projects/i });
   const navTop = await mobileNav.evaluate((nav) => nav.getBoundingClientRect().top);
   const pause = hero.getByRole("button", { name: "Pause HUD animations" });
   for (const action of showHiringCTA ? [contact, work, pause] : [work, pause]) {

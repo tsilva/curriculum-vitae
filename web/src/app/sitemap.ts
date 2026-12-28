@@ -1,3 +1,4 @@
+import { portfolioPages } from "@/lib/portfolio-pages";
 import type { MetadataRoute } from "next";
 import fs from "node:fs";
 import path from "node:path";
@@ -47,7 +48,7 @@ function getLatestContentUpdate(): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = getLatestContentUpdate();
-  const siteRoutes = ["/", "/llms.txt", "/cv.md", "/cv.json"];
+  const siteRoutes = ["/", "/llms.txt", "/cv.md", "/cv.json", ...portfolioPages.keys()];
 
   return siteRoutes.map((route) => ({
     url: `${siteUrl}${route}`,
