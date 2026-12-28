@@ -151,10 +151,12 @@ test("the project library preserves curated order and filters real projects", as
   await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", showcase.libraryOrder.at(-1)!);
   await section.getByRole("button", { name: "Next project" }).click();
   await expect(feature.getByRole("heading", { name: "Crystal Clash" })).toBeVisible();
-  await section.getByRole("button", { name: "Play demo" }).click();
+  await expect(feature.getByRole("button")).toHaveCount(1);
+  await expect(feature.getByRole("button")).toHaveAccessibleName("View project");
+  await section.getByRole("button", { name: "Play project slideshow" }).click();
   await expect(feature.locator("video")).toHaveJSProperty("muted", true);
-  await section.getByRole("button", { name: "Stop demo" }).click();
-  await expect(feature.locator("video")).toHaveCount(0);
+  await section.getByRole("button", { name: "Pause project slideshow" }).click();
+  await expect(feature.locator("video")).toHaveJSProperty("paused", true);
   await section.getByRole("button", { name: `View all ${projectsById.size} projects` }).click();
   await expect(cards).toHaveCount(projectsById.size);
   await section.getByRole("button", { name: "Search and filter projects" }).click();
@@ -349,7 +351,7 @@ test("hover previews the demo without moving focus or opening the reader", async
   await expect(second.locator('img[src*="preview-scummbench.webp"]')).toBeVisible();
 });
 
-test("featured videos loop in view and respect pause, section changes and reduced motion", async ({ page }) => {
+test("featured videos play once in view and respect pause, section changes and reduced motion", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#projects");
@@ -358,21 +360,16 @@ test("featured videos loop in view and respect pause, section changes and reduce
   const oss = page.locator("#opensource [data-feature] video");
   await expect(video).toHaveJSProperty("muted", true);
   await expect(video).toHaveJSProperty("playsInline", true);
-  await expect(video).toHaveJSProperty("loop", true);
+  await expect(video).toHaveJSProperty("loop", false);
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   await expect(oss).toHaveCount(0);
-  await projects.getByRole("button", { name: "Pause Crystal Clash preview" }).click();
+  await projects.getByRole("button", { name: "Pause project slideshow" }).click();
   await expect(video).toHaveJSProperty("paused", true);
-  await projects.getByRole("button", { name: "Resume Crystal Clash preview" }).click();
-  await expect(video).toHaveJSProperty("paused", false);
   await projects.getByRole("button", { name: "Next project" }).click();
   await expect(video).toHaveAttribute("src", /scummbench\.mp4/);
+  await expect(video).toHaveJSProperty("paused", true);
+  await projects.getByRole("button", { name: "Play project slideshow" }).click();
   await expect(video).toHaveJSProperty("paused", false);
-  await projects.getByRole("button", { name: "Full demo" }).click();
-  await expect(video).toHaveJSProperty("controls", true);
-  await expect(video).toHaveJSProperty("loop", false);
-  await projects.getByRole("button", { name: "Stop demo" }).click();
-  await expect(video).toHaveCount(0);
   await projects.getByRole("button", { name: "Previous project" }).click();
   await expect(video).toHaveJSProperty("paused", false);
   await page.locator("#opensource [data-feature]").scrollIntoViewIfNeeded();
@@ -381,10 +378,23 @@ test("featured videos loop in view and respect pause, section changes and reduce
   await expect(video).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(oss).toHaveCount(0);
-  await expect(page.locator("#opensource").getByRole("button", { name: "Play demo" })).toBeVisible();
+  await expect(page.locator("#opensource").getByRole("button", { name: "Play repository slideshow" })).toBeVisible();
 });
 
-test("Play all advances through matching demos and stops on the current project", async ({ page }) => {
+test("OSS autoplay advances to the next repository when the clip finishes", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#opensource");
+  const section = page.locator("#opensource");
+  const feature = section.locator("[data-feature]");
+  await expect(feature).toHaveAttribute("data-feature", "gradlab");
+  await expect(feature.locator("video")).toHaveJSProperty("loop", false);
+  await expect(feature).toHaveAttribute("data-feature", "agentdesk", { timeout: 18_000 });
+  await expect(feature.locator("video")).toHaveJSProperty("paused", false);
+  await expect(page).toHaveURL(/#opensource$/);
+});
+
+test("project autoplay advances through matching demos and pauses on the current project", async ({ page }) => {
   await routeHostedTelemetry(page);
   await routeGalleryRequests(page);
   await page.goto("/#projects");
@@ -394,7 +404,7 @@ test("Play all advances through matching demos and stops on the current project"
   const total = await cards.count();
   expect(total).toBeGreaterThan(1);
   const second = await cards.nth(1).getAttribute("data-card");
-  await section.getByRole("button", { name: `Play all ${total}` }).click();
+  await section.locator("[data-feature]").scrollIntoViewIfNeeded();
   const video = section.locator("[data-feature] video");
   await expect(video).toHaveJSProperty("loop", false);
   await expect(video).toHaveJSProperty("paused", false);
@@ -402,12 +412,32 @@ test("Play all advances through matching demos and stops on the current project"
   await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", second!, { timeout: 18_000 });
   await expect(section.getByRole("group", { name: "Project navigation" })).toContainText(`02 / ${String(total).padStart(2, "0")}`);
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
-  await section.getByRole("button", { name: "Stop tour" }).click();
-  await expect(video).toHaveCount(0);
+  await section.getByRole("button", { name: "Pause project slideshow" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
   await expect(section.locator("[data-feature]")).toHaveAttribute("data-feature", second!);
   await expect(page).toHaveURL(/#projects$/);
   await expect(section.locator("[data-details]")).toHaveCount(0);
   await expect(cards).toHaveCount(total);
+});
+
+test("the banner wraps after the last project and stops for a single result", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#projects");
+  const section = page.locator("#projects");
+  const feature = section.locator("[data-feature]");
+  const video = feature.locator("video");
+  await section.getByRole("button", { name: "Previous project" }).click();
+  await expect(feature).toHaveAttribute("data-feature", showcase.libraryOrder.at(-1)!);
+  await expect(video).toHaveJSProperty("paused", false);
+  await video.dispatchEvent("ended");
+  await expect(feature).toHaveAttribute("data-feature", showcase.libraryOrder[0]);
+  await section.getByRole("searchbox", { name: "Search projects" }).fill("computer capers");
+  await expect(feature).toHaveAttribute("data-feature", "computer-capers");
+  await expect(video).toHaveJSProperty("paused", false);
+  await video.dispatchEvent("ended");
+  await expect(video).toHaveCount(0);
+  await expect(section.getByRole("button", { name: "Play project slideshow" })).toBeVisible();
 });
 
 test("desktop reader keeps the library alongside the story and returns to the grid", async ({ page }) => {
@@ -490,9 +520,9 @@ test("the OSS tour, reader and search share the repository library", async ({ pa
   await button("Next repository").click();
   await expect(banner.getByRole("heading", { name: "AgentDesk" })).toBeVisible();
   await button("Previous repository").click();
-  await button("Play demo").click();
+  await button("Play repository slideshow").click();
   await expect(banner.locator("video")).toHaveJSProperty("muted", true);
-  await button("Stop demo").click();
+  await button("Pause repository slideshow").click();
   await button("View repository").click();
   await expect(page).toHaveURL(/#repo-gradlab$/);
   await expect(section.getByRole("region", { name: "gradlab details" })).toBeFocused();

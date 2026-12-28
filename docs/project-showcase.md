@@ -10,9 +10,11 @@ The initial grid stays still as the banner changes. **View all** expands it in p
 
 When a grid card opens, its artwork expands into the reader and a playing video preview continues from its current position. Closing the reader reverses the movement when the media is visible. Browsers without View Transitions use a short fade. Reduced motion skips both effects.
 
-The Projects and Open Source banners automatically loop the current clip muted and inline when at least 40% of its media area is visible. The preview keeps the cover crop. Pause or resume it with the button on the video. Automatic playback stops when the banner leaves view, the tab is hidden or the filters open. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
+The Projects and Open Source banners play muted inline videos when at least 40% of the media area is visible. Each clip plays once, then the banner advances through the current results in order. The last item wraps to the first. A single result stops at the end.
 
-**Full demo** or **Play demo** shows the uncropped recording with playback controls. Stopping it leaves the cover in place until the selection changes. **Play all** starts at the displayed project and plays one pass through the current results, wrapping to the first project if necessary. The counter shows your position in that list. **Stop tour** returns to the current cover. Leaving the viewport or hiding the tab stops playback. Opening a card directly keeps its demo looping until you choose another project or media item. Browsing the gallery ends the tour.
+Use the play/pause button beside the counter to pause or resume the slideshow. The arrows change slides without clearing a pause. Leaving the viewport, hiding the tab or opening filters suspends playback. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
+
+**View project** or **View repository** opens the inline reader. Its demo loops independently so the story stays open until you choose another item or close it.
 
 ## Loading behavior
 
@@ -54,7 +56,7 @@ The Open Source section shares the Projects banner, playback controls, grid and 
 
 The GitHub collector excludes `.github` and `dlab`. To feature a public fork excluded by the sync, set both `forkHomepage` and `start` on its entry. Verify the homepage and the public `tsilva/<repo>` link manually. Its banner uses `action` for the homepage link. Forks appear only in the curated tour, so the tour count can exceed the catalog count.
 
-List GitHub names in `pinned` for the curated grid. The first 12 cards skip the opening slide and stay in place as playback advances. **View all** displays the full catalog. Missing pins are skipped. Unpinned entries follow by latest update. Search, language filters and sorting apply to both the grid and the tour. The sliders button opens additional languages, preview preferences, a repository picker and sorting by recent updates or stars. Repositories without demos use their illustrated clips with **Play preview**. Those without any media stay in the grid and skip playback.
+List GitHub names in `pinned` for the curated grid. The first 12 cards skip the opening slide and stay in place as playback advances. **View all** displays the full catalog. Missing pins are skipped. Unpinned entries follow by latest update. Search, language filters and sorting apply to both the grid and the tour. The sliders button opens additional languages, preview preferences, a repository picker and sorting by recent updates or stars. Repositories without demos play their illustrated clips. Those without any media stay in the grid and skip playback.
 
 Cards link directly to GitHub and the public website when available. Choose **View repository** or a card to see the video, description, language, dates, stars, forks and links. A fragment such as [AgentBridge](/#repo-agentbridge) opens that reader directly.
 
