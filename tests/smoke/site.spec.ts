@@ -381,6 +381,34 @@ test("featured videos play once in view and respect pause, section changes and r
   await expect(page.locator("#opensource").getByRole("button", { name: "Play repository slideshow" })).toBeVisible();
 });
 
+test("the banner holds the last frame until the next clip can play", async ({ page }) => {
+  await routeHostedTelemetry(page);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  let release!: () => void;
+  const waiting = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/showcase/scummbench.mp4*", async route => {
+    await waiting;
+    await route.continue();
+  });
+  await page.goto("/#projects");
+  const feature = page.locator("#projects [data-feature]");
+  const active = feature.locator("video[aria-label]");
+  const previous = feature.locator("video[aria-hidden=true]");
+  await expect(active).toHaveJSProperty("paused", false);
+  try {
+    await active.dispatchEvent("ended");
+    await expect(feature).toHaveAttribute("data-feature", "scummbench");
+    await expect(previous).toHaveAttribute("data-clip", "crystal-clash");
+    await expect(previous).toHaveJSProperty("paused", true);
+    await expect(previous).toHaveCSS("opacity", "1");
+  } finally {
+    release();
+  }
+  await expect(active).toHaveJSProperty("paused", false);
+  await expect(previous).toHaveCount(0);
+  await expect(active).toHaveAttribute("data-clip", "scummbench");
+});
+
 test("OSS autoplay advances to the next repository when the clip finishes", async ({ page }) => {
   await routeHostedTelemetry(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -388,9 +416,9 @@ test("OSS autoplay advances to the next repository when the clip finishes", asyn
   const section = page.locator("#opensource");
   const feature = section.locator("[data-feature]");
   await expect(feature).toHaveAttribute("data-feature", "gradlab");
-  await expect(feature.locator("video")).toHaveJSProperty("loop", false);
+  await expect(feature.locator("video[aria-label]")).toHaveJSProperty("loop", false);
   await expect(feature).toHaveAttribute("data-feature", "agentdesk", { timeout: 18_000 });
-  await expect(feature.locator("video")).toHaveJSProperty("paused", false);
+  await expect(feature.locator("video[aria-label]")).toHaveJSProperty("paused", false);
   await expect(page).toHaveURL(/#opensource$/);
 });
 
@@ -405,7 +433,7 @@ test("project autoplay advances through matching demos and pauses on the current
   expect(total).toBeGreaterThan(1);
   const second = await cards.nth(1).getAttribute("data-card");
   await section.locator("[data-feature]").scrollIntoViewIfNeeded();
-  const video = section.locator("[data-feature] video");
+  const video = section.locator("[data-feature] video[aria-label]");
   await expect(video).toHaveJSProperty("loop", false);
   await expect(video).toHaveJSProperty("paused", false);
   // Let the first demo finish naturally. Playback stays in the banner.
@@ -426,7 +454,7 @@ test("the banner wraps after the last project and stops for a single result", as
   await page.goto("/#projects");
   const section = page.locator("#projects");
   const feature = section.locator("[data-feature]");
-  const video = feature.locator("video");
+  const video = feature.locator("video[aria-label]");
   await section.getByRole("button", { name: "Previous project" }).click();
   await expect(feature).toHaveAttribute("data-feature", showcase.libraryOrder.at(-1)!);
   await expect(video).toHaveJSProperty("paused", false);

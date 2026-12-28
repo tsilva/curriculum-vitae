@@ -12,6 +12,8 @@ When a grid card opens, its artwork expands into the reader and a playing video 
 
 The Projects and Open Source banners play muted inline videos when at least 40% of the media area is visible. Each clip plays once, then the banner advances through the current results in order. The last item wraps to the first. A single result stops at the end.
 
+On automatic advance the outgoing clip holds its final frame while the next video starts. The frames crossfade over 460 ms and the banner eases to the new text height. The previous video is removed after the fade, or after two seconds if loading stalls. Manual navigation and reduced motion skip this transition.
+
 Use the play/pause button beside the counter to pause or resume the slideshow. The arrows change slides without clearing a pause. Leaving the viewport, hiding the tab or opening filters suspends playback. Reduced motion, data saver and blocked autoplay leave the cover and manual play button available.
 
 **View project** or **View repository** opens the inline reader. Its demo loops independently so the story stays open until you choose another item or close it.
