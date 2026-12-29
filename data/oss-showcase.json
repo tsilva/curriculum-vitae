@@ -233,11 +233,11 @@
       "repo": "riftburn",
       "name": "Riftburn",
       "label": "JavaScript · WebSockets",
-      "summary": "I built a retro shooter that runs in your browser. Fight bots solo or join up to 31 other players online.",
+      "summary": "I built a retro shooter that runs in your browser. Fight bots solo or play online in two-minute matches with up to 20 players.",
       "action": "Play now",
       "image": "/showcase/riftburn.webp",
       "video": "/showcase/riftburn.mp4",
-      "alt": "Scripted solo gameplay in Riftburn’s three arenas, with a charged railgun shot, an aerial duel, a rocket jump and a four-frag streak.",
+      "alt": "Riftburn launch trailer featuring first-person combat across six arenas. A horned skeleton in armor stands beside the game title on the cover.",
       "layout": "hud",
       "accent": "#ffac5c"
     },
