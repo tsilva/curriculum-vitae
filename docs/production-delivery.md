@@ -51,9 +51,9 @@ The check considers both names of a renamed file. Mixed changes, missing history
 divergent commits and comparisons of 300 or more files follow normal delivery.
 Manual and secret-change dispatches still require successful CI and bypass this filter.
 
-## Homepage cache
+## Homepage and portfolio cache
 
-Only anonymous HTTPS GET and HEAD requests to `https://www.tsilva.eu/`
+The homepage rule covers anonymous HTTPS GET and HEAD requests to `https://www.tsilva.eu/`
 without query strings, cookies, authorization, range or framework headers
 are eligible. The homepage uses build-time data. Browsers revalidate on
 every visit and Cloudflare follows the 24-hour Cloudflare-CDN-Cache-Control
@@ -62,23 +62,43 @@ GET and HEAD so URL invalidation matches the same key. Check any later
 bypass rules as well. A missed purge can leave old HTML for up to a day.
 Warm the old page, then check the new release before the old entry expires
 using the routing checks below.
-The separate pinned `refresh-cv.yml` job checks promotion evidence
-before purging that exact URL. It has no checkout and never purges the zone.
-The release browser verifies the new HTML and its script and stylesheet
-versions. After a rollback, purge the same URL and verify the restored version.
+The separate pinned `refresh-cv.yml` job checks promotion evidence before
+purging only the `www.tsilva.eu` hostname. This covers the homepage and
+all current and retired portfolio paths. The asset and gallery hosts are
+independent. After rollback, purge the same hostname and check the restored
+release on the homepage, `/projects/win-atlas/` and `/oss/pokegen/`.
+
+The `cv-portfolio-cache` Worker handles `https://www.tsilva.eu/projects/*`
+and `https://www.tsilva.eu/oss/*`. Generate the standalone module from the
+same assembled data as the static export. From `web/`, run
+`pnpm exec tsx ../scripts/build-portfolio-worker.ts` and use stdout as the
+module. Review the exact list against the sitemap before deploying without
+bindings, preview URLs or a workers.dev endpoint. Republish when the
+portfolio inventory changes. Unknown paths pass through. Remove retired
+paths from the Worker before withdrawing the pages. Update registered
+verification samples before retiring either sample.
+
+The Worker issues a 308 for an allowlisted slashless path. Only anonymous
+canonical HTML with a matching release marker and static asset version can
+enter the 24-hour cache. The browser revalidates. Queries, credentials,
+ranges and framework requests bypass it. Verify `X-Portfolio-Cache`
+and `X-Portfolio-Release` on both collections. Confirm the old HIT before
+promotion and a fresh HIT with the new assets afterward. If the verification
+fails, detach the two portfolio routes, purge the CV hostname and verify
+origin delivery before reverting to a homepage-only workflow.
 
 Lighthouse scores run daily and on manual request. Scheduled checks skip
 a deployment that already has a successful audit. Delivery still verifies
 the promoted version on every release.
 
-Run `node --test scripts/home-cache.test.mjs` to check cache lifetimes and
+Run `node --test scripts/home-cache.test.mjs scripts/portfolio-cache.test.mjs` to check cache lifetimes and
 the refresh job’s production gate.
 
 ## Public HTML verification
 
 Production delivery checks Cloudflare's ordered cache rules and the
 registered purge targets while staging. Promotion requires a warm HIT on
-the canonical homepage. After the targeted purge, prefer a cache hit
+the canonical homepage and both portfolio samples. After the targeted purge, prefer a cache hit
 for the promoted release at the original Cloudflare location before expiry.
 If routing changes completely, both browser contexts must return HITs for
 that release in two consecutive rounds before expiry. This verifies freshness
