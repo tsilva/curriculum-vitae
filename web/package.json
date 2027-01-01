@@ -25,7 +25,7 @@
     "photoswipe": "^5.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "js-yaml": "4.3.2"
+    "js-yaml": "4.3.3"
   },
   "devDependencies": {
     "@playwright/mcp": "^0.0.84",
@@ -40,7 +40,7 @@
     "tailwindcss": "^4.0.0",
     "tsx": "^4.0.0",
     "typescript": "^6.0.3",
-    "minimatch": "11.0.10"
+    "minimatch": "11.0.31"
   },
   "packageManager": "pnpm@10.27.0"
 }
