@@ -21,8 +21,8 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/worker-release.yml@e9aa967c9a35fde7030eec5528556f3c641aef9f
+    uses: tsilva/.github/.github/workflows/worker-release.yml@62102f5699fead6a5de5fdc54a85bcbd3c504d18
     with:
       worker: curriculum-vitae-site-asset-publisher
-      revision: e9aa967c9a35fde7030eec5528556f3c641aef9f
+      revision: 62102f5699fead6a5de5fdc54a85bcbd3c504d18
       promote: ${{ inputs.promote }}
