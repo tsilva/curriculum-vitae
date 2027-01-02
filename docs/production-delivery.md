@@ -35,6 +35,12 @@ Native Infisical syncs are disabled after this workflow has successfully replace
 
 Production delivery classifies public settings through the pinned `configNames` list; all other allowlisted values remain write-only Secrets. Vercel’s Require Separate Values policy stays enabled: real Production secrets must differ from non-production values. Existing variables are updated by their exact Production IDs. A legacy Secret explicitly listed as public configuration is replaced only in Production because Vercel cannot convert it to Config in place; Preview and Development rows are preserved. Provider responses and credential values are never logged. A failed sync holds deployment; rerun delivery after fixing the named key at its source.
 
+## Worker build evidence
+
+Dispatch [Build Worker candidates](../.github/workflows/worker-build.yml) as the owner after push CI passes on the current main commit. The job has read-only GitHub permissions and no deployment credentials. It records the repository, commit, CI run and attempt, build run and attempt, per-file hashes, artifact ID and archive digest. The build uses the committed portfolio data and rejects a generated route list that differs from the sitemap. Check those paths against the published static export before activation.
+
+This workflow stops after packaging. For a separately authorized release, the trusted publisher must independently verify provenance, artifact bytes, active version, compatible rollback and bindings before changing traffic. Record the deployed version and live checks. A successful build alone leaves the Worker unchanged.
+
 ## Staging a prebuilt deployment
 
 Use **Actions → Production delivery → Run workflow → main** with **stage_prebuilt** selected to build and verify a Vercel deployment while production domains keep serving the live release. Leave the option clear for a production delivery.
