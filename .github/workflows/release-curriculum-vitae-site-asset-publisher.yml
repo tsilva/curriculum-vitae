@@ -1,0 +1,28 @@
+name: Release curriculum-vitae-site-asset-publisher
+on:
+  workflow_dispatch:
+    inputs:
+      promote:
+        description: Stage and promote after verification (off for read-only checks)
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: release-curriculum-vitae-site-asset-publisher
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >-
+      github.repository == 'tsilva/curriculum-vitae' && github.repository_id == '751968666' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1' &&
+      github.actor_id == '26742' && github.triggering_actor == 'tsilva'
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    uses: tsilva/.github/.github/workflows/worker-release.yml@e9aa967c9a35fde7030eec5528556f3c641aef9f
+    with:
+      worker: curriculum-vitae-site-asset-publisher
+      revision: e9aa967c9a35fde7030eec5528556f3c641aef9f
+      promote: ${{ inputs.promote }}
