@@ -37,7 +37,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/cache-contract.yml@99027c574767b91b170511a877d4c929bf955a9f
+    uses: tsilva/.github/.github/workflows/cache-contract.yml@6c7c6cb3511a8d0893a3fc80a093a873efc4fed0
     with:
       audit: ${{ (github.event_name == 'schedule' || inputs.cache_audit == true) }}
 
@@ -56,7 +56,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/release-eligibility.yml@99027c574767b91b170511a877d4c929bf955a9f
+    uses: tsilva/.github/.github/workflows/release-eligibility.yml@6c7c6cb3511a8d0893a3fc80a093a873efc4fed0
 
   production:
     name: Production
@@ -66,7 +66,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/broker-cv.yml@99027c574767b91b170511a877d4c929bf955a9f
+    uses: tsilva/.github/.github/workflows/broker-cv.yml@6c7c6cb3511a8d0893a3fc80a093a873efc4fed0
     with:
       cache-contract: true
       full-handoff: ${{ needs.eligibility.outputs.incremental != 'true' }}
